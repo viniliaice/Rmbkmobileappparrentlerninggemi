@@ -1,0 +1,82 @@
+name: mbk_parent_portal
+description: "MBK Parent Portal - Production ready Clean Architecture Flutter app"
+publish_to: 'none'
+version: 1.1.0+2
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State Management - flutter_bloc preferred
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  bloc_concurrency: ^0.2.5
+
+  # Functional / DI
+  fpdart: ^1.1.1
+  get_it: ^8.0.3
+  # injectable: ^2.4.2
+
+  # Backend
+  supabase_flutter: ^2.8.3
+
+  # Storage / Cache - offline-first
+  flutter_secure_storage: ^9.2.4
+  shared_preferences: ^2.3.3
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  connectivity_plus: ^6.1.4
+  path_provider: ^2.1.4
+
+  # UI
+  intl: ^0.19.0
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  confetti: ^0.7.0
+  flutter_tts: ^4.2.0
+  rive: ^0.13.20
+  lottie: ^3.3.1
+  flame: ^1.32.0
+
+  # Utils
+  uuid: ^4.5.1
+  json_annotation: ^4.9.0
+
+  # Legacy - to remove after migration
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+  # Codegen
+  json_serializable: ^6.8.0
+  build_runner: ^2.4.13
+  # hive_generator: ^2.0.1
+  # injectable_generator: ^2.4.1
+
+  # Testing - production ready
+  # bloc_test: ^9.1.7
+  # mocktail: ^1.0.4
+  integration_test:
+    sdk: flutter
+
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/logo.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/learning/
+    - assets/data/
+    - assets/rive/
+    - assets/lottie/

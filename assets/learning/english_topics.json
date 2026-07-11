@@ -1,0 +1,76 @@
+[
+  {
+    "id": "alphabet",
+    "title": "Alphabet",
+    "description": "Learn letters A-Z, uppercase and lowercase.",
+    "icon": "abc",
+    "color": "#F44336",
+    "order": 1,
+    "lessons": [
+      {
+        "id": "abc_1",
+        "title": "Letters A-E",
+        "objective": "Recognize letters A through E.",
+        "explanation": "A, B, C, D, E — the first five letters.",
+        "badgeName": "ABC Star",
+        "badgeIcon": "🔤",
+        "xp": 50,
+        "activities": [
+          {
+            "id": "abc1_a1",
+            "type": "multipleChoice",
+            "question": "Which letter comes after A?",
+            "hint": "A, B, C...",
+            "options": ["B", "C", "D", "E"],
+            "correctAnswer": "B"
+          },
+          {
+            "id": "abc1_a2",
+            "type": "multipleChoice",
+            "question": "Which letter starts \"apple\"?",
+            "hint": "Apple begins with A.",
+            "options": ["A", "B", "C", "D"],
+            "correctAnswer": "A"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phonics",
+    "title": "Phonics",
+    "description": "Learn letter sounds and how to blend them.",
+    "icon": "record_voice_over",
+    "color": "#E91E63",
+    "order": 2,
+    "lessons": [
+      {
+        "id": "ph_1",
+        "title": "Letter Sounds A-D",
+        "objective": "Learn the sounds of A, B, C, D.",
+        "explanation": "A says /a/ like apple. B says /b/ like ball.",
+        "badgeName": "Sound Start",
+        "badgeIcon": "🔊",
+        "xp": 50,
+        "activities": [
+          {
+            "id": "ph1_a1",
+            "type": "multipleChoice",
+            "question": "What sound does A make?",
+            "hint": "/a/ as in apple.",
+            "options": ["/a/", "/b/", "/c/", "/d/"],
+            "correctAnswer": "/a/"
+          },
+          {
+            "id": "ph1_a2",
+            "type": "multipleChoice",
+            "question": "What sound does B make?",
+            "hint": "/b/ as in ball.",
+            "options": ["/a/", "/b/", "/c/", "/d/"],
+            "correctAnswer": "/b/"
+          }
+        ]
+      }
+    ]
+  }
+]

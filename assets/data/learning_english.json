@@ -1,0 +1,36 @@
+[
+  {
+    "id": "alphabet",
+    "title": "Alphabet",
+    "description": "Learn letters A-Z, uppercase and lowercase.",
+    "iconCodePoint": 58138,
+    "iconFontFamily": "MaterialIcons",
+    "color": 4294198070,
+    "order": 1,
+    "lessons": [
+      {
+        "id": "abc_1",
+        "title": "Letters A-E",
+        "objective": "Recognize letters A through E.",
+        "explanation": "A, B, C, D, E — the first five letters.",
+        "activities": [
+          {
+            "id": "abc1_a1",
+            "type": "multipleChoice",
+            "question": "Which letter comes after A?",
+            "hint": "A, B, C...",
+            "options": ["B", "C", "D", "E"],
+            "correctAnswer": "B",
+            "difficulty": 1,
+            "order": 0
+          }
+        ],
+        "xpReward": 50,
+        "badgeName": "ABC Star",
+        "badgeIcon": "🔤",
+        "vocabWords": null,
+        "shapeIntros": null
+      }
+    ]
+  }
+]

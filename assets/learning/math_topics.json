@@ -1,0 +1,103 @@
+[
+  {
+    "id": "counting",
+    "title": "Counting",
+    "description": "Learn to count objects and numbers step by step.",
+    "icon": "numbers",
+    "color": "#2196F3",
+    "order": 1,
+    "lessons": [
+      {
+        "id": "c_1",
+        "title": "Counting 1 to 5",
+        "objective": "Count objects from 1 up to 5.",
+        "explanation": "Touch each object once and say one number. 1, 2, 3, 4, 5.",
+        "badgeName": "Little Counter",
+        "badgeIcon": "🍎",
+        "xp": 50,
+        "activities": [
+          {
+            "id": "c1_a1",
+            "type": "tapCorrect",
+            "question": "How many apples? 🍎🍎🍎",
+            "hint": "Count them one by one.",
+            "options": ["2", "3", "4", "5"],
+            "correctAnswer": "3"
+          },
+          {
+            "id": "c1_a2",
+            "type": "multipleChoice",
+            "question": "What comes after 3?",
+            "hint": "Say: 1, 2, 3, 4...",
+            "options": ["2", "4", "5", "6"],
+            "correctAnswer": "4"
+          }
+        ]
+      },
+      {
+        "id": "c_2",
+        "title": "Counting 1 to 10",
+        "objective": "Count objects from 1 up to 10.",
+        "explanation": "We keep counting after 5: 6, 7, 8, 9, 10.",
+        "badgeName": "Number Explorer",
+        "badgeIcon": "⭐",
+        "xp": 55,
+        "activities": [
+          {
+            "id": "c2_a1",
+            "type": "multipleChoice",
+            "question": "Count the stars: ⭐⭐⭐⭐⭐⭐⭐",
+            "hint": "Count each star.",
+            "options": ["5", "6", "7", "8"],
+            "correctAnswer": "7"
+          },
+          {
+            "id": "c2_a2",
+            "type": "multipleChoice",
+            "question": "What number is one less than ten?",
+            "hint": "Think 10 - 1.",
+            "options": ["8", "9", "10", "11"],
+            "correctAnswer": "9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "addition",
+    "title": "Addition",
+    "description": "Learn to add numbers together.",
+    "icon": "add",
+    "color": "#4CAF50",
+    "order": 3,
+    "lessons": [
+      {
+        "id": "add_1",
+        "title": "Adding 1",
+        "objective": "Add 1 to numbers up to 10.",
+        "explanation": "Adding 1 means counting forward by one.",
+        "badgeName": "Plus One",
+        "badgeIcon": "➕",
+        "xp": 50,
+        "activities": [
+          {
+            "id": "add1_a1",
+            "type": "multipleChoice",
+            "question": "3 + 1 = ?",
+            "hint": "Count: 3... then one more.",
+            "options": ["2", "3", "4", "5"],
+            "correctAnswer": "4"
+          },
+          {
+            "id": "add1_a2",
+            "type": "tapCorrect",
+            "question": "5 + 1 = ?",
+            "hint": "One more than five.",
+            "options": ["4", "5", "6", "7"],
+            "correctAnswer": "6"
+          }
+        ]
+      }
+    ]
+  }
+]

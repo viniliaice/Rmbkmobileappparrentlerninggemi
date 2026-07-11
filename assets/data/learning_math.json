@@ -1,0 +1,36 @@
+[
+  {
+    "id": "counting",
+    "title": "Counting",
+    "description": "Learn to count objects and numbers step by step.",
+    "iconCodePoint": 58364,
+    "iconFontFamily": "MaterialIcons",
+    "color": 4278238420,
+    "order": 1,
+    "lessons": [
+      {
+        "id": "c_1",
+        "title": "Counting 1 to 5",
+        "objective": "Count objects from 1 up to 5.",
+        "explanation": "Touch each object once and say one number. 1, 2, 3, 4, 5.",
+        "activities": [
+          {
+            "id": "c1_a1",
+            "type": "tapCorrect",
+            "question": "How many apples? 🍎🍎🍎",
+            "hint": "Count them one by one.",
+            "options": ["2", "3", "4", "5"],
+            "correctAnswer": "3",
+            "difficulty": 1,
+            "order": 0
+          }
+        ],
+        "xpReward": 50,
+        "badgeName": "Little Counter",
+        "badgeIcon": "🍎",
+        "vocabWords": null,
+        "shapeIntros": null
+      }
+    ]
+  }
+]
