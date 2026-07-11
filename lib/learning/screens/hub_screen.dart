@@ -12,6 +12,8 @@ import 'achievements_screen.dart';
 import 'progress_screen.dart';
 import '../../features/learning/presentation/widgets/animated_lesson_card.dart' as rive_lesson;
 import '../../features/learning_flame/presentation/widgets/animated_lesson_card.dart' as flame_lesson;
+import '../../features/learning_flame/domain/models/lesson_models.dart';
+import '../../features/learning_flame/domain/models/addition_lesson_config.dart';
 
 class LearningHubScreen extends StatefulWidget {
   const LearningHubScreen({super.key});
@@ -118,7 +120,7 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                       );
                     }
                     return ResponsiveContent(
-child: ListView(
+                      child: ListView(
                         padding: desktop
                             ? const EdgeInsets.fromLTRB(0, 8, 0, 24)
                             : const EdgeInsets.fromLTRB(20, 8, 20, 24),
@@ -377,6 +379,18 @@ class _FlameLessonPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const additionDef = LessonDefinition(
+      id: 'addition_adventure',
+      title: 'Addition Adventure',
+      subtitle: 'Drag & Drop – Flame & Lottie Powered',
+      description: 'Solve fun addition equations by dragging floating bubbles into the dotted answer target.',
+      difficulty: 1,
+      durationMinutes: 8,
+      xpReward: 50,
+      badgeLabel: 'Flame Hero',
+    );
+    final additionConfig = AdditionLessonConfig();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Addition – Flame Beta')),
       body: Center(
@@ -384,6 +398,8 @@ class _FlameLessonPage extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: Center(
             child: flame_lesson.AnimatedLessonCard(
+              definition: additionDef,
+              config: additionConfig,
               onStart: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(

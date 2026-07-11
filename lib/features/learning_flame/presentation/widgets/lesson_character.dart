@@ -12,6 +12,8 @@ class LessonCharacter extends StatefulWidget {
   final bool isHappy;
   final VoidCallback? onTap;
   final String semanticLabel;
+  final String? idleLottieAsset;
+  final String? celebrateLottieAsset;
 
   const LessonCharacter({
     super.key,
@@ -19,6 +21,8 @@ class LessonCharacter extends StatefulWidget {
     this.isHappy = false,
     this.onTap,
     this.semanticLabel = 'Math Buddy, an animated learning friend',
+    this.idleLottieAsset,
+    this.celebrateLottieAsset,
   });
 
   @override
@@ -39,8 +43,10 @@ class LessonCharacterState extends State<LessonCharacter>
   bool _isHovering = false;
 
   String get _lottieAsset {
-    if (_showCelebrate) return 'assets/lottie/math_buddy_celebrate.json';
-    return 'assets/lottie/math_buddy_idle.json';
+    if (_showCelebrate) {
+      return widget.celebrateLottieAsset ?? 'assets/lottie/math_buddy_celebrate.json';
+    }
+    return widget.idleLottieAsset ?? 'assets/lottie/math_buddy_idle.json';
   }
 
   @override
@@ -132,6 +138,7 @@ class LessonCharacterState extends State<LessonCharacter>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bool useReducedMotion = MediaQuery.of(context).disableAnimations;
 
     return Semantics(
       label: widget.semanticLabel,
@@ -147,6 +154,9 @@ class LessonCharacterState extends State<LessonCharacter>
             child: AnimatedBuilder(
               animation: Listenable.merge([_breatheController, _tapController, _celebrateController]),
               builder: (context, child) {
+                if (useReducedMotion) {
+                  return child!;
+                }
                 final breathe = _breathe.value;
                 final tap = _tapController.isAnimating ? _tapScale.value : 1.0;
                 final hover = _isHovering ? 1.025 : 1.0;
