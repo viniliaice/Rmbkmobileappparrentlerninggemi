@@ -1,24 +1,44 @@
 import 'dart:math' as math;
 import 'lesson_models.dart';
 
-/// Config implementation for an Addition Lesson.
+/// Highly customizable configurations for Addition Lessons.
 class AdditionLessonConfig implements LessonConfig {
   @override
   String get lessonType => 'addition';
 
   @override
-  LessonQuestion generateNextQuestion({required int currentScore, required int streak}) {
+  LessonQuestion generateNextQuestion({
+    required int currentScore,
+    required int streak,
+    required AdaptiveDifficulty difficulty,
+  }) {
     final rnd = math.Random();
-    // Dynamically increase difficulty slightly based on current streak
-    final maxNum = (10 + (streak ~/ 3) * 5).clamp(10, 30);
-    final a = 1 + rnd.nextInt(maxNum - 1);
-    final b = 1 + rnd.nextInt(maxNum - a);
+    int minVal = 1;
+    int maxVal = 10;
+
+    switch (difficulty) {
+      case AdaptiveDifficulty.easy:
+        minVal = 1;
+        maxVal = 10;
+        break;
+      case AdaptiveDifficulty.medium:
+        minVal = 5;
+        maxVal = 20;
+        break;
+      case AdaptiveDifficulty.hard:
+        minVal = 10;
+        maxVal = 40;
+        break;
+    }
+
+    final a = minVal + rnd.nextInt(maxVal - minVal + 1);
+    final b = minVal + rnd.nextInt(maxVal - minVal + 1);
     final sum = a + b;
 
     final choices = <String>{sum.toString()};
     while (choices.length < 4) {
-      final offset = -3 + rnd.nextInt(7);
-      final wrongChoice = (sum + offset).clamp(2, 60);
+      final offset = -4 + rnd.nextInt(9);
+      final wrongChoice = (sum + offset).clamp(1, 100);
       choices.add(wrongChoice.toString());
     }
 
@@ -29,7 +49,8 @@ class AdditionLessonConfig implements LessonConfig {
       prompt: '$a + $b = ?',
       correctAnswer: sum.toString(),
       choices: shuffledChoices,
-      hint: 'Try counting up from $a by $b units.',
+      hint: 'Count forward $b steps from $a.',
+      difficulty: difficulty,
     );
   }
 
@@ -39,23 +60,40 @@ class AdditionLessonConfig implements LessonConfig {
   }
 }
 
-/// Config implementation for a Subtraction Lesson to demonstrate reusability.
+/// Customizable configurations for Subtraction Lessons.
 class SubtractionLessonConfig implements LessonConfig {
   @override
   String get lessonType => 'subtraction';
 
   @override
-  LessonQuestion generateNextQuestion({required int currentScore, required int streak}) {
+  LessonQuestion generateNextQuestion({
+    required int currentScore,
+    required int streak,
+    required AdaptiveDifficulty difficulty,
+  }) {
     final rnd = math.Random();
-    final maxNum = (10 + (streak ~/ 3) * 5).clamp(10, 30);
-    final a = 5 + rnd.nextInt(maxNum - 4);
-    final b = 1 + rnd.nextInt(a - 1);
+    int maxVal = 10;
+
+    switch (difficulty) {
+      case AdaptiveDifficulty.easy:
+        maxVal = 10;
+        break;
+      case AdaptiveDifficulty.medium:
+        maxVal = 20;
+        break;
+      case AdaptiveDifficulty.hard:
+        maxVal = 40;
+        break;
+    }
+
+    final a = 5 + rnd.nextInt(maxVal - 4);
+    final b = 1 + rnd.nextInt(a);
     final diff = a - b;
 
     final choices = <String>{diff.toString()};
     while (choices.length < 4) {
       final offset = -3 + rnd.nextInt(7);
-      final wrongChoice = (diff + offset).clamp(1, 60);
+      final wrongChoice = (diff + offset).clamp(0, 100);
       choices.add(wrongChoice.toString());
     }
 
@@ -66,7 +104,8 @@ class SubtractionLessonConfig implements LessonConfig {
       prompt: '$a - $b = ?',
       correctAnswer: diff.toString(),
       choices: shuffledChoices,
-      hint: 'Take away $b from $a. What is left?',
+      hint: 'If you take $b away from $a, what remains?',
+      difficulty: difficulty,
     );
   }
 

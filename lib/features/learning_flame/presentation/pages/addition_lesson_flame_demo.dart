@@ -21,9 +21,10 @@ class _AdditionLessonFlameDemoState extends State<AdditionLessonFlameDemo> {
     title: 'Addition Adventure',
     subtitle: 'Drag & Drop – Flame & Lottie Powered',
     description: 'Solve fun addition equations by dragging floating bubbles into the dotted answer target. Supports full Material 3, Dark Mode, accessibility systems, and silky 60 FPS gameplay!',
-    difficulty: 1,
-    durationMinutes: 8,
-    xpReward: 50,
+    subject: LessonSubject.math,
+    difficultyRating: 1,
+    estimatedMinutes: 8,
+    defaultXpReward: 50,
     badgeLabel: 'Flame Hero',
   );
 

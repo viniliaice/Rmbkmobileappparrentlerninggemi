@@ -6,11 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../domain/models/lesson_models.dart';
 
-/// Generic, highly polished, and responsive Flame Game for interactive lessons.
-/// Keeps game logic and physics on canvas, but delegate score, streak,
-/// and question presentation to the standard Flutter overlays to maximize native accessbility.
+/// Central Reusable Flame Canvas Component used to build modular, clean gameplay challenges.
+/// Provides physical drag-and-drop systems, automatic dynamic scaling,
+/// and support for multiple question subjects (Math, English, Science, Reading, Vocabulary).
 class FlameLessonGame extends FlameGame with DragCallbacks {
   final LessonConfig lessonConfig;
+  AdaptiveDifficulty difficulty;
   final VoidCallback onCorrect;
   final VoidCallback onWrong;
   final ValueChanged<int> onScoreChanged;
@@ -19,6 +20,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
 
   FlameLessonGame({
     required this.lessonConfig,
+    required this.difficulty,
     required this.onCorrect,
     required this.onWrong,
     required this.onScoreChanged,
@@ -42,8 +44,11 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
     _newQuestion();
   }
 
+  void setDifficulty(AdaptiveDifficulty newDiff) {
+    difficulty = newDiff;
+  }
+
   void _newQuestion() {
-    // Clear old visual components from parent
     for (final child in [...children]) {
       if (child is NumberBubbleComponent || child is AnswerSlotComponent) {
         child.removeFromParent();
@@ -54,16 +59,15 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
     _currentQuestion = lessonConfig.generateNextQuestion(
       currentScore: score,
       streak: streak,
+      difficulty: difficulty,
     );
     onQuestionChanged(_currentQuestion);
 
-    // Place Answer Slot in the center
     _slot = AnswerSlotComponent()
       ..size = Vector2(130, 70)
       ..anchor = Anchor.center;
     add(_slot);
 
-    // Build Choice Bubbles
     for (int i = 0; i < _currentQuestion.choices.length; i++) {
       final valueText = _currentQuestion.choices[i];
       final isCorrect = lessonConfig.isAnswerCorrect(_currentQuestion, valueText);
@@ -88,16 +92,13 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
     final cx = canvasSize.x / 2;
     final cy = canvasSize.y / 2;
 
-    // Position the Answer Slot somewhat higher than middle to leave space for choices
     _slot.position = Vector2(cx, cy - 30);
 
-    // Distribute option bubbles horizontally near the bottom of the canvas
     final spacing = canvasSize.x / (_bubbles.length + 1);
     final bottomY = cy + 70;
 
     for (int i = 0; i < _bubbles.length; i++) {
       final bubble = _bubbles[i];
-      // Wave placement offset slightly for fun visuals
       final verticalOffset = i.isEven ? 0.0 : 15.0;
       final startPos = Vector2(spacing * (i + 1), bottomY + verticalOffset);
       bubble.setOriginalPosition(startPos);
@@ -118,7 +119,6 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
       onStreakChanged(streak);
       onCorrect();
 
-      // Trigger Confetti or celebration effects in the bubbles
       for (final bubble in _bubbles) {
         if (bubble.isCorrect) {
           bubble.celebrateExplosion();
@@ -138,7 +138,6 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
       onWrong();
       HapticFeedback.mediumImpact();
 
-      // Shake bubbles to indicate incorrect selection
       for (final bubble in _bubbles) {
         bubble.shake();
       }
@@ -170,7 +169,6 @@ class AnswerSlotComponent extends PositionComponent {
       ..strokeWidth = 3.0;
     canvas.drawRRect(rrect, border);
 
-    // Draw native-looking visual identifier on canvas
     final tp = TextPainter(
       text: const TextSpan(
         text: '?',
@@ -234,7 +232,6 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     _wobbleTime += dt;
 
     if (!_dragging && !_exploded) {
-      // Floating physical idle animation
       final floatOffset = math.sin(_wobbleTime * 2.5) * 4.0;
       position.y = _originalPos.y + floatOffset;
     }
@@ -266,13 +263,11 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
 
     canvas.drawCircle(center, radius, paint);
 
-    // Draw 3D-like gloss shadow effect on the bubble
     final gloss = Paint()
       ..color = Colors.white.withValues(alpha: 0.25 * _opacity)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(Offset(radius * 0.7, radius * 0.65), radius * 0.35, gloss);
 
-    // Answer text/number centered
     final tp = TextPainter(
       text: TextSpan(text: value, style: _textPaint.style),
       textDirection: TextDirection.ltr,
@@ -294,7 +289,6 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     if (!_dragging) return;
     position += event.localDelta;
 
-    // Dynamically highlight AnswerSlot if we drag near it
     final game = findGame()! as FlameLessonGame;
     final slot = game.children.whereType<AnswerSlotComponent>().firstOrNull;
     if (slot != null) {
@@ -320,7 +314,6 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
       }
     }
 
-    // Physical snap-back dynamic animation with easing
     add(
       _ComponentActionEffect(
         duration: 0.3,
