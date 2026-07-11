@@ -10,35 +10,21 @@ enum LessonSubject {
 }
 
 extension LessonSubjectX on LessonSubject {
-  String get nameString {
-    switch (this) {
-      case LessonSubject.math:
-        return 'Math';
-      case LessonSubject.english:
-        return 'English';
-      case LessonSubject.science:
-        return 'Science';
-      case LessonSubject.reading:
-        return 'Reading';
-      case LessonSubject.vocabulary:
-        return 'Vocabulary';
-    }
-  }
+  String get nameString => switch (this) {
+        LessonSubject.math => 'Math',
+        LessonSubject.english => 'English',
+        LessonSubject.science => 'Science',
+        LessonSubject.reading => 'Reading',
+        LessonSubject.vocabulary => 'Vocabulary',
+      };
 
-  IconData get icon {
-    switch (this) {
-      case LessonSubject.math:
-        return Icons.calculate_rounded;
-      case LessonSubject.english:
-        return Icons.language_rounded;
-      case LessonSubject.science:
-        return Icons.science_rounded;
-      case LessonSubject.reading:
-        return Icons.menu_book_rounded;
-      case LessonSubject.vocabulary:
-        return Icons.translate_rounded;
-    }
-  }
+  IconData get icon => switch (this) {
+        LessonSubject.math => Icons.calculate_rounded,
+        LessonSubject.english => Icons.language_rounded,
+        LessonSubject.science => Icons.science_rounded,
+        LessonSubject.reading => Icons.menu_book_rounded,
+        LessonSubject.vocabulary => Icons.translate_rounded,
+      };
 }
 
 /// Enum representing the stages of the modular Learning Flow Engine.
