@@ -49,69 +49,78 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
         ),
         const SizedBox(height: 20),
 
-        // Counting Items Container with subtle animations
+        // Overflow-proof container wrapping children inside a FittedBox
         Center(
           child: Container(
             height: 130,
+            width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             decoration: BoxDecoration(
               color: isDark ? const Color(0xFF1B1B2A) : const Color(0xFFF3F5FC),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.5)),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: List.generate(
-                totalCount,
-                (index) {
-                  final isTapped = _demoTappedItems[index];
-                  return GestureDetector(
-                    onTap: isTapped
-                        ? null
-                        : () {
-                            InteractiveLessonAudioManager.instance.playSystemSound('correct');
-                            setState(() {
-                              _demoTappedItems[index] = true;
-                              _demoTapCount++;
-                            });
-                            final tapText = switch (_demoTapCount) {
-                              1 => "One!",
-                              2 => "Two!",
-                              3 => "Three!",
-                              4 => "Four!",
-                              5 => "Five!",
-                              _ => "$_demoTapCount"
-                            };
-                            _triggerVoicePrompt(tapText);
-                            if (_demoTapCount == totalCount) {
-                              _triggerVoicePrompt("Brilliant job! All objects counted. You are ready for practice!");
-                            }
-                          },
-                    child: Opacity(
-                      opacity: isTapped ? 0.35 : 1.0,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.elasticOut,
-                        transform: Matrix4.diagonal3Values(isTapped ? 0.85 : 1.15, isTapped ? 0.85 : 1.15, 1.0),
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: isTapped ? Colors.transparent : cs.surfaceContainerHigh,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: isTapped
-                              ? []
-                              : [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.08),
-                                    blurRadius: 6,
-                                    offset: const Offset(0, 3),
-                                  )
-                                ],
+            alignment: Alignment.center,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisSize: MainAxisSize.min,
+                children: List.generate(
+                  totalCount,
+                  (index) {
+                    final isTapped = _demoTappedItems[index];
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                      child: GestureDetector(
+                        onTap: isTapped
+                            ? null
+                            : () {
+                                InteractiveLessonAudioManager.instance.playSystemSound('correct');
+                                setState(() {
+                                  _demoTappedItems[index] = true;
+                                  _demoTapCount++;
+                                });
+                                final tapText = switch (_demoTapCount) {
+                                  1 => "One!",
+                                  2 => "Two!",
+                                  3 => "Three!",
+                                  4 => "Four!",
+                                  5 => "Five!",
+                                  _ => "$_demoTapCount"
+                                };
+                                _triggerVoicePrompt(tapText);
+                                if (_demoTapCount == totalCount) {
+                                  _triggerVoicePrompt("Brilliant job! All objects counted. You are ready for practice!");
+                                }
+                              },
+                        child: Opacity(
+                          opacity: isTapped ? 0.35 : 1.0,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.elasticOut,
+                            transform: Matrix4.diagonal3Values(isTapped ? 0.85 : 1.15, isTapped ? 0.85 : 1.15, 1.0),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: isTapped ? Colors.transparent : cs.surfaceContainerHigh,
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: isTapped
+                                  ? []
+                                  : [
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.08),
+                                        blurRadius: 6,
+                                        offset: const Offset(0, 3),
+                                      )
+                                    ],
+                            ),
+                            child: Text(emoji, style: const TextStyle(fontSize: 34)),
+                          ),
                         ),
-                        child: Text(emoji, style: const TextStyle(fontSize: 34)),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ),
