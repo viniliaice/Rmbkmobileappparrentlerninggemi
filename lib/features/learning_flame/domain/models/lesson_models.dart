@@ -258,7 +258,8 @@ class LessonDefinition {
     this.activities = const [],
     // Defaults for explanations
     this.explanationTitle = 'Let\'s Learn Together!',
-    this.explanationNarrative = 'When we add things together, we join groups of objects and count them all!',
+    this.explanationNarrative =
+        'When we add things together, we join groups of objects and count them all!',
     this.explanationGroupASize = 2,
     this.explanationGroupBSize = 3,
     this.explanationItemEmoji = '🍎',

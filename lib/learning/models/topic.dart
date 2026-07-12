@@ -23,27 +23,30 @@ class LearningTopic {
   });
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'description': description,
-    'iconCodePoint': icon.codePoint,
-    'iconFontFamily': icon.fontFamily,
-    'color': color.toARGB32,
-    'order': order,
-    'lessons': lessons.map((e) => e.toJson()).toList(),
-  };
+        'id': id,
+        'title': title,
+        'description': description,
+        'iconCodePoint': icon.codePoint,
+        'iconFontFamily': icon.fontFamily,
+        'color': color.toARGB32,
+        'order': order,
+        'lessons': lessons.map((e) => e.toJson()).toList(),
+      };
 
   factory LearningTopic.fromJson(Map<String, dynamic> json) => LearningTopic(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    description: json['description'] as String,
-    // ignore: non_const_argument_for_const_parameter
-    icon: IconData(json['iconCodePoint'] as int, fontFamily: json['iconFontFamily'] as String?),
-    // ignore: non_const_argument_for_const_parameter
-    color: Color(json['color'] as int),
-    order: json['order'] as int,
-    lessons: (json['lessons'] as List).map((e) => LearningLesson.fromJson(e as Map<String, dynamic>)).toList(),
-  );
+        id: json['id'] as String,
+        title: json['title'] as String,
+        description: json['description'] as String,
+        // ignore: non_const_argument_for_const_parameter
+        icon: IconData(json['iconCodePoint'] as int,
+            fontFamily: json['iconFontFamily'] as String?),
+        // ignore: non_const_argument_for_const_parameter
+        color: Color(json['color'] as int),
+        order: json['order'] as int,
+        lessons: (json['lessons'] as List)
+            .map((e) => LearningLesson.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
 }
 
 class LearningLesson {
@@ -72,29 +75,34 @@ class LearningLesson {
   });
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'title': title,
-    'objective': objective,
-    'explanation': explanation,
-    'activities': activities.map((e) => e.toJson()).toList(),
-    'xpReward': xpReward,
-    'badgeName': badgeName,
-    'badgeIcon': badgeIcon,
-    'vocabWords': vocabWords?.map((e) => e.toJson()).toList(),
-    'shapeIntros': shapeIntros?.map((e) => e.toJson()).toList(),
-  };
+        'id': id,
+        'title': title,
+        'objective': objective,
+        'explanation': explanation,
+        'activities': activities.map((e) => e.toJson()).toList(),
+        'xpReward': xpReward,
+        'badgeName': badgeName,
+        'badgeIcon': badgeIcon,
+        'vocabWords': vocabWords?.map((e) => e.toJson()).toList(),
+        'shapeIntros': shapeIntros?.map((e) => e.toJson()).toList(),
+      };
 
   factory LearningLesson.fromJson(Map<String, dynamic> json) => LearningLesson(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    objective: json['objective'] as String,
-    explanation: json['explanation'] as String,
-    activities: (json['activities'] as List).map((e) => LearningActivity.fromJson(e as Map<String, dynamic>)).toList(),
-    xpReward: json['xpReward'] as int? ?? 50,
-    badgeName: json['badgeName'] as String? ?? '',
-    badgeIcon: json['badgeIcon'] as String?,
-    vocabWords: (json['vocabWords'] as List?)?.map((e) => VocabWord.fromJson(e as Map<String, dynamic>)).toList(),
-    shapeIntros: (json['shapeIntros'] as List?)?.map((e) => ShapeIntro.fromJson(e as Map<String, dynamic>)).toList(),
-  );
+        id: json['id'] as String,
+        title: json['title'] as String,
+        objective: json['objective'] as String,
+        explanation: json['explanation'] as String,
+        activities: (json['activities'] as List)
+            .map((e) => LearningActivity.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        xpReward: json['xpReward'] as int? ?? 50,
+        badgeName: json['badgeName'] as String? ?? '',
+        badgeIcon: json['badgeIcon'] as String?,
+        vocabWords: (json['vocabWords'] as List?)
+            ?.map((e) => VocabWord.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        shapeIntros: (json['shapeIntros'] as List?)
+            ?.map((e) => ShapeIntro.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
 }
-

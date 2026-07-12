@@ -55,7 +55,8 @@ class _MathHubScreenState extends State<MathHubScreen> {
     final StudentMathProgress? progress = mp.currentProgress;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF1A1A2E) : const Color(0xFFF0F4FF),
+      backgroundColor:
+          isDark ? const Color(0xFF1A1A2E) : const Color(0xFFF0F4FF),
       appBar: AppBar(
         title: const Text('Interactive Math'),
         backgroundColor: Colors.transparent,
@@ -63,26 +64,31 @@ class _MathHubScreenState extends State<MathHubScreen> {
       ),
       body: AuroraBackground(
         child: ResponsiveContent(
-        child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildHeader(theme, progress),
-            const SizedBox(height: 20),
-            Text('Select Grade', style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.bold,
-            )),
-            const SizedBox(height: 12),
-            ...List.generate(6, (i) => _buildGradeCard(i + 1, theme, colorScheme, progress)),
-            const SizedBox(height: 24),
-            if (progress != null) _buildProgressOverview(theme, colorScheme, mp, progress),
-          ],
-        ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildHeader(theme, progress),
+                const SizedBox(height: 20),
+                Text('Select Grade',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    )),
+                const SizedBox(height: 12),
+                ...List.generate(
+                    6,
+                    (i) =>
+                        _buildGradeCard(i + 1, theme, colorScheme, progress)),
+                const SizedBox(height: 24),
+                if (progress != null)
+                  _buildProgressOverview(theme, colorScheme, mp, progress),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
   }
 
   Widget _buildHeader(ThemeData theme, StudentMathProgress? progress) {
@@ -92,7 +98,10 @@ class _MathHubScreenState extends State<MathHubScreen> {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [colorScheme.primary, colorScheme.primary.withValues(alpha: 0.7)],
+          colors: [
+            colorScheme.primary,
+            colorScheme.primary.withValues(alpha: 0.7)
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -103,9 +112,9 @@ class _MathHubScreenState extends State<MathHubScreen> {
         children: [
           Text('Hello, ${widget.student.name}!',
               style: theme.textTheme.titleLarge?.copyWith(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          )),
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              )),
           const SizedBox(height: 4),
           Text('Ready for a math challenge?',
               style: TextStyle(color: Colors.white.withValues(alpha: 0.8))),
@@ -113,11 +122,14 @@ class _MathHubScreenState extends State<MathHubScreen> {
             const SizedBox(height: 16),
             Row(
               children: [
-                _headerStat('${progress.totalXp}', 'Total XP', Colors.amber, theme),
+                _headerStat(
+                    '${progress.totalXp}', 'Total XP', Colors.amber, theme),
                 const SizedBox(width: 16),
-                _headerStat('${progress.dailyStreak}', 'Day Streak', Colors.lightGreen, theme),
+                _headerStat('${progress.dailyStreak}', 'Day Streak',
+                    Colors.lightGreen, theme),
                 const SizedBox(width: 16),
-                _headerStat('${progress.weeklyActiveMinutes}', 'Min Active', Colors.cyan, theme),
+                _headerStat('${progress.weeklyActiveMinutes}', 'Min Active',
+                    Colors.cyan, theme),
               ],
             ),
           ],
@@ -130,17 +142,20 @@ class _MathHubScreenState extends State<MathHubScreen> {
     return Expanded(
       child: Column(
         children: [
-          Text(value, style: theme.textTheme.headlineSmall?.copyWith(
-            color: color,
-            fontWeight: FontWeight.bold,
-          )),
-          Text(label, style: const TextStyle(color: Colors.white70, fontSize: 11)),
+          Text(value,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: color,
+                fontWeight: FontWeight.bold,
+              )),
+          Text(label,
+              style: const TextStyle(color: Colors.white70, fontSize: 11)),
         ],
       ),
     );
   }
 
-  Widget _buildGradeCard(int grade, ThemeData theme, ColorScheme colorScheme, StudentMathProgress? progress) {
+  Widget _buildGradeCard(int grade, ThemeData theme, ColorScheme colorScheme,
+      StudentMathProgress? progress) {
     final color = _gradeColors[grade - 1];
     final isSelected = _selectedGrade == grade;
 
@@ -158,7 +173,8 @@ class _MathHubScreenState extends State<MathHubScreen> {
             child: Row(
               children: [
                 Container(
-                  width: 52, height: 52,
+                  width: 52,
+                  height: 52,
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(16),
@@ -172,17 +188,18 @@ class _MathHubScreenState extends State<MathHubScreen> {
                     children: [
                       Text('Grade $grade',
                           style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      )),
+                            fontWeight: FontWeight.bold,
+                          )),
                       Text(_gradeTopics(grade),
                           style: theme.textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      )),
+                            color: colorScheme.onSurfaceVariant,
+                          )),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: Colors.green.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
@@ -192,11 +209,12 @@ class _MathHubScreenState extends State<MathHubScreen> {
                     children: [
                       Icon(Icons.timer, size: 14, color: Colors.green.shade700),
                       const SizedBox(width: 4),
-                      Text('60s', style: TextStyle(
-                        color: Colors.green.shade700,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                      )),
+                      Text('60s',
+                          style: TextStyle(
+                            color: Colors.green.shade700,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                          )),
                     ],
                   ),
                 ),
@@ -219,8 +237,10 @@ class _MathHubScreenState extends State<MathHubScreen> {
     );
   }
 
-  Widget _buildProgressOverview(ThemeData theme, ColorScheme colorScheme, MathProvider mp, StudentMathProgress progress) {
-    final completedCount = progress.topicProgress.values.where((t) => t.totalAttempts > 0).length;
+  Widget _buildProgressOverview(ThemeData theme, ColorScheme colorScheme,
+      MathProvider mp, StudentMathProgress progress) {
+    final completedCount =
+        progress.topicProgress.values.where((t) => t.totalAttempts > 0).length;
     final totalTopics = MathTopic.values.length;
     final accuracy = mp.averageAccuracy(widget.student.id);
     return Container(
@@ -229,23 +249,28 @@ class _MathHubScreenState extends State<MathHubScreen> {
       decoration: BoxDecoration(
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.3)),
+        border: Border.all(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Progress Overview',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
-          _progressRow('Topics Started', '$completedCount / $totalTopics', completedCount / totalTopics, colorScheme),
+          _progressRow('Topics Started', '$completedCount / $totalTopics',
+              completedCount / totalTopics, colorScheme),
           const SizedBox(height: 8),
-          _progressRow('Average Accuracy', '${(accuracy * 100).toInt()}%', accuracy, colorScheme),
+          _progressRow('Average Accuracy', '${(accuracy * 100).toInt()}%',
+              accuracy, colorScheme),
         ],
       ),
     );
   }
 
-  Widget _progressRow(String label, String value, double fraction, ColorScheme colorScheme) {
+  Widget _progressRow(
+      String label, String value, double fraction, ColorScheme colorScheme) {
     return Row(
       children: [
         Expanded(
@@ -264,8 +289,10 @@ class _MathHubScreenState extends State<MathHubScreen> {
         const SizedBox(width: 8),
         SizedBox(
           width: 60,
-          child: Text(value, textAlign: TextAlign.right,
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+          child: Text(value,
+              textAlign: TextAlign.right,
+              style:
+                  const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         ),
       ],
     );
@@ -273,13 +300,20 @@ class _MathHubScreenState extends State<MathHubScreen> {
 
   String _gradeTopics(int grade) {
     switch (grade) {
-      case 1: return 'Counting, Addition, Subtraction, Shapes';
-      case 2: return 'Addition, Subtraction, Multiplication, Time';
-      case 3: return '× ÷, Fractions, Area, Place Value';
-      case 4: return '× ÷, Fractions, Decimals, Geometry';
-      case 5: return 'Fractions, Decimals, Word Problems';
-      case 6: return 'Fractions, Decimals, Ratios, Geometry';
-      default: return 'Math Practice';
+      case 1:
+        return 'Counting, Addition, Subtraction, Shapes';
+      case 2:
+        return 'Addition, Subtraction, Multiplication, Time';
+      case 3:
+        return '× ÷, Fractions, Area, Place Value';
+      case 4:
+        return '× ÷, Fractions, Decimals, Geometry';
+      case 5:
+        return 'Fractions, Decimals, Word Problems';
+      case 6:
+        return 'Fractions, Decimals, Ratios, Geometry';
+      default:
+        return 'Math Practice';
     }
   }
 }

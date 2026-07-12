@@ -41,8 +41,7 @@ class AnnouncementRepositoryImpl implements AnnouncementRepository {
       final cached = _cache.get(cacheKey);
       if (cached != null) {
         return (cached as List<dynamic>)
-            .map((e) =>
-                Announcement.fromMap(e as Map<String, dynamic>))
+            .map((e) => Announcement.fromMap(e as Map<String, dynamic>))
             .toList();
       }
     }

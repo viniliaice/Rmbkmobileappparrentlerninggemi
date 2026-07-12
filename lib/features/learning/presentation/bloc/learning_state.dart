@@ -7,7 +7,9 @@ abstract class LearningState extends Equatable {
 }
 
 class LearningInitial extends LearningState {}
+
 class LearningLoading extends LearningState {}
+
 class LearningLoaded extends LearningState {
   final List<LearningTopic> topics;
   final bool isMath;
@@ -15,6 +17,7 @@ class LearningLoaded extends LearningState {
   @override
   List<Object> get props => [topics, isMath];
 }
+
 class LearningError extends LearningState {
   final String message;
   const LearningError(this.message);

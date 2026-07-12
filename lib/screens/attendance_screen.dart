@@ -49,7 +49,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.error_outline, size: 48, color: colorScheme.error),
+                      Icon(Icons.error_outline,
+                          size: 48, color: colorScheme.error),
                       const SizedBox(height: 16),
                       Text(ap.error!),
                     ],
@@ -89,7 +90,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     if (index == 2) {
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 8),
-                        child: Text('History', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+                        child: Text('History',
+                            style: theme.textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold)),
                       );
                     }
                     final r = ap.records[index - headerCount];
@@ -106,8 +109,15 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(df.format(r.date), style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                                    Text(r.className, style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                                    Text(df.format(r.date),
+                                        style: theme.textTheme.bodyMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.w600)),
+                                    Text(r.className,
+                                        style: theme.textTheme.bodySmall
+                                            ?.copyWith(
+                                                color: colorScheme
+                                                    .onSurfaceVariant)),
                                   ],
                                 ),
                               ),
@@ -127,7 +137,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     );
   }
 
-  Widget _buildTodayCard(ThemeData theme, ColorScheme colorScheme, AttendanceRecord? todayRec) {
+  Widget _buildTodayCard(
+      ThemeData theme, ColorScheme colorScheme, AttendanceRecord? todayRec) {
     return AuroraCard(
       child: Container(
         width: double.infinity,
@@ -136,26 +147,42 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           borderRadius: BorderRadius.circular(20),
           gradient: LinearGradient(
             colors: [
-              todayRec == null ? colorScheme.surfaceContainerHighest : _statusColor(todayRec.status, colorScheme).withValues(alpha: 0.15),
-              todayRec == null ? colorScheme.surface : _statusColor(todayRec.status, colorScheme).withValues(alpha: 0.05),
+              todayRec == null
+                  ? colorScheme.surfaceContainerHighest
+                  : _statusColor(todayRec.status, colorScheme)
+                      .withValues(alpha: 0.15),
+              todayRec == null
+                  ? colorScheme.surface
+                  : _statusColor(todayRec.status, colorScheme)
+                      .withValues(alpha: 0.05),
             ],
           ),
         ),
         child: Column(
           children: [
             Icon(
-              todayRec == null ? Icons.help_outline : _statusIconData(todayRec.status),
+              todayRec == null
+                  ? Icons.help_outline
+                  : _statusIconData(todayRec.status),
               size: 48,
-              color: todayRec == null ? colorScheme.onSurfaceVariant : _statusColor(todayRec.status, colorScheme),
+              color: todayRec == null
+                  ? colorScheme.onSurfaceVariant
+                  : _statusColor(todayRec.status, colorScheme),
             ),
             const SizedBox(height: 8),
-            Text('Today', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+            Text('Today',
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: colorScheme.onSurfaceVariant)),
             const SizedBox(height: 4),
             Text(
-              todayRec == null ? 'No record yet' : todayRec.status.toUpperCase(),
+              todayRec == null
+                  ? 'No record yet'
+                  : todayRec.status.toUpperCase(),
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: todayRec == null ? colorScheme.onSurfaceVariant : _statusColor(todayRec.status, colorScheme),
+                color: todayRec == null
+                    ? colorScheme.onSurfaceVariant
+                    : _statusColor(todayRec.status, colorScheme),
               ),
             ),
           ],
@@ -164,7 +191,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     );
   }
 
-  Widget _buildStatsCard(ThemeData theme, ColorScheme colorScheme, AttendanceProvider ap, int total) {
+  Widget _buildStatsCard(ThemeData theme, ColorScheme colorScheme,
+      AttendanceProvider ap, int total) {
     return AuroraCard(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -173,9 +201,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _statItem(Icons.check_circle, 'Present', ap.summary['present'] ?? 0, Colors.green, theme),
-                _statItem(Icons.cancel, 'Absent', ap.summary['absent'] ?? 0, Colors.red, theme),
-                _statItem(Icons.access_time, 'Late', ap.summary['late'] ?? 0, Colors.orange, theme),
+                _statItem(Icons.check_circle, 'Present',
+                    ap.summary['present'] ?? 0, Colors.green, theme),
+                _statItem(Icons.cancel, 'Absent', ap.summary['absent'] ?? 0,
+                    Colors.red, theme),
+                _statItem(Icons.access_time, 'Late', ap.summary['late'] ?? 0,
+                    Colors.orange, theme),
               ],
             ),
             if (total > 0) ...[
@@ -187,12 +218,19 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   minHeight: 10,
                   backgroundColor: colorScheme.surfaceContainerHighest,
                   valueColor: AlwaysStoppedAnimation(
-                    ap.monthlyPercentage >= 80 ? Colors.green : ap.monthlyPercentage >= 60 ? Colors.orange : Colors.red,
+                    ap.monthlyPercentage >= 80
+                        ? Colors.green
+                        : ap.monthlyPercentage >= 60
+                            ? Colors.orange
+                            : Colors.red,
                   ),
                 ),
               ),
               const SizedBox(height: 8),
-              Text('${ap.monthlyPercentage.toStringAsFixed(1)}% monthly attendance', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+              Text(
+                  '${ap.monthlyPercentage.toStringAsFixed(1)}% monthly attendance',
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: colorScheme.onSurfaceVariant)),
             ],
           ],
         ),
@@ -200,19 +238,23 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     );
   }
 
-  Widget _statItem(IconData icon, String label, int count, Color color, ThemeData theme) {
+  Widget _statItem(
+      IconData icon, String label, int count, Color color, ThemeData theme) {
     return Column(
       children: [
         Icon(icon, color: color, size: 28),
         const SizedBox(height: 4),
-        Text('$count', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+        Text('$count',
+            style: theme.textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.bold)),
         Text(label, style: theme.textTheme.bodySmall),
       ],
     );
   }
 
   Widget _statusIcon(String status, ColorScheme colorScheme) {
-    return Icon(_statusIconData(status), color: _statusColor(status, colorScheme), size: 20);
+    return Icon(_statusIconData(status),
+        color: _statusColor(status, colorScheme), size: 20);
   }
 
   Widget _statusBadge(String status, ColorScheme colorScheme) {
@@ -222,25 +264,37 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         color: _statusColor(status, colorScheme).withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Text(status, style: TextStyle(color: _statusColor(status, colorScheme), fontWeight: FontWeight.w600, fontSize: 12)),
+      child: Text(status,
+          style: TextStyle(
+              color: _statusColor(status, colorScheme),
+              fontWeight: FontWeight.w600,
+              fontSize: 12)),
     );
   }
 
   Color _statusColor(String status, ColorScheme colorScheme) {
     switch (status.toLowerCase()) {
-      case 'present': return Colors.green;
-      case 'absent': return Colors.red;
-      case 'late': return Colors.orange;
-      default: return colorScheme.onSurfaceVariant;
+      case 'present':
+        return Colors.green;
+      case 'absent':
+        return Colors.red;
+      case 'late':
+        return Colors.orange;
+      default:
+        return colorScheme.onSurfaceVariant;
     }
   }
 
   IconData _statusIconData(String status) {
     switch (status.toLowerCase()) {
-      case 'present': return Icons.check_circle;
-      case 'absent': return Icons.cancel;
-      case 'late': return Icons.access_time;
-      default: return Icons.help_outline;
+      case 'present':
+        return Icons.check_circle;
+      case 'absent':
+        return Icons.cancel;
+      case 'late':
+        return Icons.access_time;
+      default:
+        return Icons.help_outline;
     }
   }
 }

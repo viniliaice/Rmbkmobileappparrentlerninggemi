@@ -24,8 +24,8 @@ class MathProvider extends ChangeNotifier {
 
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
-    final data = json.encode(
-        _allProgress.map((k, v) => MapEntry(k, v.toJson())));
+    final data =
+        json.encode(_allProgress.map((k, v) => MapEntry(k, v.toJson())));
     await prefs.setString(_storageKey, data);
   }
 
@@ -54,10 +54,10 @@ class MathProvider extends ChangeNotifier {
     required int personalBest,
   }) async {
     final prev = _ensure(studentId);
-    final accuracy = questionsAnswered > 0
-        ? correctAnswers / questionsAnswered
-        : 0.0;
-    final xpEarned = correctAnswers * 10 + (correctAnswers == questionsAnswered ? 50 : 0);
+    final accuracy =
+        questionsAnswered > 0 ? correctAnswers / questionsAnswered : 0.0;
+    final xpEarned =
+        correctAnswers * 10 + (correctAnswers == questionsAnswered ? 50 : 0);
     final result = SpeedChallengeResult(
       grade: grade,
       durationSeconds: durationSeconds,
@@ -77,11 +77,15 @@ class MathProvider extends ChangeNotifier {
         now.month != lastDate.month ||
         now.day != lastDate.day;
     final newStreak = isNewDay ? prev.dailyStreak + 1 : prev.dailyStreak;
-    final streakBonus = isNewDay && (now.difference(lastDate ?? now).inDays <= 1)
-        ? newStreak * 5
-        : isNewDay ? 1 : 0;
+    final streakBonus =
+        isNewDay && (now.difference(lastDate ?? now).inDays <= 1)
+            ? newStreak * 5
+            : isNewDay
+                ? 1
+                : 0;
 
-    final challenges = List<SpeedChallengeResult>.from(prev.recentSpeedChallenges);
+    final challenges =
+        List<SpeedChallengeResult>.from(prev.recentSpeedChallenges);
     challenges.add(result);
     if (challenges.length > 50) challenges.removeAt(0);
 
@@ -104,10 +108,14 @@ class MathProvider extends ChangeNotifier {
     required int timeSpentSeconds,
   }) async {
     final prev = _ensure(studentId);
-    final tp = prev.topicProgress[topic.name] ??
-        TopicProgress(topicId: topic.name);
+    final tp =
+        prev.topicProgress[topic.name] ?? TopicProgress(topicId: topic.name);
     final accuracy = totalQuestions > 0 ? score / totalQuestions : 0.0;
-    final stars = accuracy >= 0.9 ? 3 : accuracy >= 0.7 ? 2 : 1;
+    final stars = accuracy >= 0.9
+        ? 3
+        : accuracy >= 0.7
+            ? 2
+            : 1;
     final xpEarned = score * 15 + (stars == 3 ? 30 : 0);
 
     final newTp = tp.copyWith(
@@ -165,7 +173,9 @@ class MathProvider extends ChangeNotifier {
   }
 
   double averageAccuracy(String studentId) {
-    final topics = _ensure(studentId).topicProgress.values
+    final topics = _ensure(studentId)
+        .topicProgress
+        .values
         .where((t) => t.totalAttempts > 0)
         .toList();
     if (topics.isEmpty) return 0;

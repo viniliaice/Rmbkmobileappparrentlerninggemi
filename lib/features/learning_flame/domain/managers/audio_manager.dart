@@ -3,7 +3,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 /// Clean centralized manager for playbacks across interactive systems.
 class InteractiveLessonAudioManager {
-  static final InteractiveLessonAudioManager instance = InteractiveLessonAudioManager._();
+  static final InteractiveLessonAudioManager instance =
+      InteractiveLessonAudioManager._();
   InteractiveLessonAudioManager._();
 
   final FlutterTts _tts = FlutterTts();

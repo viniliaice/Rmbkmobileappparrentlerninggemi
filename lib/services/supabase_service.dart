@@ -35,7 +35,9 @@ class SupabaseService {
         .select('id, name, className, parentId')
         .eq('parentId', parentId);
 
-    return data.map((e) => Student.fromMap(e, e['id'] as String? ?? '')).toList();
+    return data
+        .map((e) => Student.fromMap(e, e['id'] as String? ?? ''))
+        .toList();
   }
 
   // ── Exam Results ────────────────────────────────────────────────
@@ -118,10 +120,8 @@ class SupabaseService {
   }
 
   Future<void> markMessageRead(String messageId) async {
-    await client
-        .from('messages')
-        .update({'readAt': DateTime.now().toIso8601String()})
-        .eq('id', messageId);
+    await client.from('messages').update(
+        {'readAt': DateTime.now().toIso8601String()}).eq('id', messageId);
   }
 
   Future<void> sendMessage(Map<String, dynamic> data) async {
@@ -219,6 +219,40 @@ class SupabaseService {
         .limit(limit);
 
     return data.map((e) => HomeworkItem.fromMap(e)).toList();
+  }
+
+  // ── Student Lesson Progress ─────────────────────────────────────
+
+  Future<void> saveLessonProgress({
+    required String studentId,
+    required String lessonId,
+    required bool completed,
+    required int xpEarned,
+    required int totalAttempts,
+    required int correctCount,
+    required int totalActivities,
+    required int timeSpentSeconds,
+    required DateTime? completedAt,
+  }) async {
+    await client.from('student_lesson_progress').upsert({
+      'student_id': studentId,
+      'lesson_id': lessonId,
+      'completed': completed,
+      'xp_earned': xpEarned,
+      'total_attempts': totalAttempts,
+      'correct_count': correctCount,
+      'total_activities': totalActivities,
+      'time_spent_seconds': timeSpentSeconds,
+      'completed_at': completedAt?.toIso8601String(),
+    });
+  }
+
+  Future<List<Map<String, dynamic>>> getLessonProgress(String studentId) async {
+    final List<dynamic> data = await client
+        .from('student_lesson_progress')
+        .select('*')
+        .eq('student_id', studentId);
+    return data.map((e) => e as Map<String, dynamic>).toList();
   }
 
   // ── User lookups (for compose screen) ───────────────────────────

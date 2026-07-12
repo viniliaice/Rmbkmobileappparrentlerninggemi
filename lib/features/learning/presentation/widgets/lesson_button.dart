@@ -13,7 +13,7 @@ class LessonButton extends StatefulWidget {
   final bool success;
   final IconData icon;
   final bool bounceOnDemand;
-  
+
   const LessonButton({
     super.key,
     required this.label,
@@ -41,14 +41,22 @@ class LessonButtonState extends State<LessonButton>
       duration: const Duration(milliseconds: 520),
     );
     _bounceScale = TweenSequence<double>([
-      TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.06)
-        .chain(CurveTween(curve: Curves.easeOutCubic)), weight: 30),
-      TweenSequenceItem(tween: Tween(begin: 1.06, end: 0.985)
-        .chain(CurveTween(curve: Curves.easeInOut)), weight: 25),
-      TweenSequenceItem(tween: Tween(begin: 0.985, end: 1.025)
-        .chain(CurveTween(curve: Curves.easeOut)), weight: 20),
-      TweenSequenceItem(tween: Tween(begin: 1.025, end: 1.0)
-        .chain(CurveTween(curve: Curves.elasticOut)), weight: 25),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.0, end: 1.06)
+              .chain(CurveTween(curve: Curves.easeOutCubic)),
+          weight: 30),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.06, end: 0.985)
+              .chain(CurveTween(curve: Curves.easeInOut)),
+          weight: 25),
+      TweenSequenceItem(
+          tween: Tween(begin: 0.985, end: 1.025)
+              .chain(CurveTween(curve: Curves.easeOut)),
+          weight: 20),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.025, end: 1.0)
+              .chain(CurveTween(curve: Curves.elasticOut)),
+          weight: 25),
     ]).animate(_bounceController);
   }
 
@@ -91,24 +99,29 @@ class LessonButtonState extends State<LessonButton>
           duration: const Duration(milliseconds: 200),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            boxShadow: enabled ? [
-              BoxShadow(
-                color: colorScheme.primary.withValues(alpha: 0.28),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-            ] : [],
+            boxShadow: enabled
+                ? [
+                    BoxShadow(
+                      color: colorScheme.primary.withValues(alpha: 0.28),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ]
+                : [],
           ),
           child: FilledButton.icon(
-            onPressed: enabled ? () {
-              HapticFeedback.lightImpact();
-              widget.onPressed!.call();
-            } : null,
+            onPressed: enabled
+                ? () {
+                    HapticFeedback.lightImpact();
+                    widget.onPressed!.call();
+                  }
+                : null,
             icon: AnimatedSwitcher(
               duration: const Duration(milliseconds: 220),
               child: widget.loading
                   ? SizedBox(
-                      width: 20, height: 20,
+                      width: 20,
+                      height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.4,
                         color: colorScheme.onPrimary,
@@ -121,7 +134,11 @@ class LessonButtonState extends State<LessonButton>
             label: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Text(
-                widget.loading ? 'Loading…' : widget.success ? 'Let\'s go!' : widget.label,
+                widget.loading
+                    ? 'Loading…'
+                    : widget.success
+                        ? 'Let\'s go!'
+                        : widget.label,
                 style: const TextStyle(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w700,

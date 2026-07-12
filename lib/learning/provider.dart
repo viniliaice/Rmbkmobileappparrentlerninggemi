@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../repositories/learning_repository.dart';
 import 'models/progress.dart';
 import 'models/achievement.dart';
@@ -19,9 +18,11 @@ class LearningProvider extends ChangeNotifier {
 
   final Map<String, Map<String, LessonProgress>> _progressByStudent = {};
   final Map<String, int> _xpByStudent = {};
-  Set<String> _unlockedAchievements = {};
-  DateTime? _lastActiveDate;
-  int _currentStreak = 0;
+
+  // Student-specific streaks and achievements to avoid sharing state
+  final Map<String, Set<String>> _unlockedAchievementsByStudent = {};
+  final Map<String, DateTime> _lastActiveDateByStudent = {};
+  final Map<String, int> _currentStreakByStudent = {};
 
   bool _loaded = false;
   Achievement? _lastUnlockedAchievement;
@@ -33,8 +34,6 @@ class LearningProvider extends ChangeNotifier {
   Map<String, Map<String, LessonProgress>> get progressByStudent =>
       _progressByStudent;
   Map<String, int> get xpByStudent => _xpByStudent;
-  Set<String> get unlockedAchievements => _unlockedAchievements;
-  int get currentStreak => _currentStreak;
   bool get loaded => _loaded;
   Achievement? get lastUnlockedAchievement => _lastUnlockedAchievement;
 
@@ -46,19 +45,36 @@ class LearningProvider extends ChangeNotifier {
   bool isLessonCompleted(String studentId, String lessonId) =>
       _progressByStudent[studentId]?[lessonId]?.completed ?? false;
 
-  bool isLessonUnlocked(String studentId, String lessonId,
-      List<dynamic> topicLessons) {
-    if (_progressByStudent[studentId] == null) return lessonId == topicLessons.first.id;
+  Set<String> getUnlockedAchievements(String studentId) =>
+      _unlockedAchievementsByStudent[studentId] ?? {};
+
+  int getStreak(String studentId) {
+    final lastActive = _lastActiveDateByStudent[studentId];
+    if (lastActive == null) return 0;
+    final now = DateTime.now();
+    final diff = now.difference(lastActive).inDays;
+    if (diff > 1) {
+      _currentStreakByStudent[studentId] = 0;
+    }
+    return _currentStreakByStudent[studentId] ?? 0;
+  }
+
+  bool isLessonUnlocked(
+      String studentId, String lessonId, List<LearningLesson> topicLessons) {
+    if (_progressByStudent[studentId] == null)
+      return lessonId == topicLessons.first.id;
     for (int i = 0; i < topicLessons.length; i++) {
       if (topicLessons[i].id == lessonId) {
         if (i == 0) return true;
-        return _progressByStudent[studentId]?[topicLessons[i - 1].id]?.completed ?? false;
+        return _progressByStudent[studentId]?[topicLessons[i - 1].id]
+                ?.completed ??
+            false;
       }
     }
     return false;
   }
 
-  double getTopicProgress(String studentId, List<dynamic> topicLessons) {
+  double getTopicProgress(String studentId, List<LearningLesson> topicLessons) {
     if (topicLessons.isEmpty) return 0;
     int completed = 0;
     for (final lesson in topicLessons) {
@@ -70,21 +86,42 @@ class LearningProvider extends ChangeNotifier {
   }
 
   int get totalAchievements => achievements.length;
-  int get unlockedCount => _unlockedAchievements.length;
+  int getUnlockedCount(String studentId) =>
+      _unlockedAchievementsByStudent[studentId]?.length ?? 0;
 
   int getCompletedLessonsCount(String studentId) {
     if (_progressByStudent[studentId] == null) return 0;
-    return _progressByStudent[studentId]!.values.where((p) => p.completed).length;
+    return _progressByStudent[studentId]!
+        .values
+        .where((p) => p.completed)
+        .length;
   }
 
   double getOverallAccuracy(String studentId) {
     if (_progressByStudent[studentId] == null) return 0;
-    final lessons = _progressByStudent[studentId]!.values.where((p) => p.totalActivities > 0);
+    final lessons = _progressByStudent[studentId]!
+        .values
+        .where((p) => p.totalActivities > 0);
     if (lessons.isEmpty) return 0;
     final totalCorrect = lessons.fold<int>(0, (sum, p) => sum + p.correctCount);
     final total = lessons.fold<int>(0, (sum, p) => sum + p.totalActivities);
     if (total == 0) return 0;
     return totalCorrect / total;
+  }
+
+  /// Asynchronously loads/syncs progress for a specific student.
+  Future<void> loadStudentProgress(String studentId) async {
+    try {
+      final list = await _learningRepository.loadProgress(studentId);
+      _progressByStudent[studentId] = {for (var p in list) p.lessonId: p};
+
+      final totalXp = list.fold<int>(0, (sum, p) => sum + p.xpEarned);
+      _xpByStudent[studentId] = totalXp;
+
+      notifyListeners();
+    } catch (e) {
+      debugPrint('Error loadStudentProgress: $e');
+    }
   }
 
   Future<void> loadProgress() async {
@@ -123,25 +160,50 @@ class LearningProvider extends ChangeNotifier {
         await prefs.remove(_xpKey);
       }
     }
-    final streakDay = prefs.getInt('learning_streak_day');
-    final streakCount = prefs.getInt('learning_streak_count');
-    if (streakDay != null && streakCount != null) {
-      _lastActiveDate = DateTime.fromMillisecondsSinceEpoch(streakDay);
-      _currentStreak = streakCount;
-      final now = DateTime.now();
-      final diff = now.difference(_lastActiveDate!).inDays;
-      if (diff > 1) _currentStreak = 0;
-    }
-    final achRaw = prefs.getString('learning_achievements');
-    if (achRaw != null) {
+
+    final streakCountRaw = prefs.getString('learning_streak_count_by_student');
+    if (streakCountRaw != null) {
       try {
-        _unlockedAchievements = (jsonDecode(achRaw) as List<dynamic>).cast<String>().toSet();
-      } catch (e, stackTrace) {
-        debugPrint('LOAD_ACHIEVEMENTS_ERROR: $e');
-        debugPrint(stackTrace.toString());
-        await prefs.remove('learning_achievements');
+        final decoded = jsonDecode(streakCountRaw) as Map<String, dynamic>;
+        for (final entry in decoded.entries) {
+          _currentStreakByStudent[entry.key] = entry.value as int;
+        }
+      } catch (e) {
+        debugPrint('LOAD_STREAK_COUNT_ERROR: $e');
       }
     }
+
+    final streakDayRaw = prefs.getString('learning_streak_day_by_student');
+    if (streakDayRaw != null) {
+      try {
+        final decoded = jsonDecode(streakDayRaw) as Map<String, dynamic>;
+        for (final entry in decoded.entries) {
+          _lastActiveDateByStudent[entry.key] =
+              DateTime.fromMillisecondsSinceEpoch(entry.value as int);
+        }
+      } catch (e) {
+        debugPrint('LOAD_STREAK_DAY_ERROR: $e');
+      }
+    }
+
+    final achRaw = prefs.getString('learning_achievements_by_student');
+    if (achRaw != null) {
+      try {
+        final decoded = jsonDecode(achRaw) as Map<String, dynamic>;
+        for (final entry in decoded.entries) {
+          _unlockedAchievementsByStudent[entry.key] =
+              (entry.value as List<dynamic>).cast<String>().toSet();
+        }
+      } catch (e) {
+        debugPrint('LOAD_ACHIEVEMENTS_ERROR: $e');
+      }
+    }
+
+    // Best-effort remote retry synchronization
+    try {
+      await _learningRepository.syncPendingProgress();
+    } catch (_) {}
+
     _loaded = true;
     notifyListeners();
   }
@@ -158,19 +220,33 @@ class LearningProvider extends ChangeNotifier {
     }
     await prefs.setString(_prefsKey, jsonEncode(encoded));
     await prefs.setString(_xpKey, jsonEncode(_xpByStudent));
-    await prefs.setString('learning_achievements', jsonEncode(_unlockedAchievements.toList()));
-    await prefs.setInt('learning_streak_day', _lastActiveDate?.millisecondsSinceEpoch ?? 0);
-    await prefs.setInt('learning_streak_count', _currentStreak);
+
+    final streakCountEncoded =
+        _currentStreakByStudent.map((k, v) => MapEntry(k, v));
+    await prefs.setString(
+        'learning_streak_count_by_student', jsonEncode(streakCountEncoded));
+
+    final streakDayEncoded = _lastActiveDateByStudent
+        .map((k, v) => MapEntry(k, v.millisecondsSinceEpoch));
+    await prefs.setString(
+        'learning_streak_day_by_student', jsonEncode(streakDayEncoded));
+
+    final achEncoded =
+        _unlockedAchievementsByStudent.map((k, v) => MapEntry(k, v.toList()));
+    await prefs.setString(
+        'learning_achievements_by_student', jsonEncode(achEncoded));
   }
 
   int getTotalTimeSpent(String studentId) {
     if (_progressByStudent[studentId] == null) return 0;
-    return _progressByStudent[studentId]!.values
+    return _progressByStudent[studentId]!
+        .values
         .fold<int>(0, (sum, p) => sum + p.timeSpentInSeconds);
   }
 
   Future<Achievement?> completeLesson(
-      String studentId, String lessonId, int correctCount, int totalActivities, {int timeSpentInSeconds = 0}) async {
+      String studentId, String lessonId, int correctCount, int totalActivities,
+      {int timeSpentInSeconds = 0}) async {
     _progressByStudent.putIfAbsent(studentId, () => {});
     final existing = _progressByStudent[studentId]![lessonId];
     _xpByStudent.putIfAbsent(studentId, () => 0);
@@ -178,7 +254,8 @@ class LearningProvider extends ChangeNotifier {
     final lesson = await _findLesson(lessonId);
     if (lesson == null) return null;
 
-    final xpGained = lesson.xpReward;
+    final isAlreadyCompleted = existing?.completed ?? false;
+    final xpGained = isAlreadyCompleted ? 0 : lesson.xpReward;
     _xpByStudent[studentId] = _xpByStudent[studentId]! + xpGained;
 
     final updatedProgress = LessonProgress(
@@ -188,80 +265,79 @@ class LearningProvider extends ChangeNotifier {
       totalAttempts: (existing?.totalAttempts ?? 0) + 1,
       correctCount: (existing?.correctCount ?? 0) + correctCount,
       totalActivities: (existing?.totalActivities ?? 0) + totalActivities,
-      timeSpentInSeconds: (existing?.timeSpentInSeconds ?? 0) + timeSpentInSeconds,
+      timeSpentInSeconds:
+          (existing?.timeSpentInSeconds ?? 0) + timeSpentInSeconds,
       lastAttemptedAt: DateTime.now(),
       completedAt: DateTime.now(),
     );
 
     _progressByStudent[studentId]![lessonId] = updatedProgress;
 
-    _updateStreak();
+    _updateStreak(studentId);
     _lastUnlockedAchievement = _checkNewAchievements(studentId);
 
     // Save locally first
     await _saveProgress();
 
-    // Resilient offline-first Supabase sync integration
-    try {
-      final supabase = Supabase.instance.client;
-      await supabase.from('student_lesson_progress').upsert({
-        'student_id': studentId,
-        'lesson_id': lessonId,
-        'completed': true,
-        'xp_earned': updatedProgress.xpEarned,
-        'total_attempts': updatedProgress.totalAttempts,
-        'correct_count': updatedProgress.correctCount,
-        'total_activities': updatedProgress.totalActivities,
-        'time_spent_seconds': updatedProgress.timeSpentInSeconds,
-        'completed_at': updatedProgress.completedAt?.toIso8601String(),
-      });
-    } catch (e) {
-      // Gracefully handle offline states or database setup exceptions
-      debugPrint('SUPABASE_SYNC_OFFLINE_OR_PENDING: $e');
-    }
+    // Async repository-first background save & synchronization
+    _learningRepository
+        .saveProgress(studentId, updatedProgress)
+        .catchError((e) {
+      debugPrint('Background progress sync failed: $e');
+    });
 
     notifyListeners();
     return _lastUnlockedAchievement;
   }
 
-  void _updateStreak() {
+  void _updateStreak(String studentId) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    if (_lastActiveDate == null) {
-      _currentStreak = 1;
+    final lastActive = _lastActiveDateByStudent[studentId];
+
+    if (lastActive == null) {
+      _currentStreakByStudent[studentId] = 1;
     } else {
-      final last = DateTime(_lastActiveDate!.year, _lastActiveDate!.month, _lastActiveDate!.day);
+      final last = DateTime(lastActive.year, lastActive.month, lastActive.day);
       final diff = today.difference(last).inDays;
       if (diff == 1) {
-        _currentStreak++;
+        _currentStreakByStudent[studentId] =
+            (_currentStreakByStudent[studentId] ?? 0) + 1;
       } else if (diff > 1) {
-        _currentStreak = 1;
+        _currentStreakByStudent[studentId] = 1;
       }
     }
-    _lastActiveDate = today;
+    _lastActiveDateByStudent[studentId] = today;
   }
 
   Achievement? _checkNewAchievements(String studentId) {
     final xp = _xpByStudent[studentId] ?? 0;
     final completed = getCompletedLessonsCount(studentId);
     final accuracy = getOverallAccuracy(studentId);
+    final streak = getStreak(studentId);
+
+    _unlockedAchievementsByStudent.putIfAbsent(studentId, () => {});
+    final unlockedSet = _unlockedAchievementsByStudent[studentId]!;
 
     for (final ach in achievements) {
-      if (_unlockedAchievements.contains(ach.id)) continue;
+      if (unlockedSet.contains(ach.id)) continue;
       bool unlock = false;
       if (ach.id == 'first_lesson' && completed >= 1) unlock = true;
       if (ach.id == 'five_lessons' && completed >= 5) unlock = true;
       if (ach.id == 'ten_lessons' && completed >= 10) unlock = true;
       if (ach.id == 'xp_100' && xp >= 100) unlock = true;
       if (ach.id == 'xp_500' && xp >= 500) unlock = true;
-      if (ach.id == 'perfect_accuracy' && accuracy >= 0.9 && completed >= 3) unlock = true;
-      if (ach.id == 'streak_3' && _currentStreak >= 3) unlock = true;
-      if (ach.id == 'streak_7' && _currentStreak >= 7) unlock = true;
-      if (ach.id == 'math_starter' && _isSubjectCompleted(studentId, true) >= 3) unlock = true;
-      if (ach.id == 'eng_starter' && _isSubjectCompleted(studentId, false) >= 3) unlock = true;
+      if (ach.id == 'perfect_accuracy' && accuracy >= 0.9 && completed >= 3)
+        unlock = true;
+      if (ach.id == 'streak_3' && streak >= 3) unlock = true;
+      if (ach.id == 'streak_7' && streak >= 7) unlock = true;
+      if (ach.id == 'math_starter' && _isSubjectCompleted(studentId, true) >= 3)
+        unlock = true;
+      if (ach.id == 'eng_starter' && _isSubjectCompleted(studentId, false) >= 3)
+        unlock = true;
       if (ach.id == 'scholar' && completed >= 15) unlock = true;
       if (unlock) {
-        _unlockedAchievements.add(ach.id);
+        unlockedSet.add(ach.id);
         return ach;
       }
     }
@@ -291,7 +367,8 @@ class LearningProvider extends ChangeNotifier {
     return _learningRepository.findLesson(lessonId);
   }
 
-  Future<Map<String, List<String>>> getWeakStrongTopics(String studentId) async {
+  Future<Map<String, List<String>>> getWeakStrongTopics(
+      String studentId) async {
     final weak = <String>[];
     final strong = <String>[];
     final math = await _learningRepository.getMathTopics();

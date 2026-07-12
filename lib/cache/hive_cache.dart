@@ -82,9 +82,8 @@ class HiveCache {
   /// Removes all cache entries whose key starts with [prefix].
   Future<void> invalidateAll(String prefix) async {
     await _ensureInit();
-    final keysToDelete = _box!.keys
-        .where((k) => (k as String).startsWith(prefix))
-        .toList();
+    final keysToDelete =
+        _box!.keys.where((k) => (k as String).startsWith(prefix)).toList();
     for (final key in keysToDelete) {
       await _box!.delete(key);
     }

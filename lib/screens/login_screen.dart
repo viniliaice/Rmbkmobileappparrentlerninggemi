@@ -87,7 +87,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ],
                     ),
-                    child: const Icon(Icons.school_rounded, size: 44, color: Colors.white),
+                    child: const Icon(Icons.school_rounded,
+                        size: 44, color: Colors.white),
                   ),
                   const SizedBox(height: 20),
                   Text(
@@ -114,7 +115,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           keyboardType: TextInputType.emailAddress,
                           decoration: InputDecoration(
                             labelText: 'Email',
-                            prefixIcon: Icon(Icons.email_outlined, color: theme.colorScheme.primary),
+                            prefixIcon: Icon(Icons.email_outlined,
+                                color: theme.colorScheme.primary),
                           ),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
@@ -132,13 +134,17 @@ class _LoginScreenState extends State<LoginScreen> {
                           obscureText: _obscurePassword,
                           decoration: InputDecoration(
                             labelText: 'Password',
-                            prefixIcon: Icon(Icons.lock_outlined, color: theme.colorScheme.primary),
+                            prefixIcon: Icon(Icons.lock_outlined,
+                                color: theme.colorScheme.primary),
                             suffixIcon: IconButton(
                               icon: Icon(
-                                _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                                _obscurePassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
-                              onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                              onPressed: () => setState(
+                                  () => _obscurePassword = !_obscurePassword),
                             ),
                           ),
                           validator: (value) {
@@ -153,18 +159,25 @@ class _LoginScreenState extends State<LoginScreen> {
                           children: [
                             Checkbox(
                               value: _rememberMe,
-                              onChanged: (v) => setState(() => _rememberMe = v ?? false),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+                              onChanged: (v) =>
+                                  setState(() => _rememberMe = v ?? false),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(6)),
                             ),
-                            Text('Remember Me', style: theme.textTheme.bodyMedium),
+                            Text('Remember Me',
+                                style: theme.textTheme.bodyMedium),
                             const Spacer(),
                             TextButton(
                               onPressed: () {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Password reset coming soon')),
+                                  const SnackBar(
+                                      content:
+                                          Text('Password reset coming soon')),
                                 );
                               },
-                              child: Text('Forgot?', style: TextStyle(color: theme.colorScheme.primary)),
+                              child: Text('Forgot?',
+                                  style: TextStyle(
+                                      color: theme.colorScheme.primary)),
                             ),
                           ],
                         ),
@@ -177,7 +190,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       return AuroraButton(
                         label: 'Sign In',
                         icon: Icons.arrow_forward_rounded,
-                        onPressed: auth.status == AuthStatus.loading ? null : _login,
+                        onPressed:
+                            auth.status == AuthStatus.loading ? null : _login,
                         loading: auth.status == AuthStatus.loading,
                       );
                     },

@@ -11,16 +11,16 @@ class VocabWord {
   const VocabWord(this.emoji, this.word, this.definition, this.example);
 
   Map<String, dynamic> toJson() => {
-    'emoji': emoji,
-    'word': word,
-    'definition': definition,
-    'example': example,
-  };
+        'emoji': emoji,
+        'word': word,
+        'definition': definition,
+        'example': example,
+      };
 
   factory VocabWord.fromJson(Map<String, dynamic> json) => VocabWord(
-    json['emoji'] as String,
-    json['word'] as String,
-    json['definition'] as String,
-    json['example'] as String,
-  );
+        json['emoji'] as String,
+        json['word'] as String,
+        json['definition'] as String,
+        json['example'] as String,
+      );
 }

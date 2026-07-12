@@ -82,17 +82,19 @@ class MessageRepositoryImpl implements MessageRepository {
     // Cache the raw DTO maps for offline deserialization.
     await _cache.put(
       cacheKey,
-      dtos.map((d) => {
-            'id': d.id,
-            'senderId': d.senderId,
-            'senderName': d.senderName,
-            'recipientId': d.recipientId,
-            'recipientName': d.recipientName,
-            'subject': d.subject,
-            'body': d.body,
-            'readAt': d.isRead ? DateTime.now().toIso8601String() : null,
-            'createdAt': d.createdAt.toIso8601String(),
-          }).toList(),
+      dtos
+          .map((d) => {
+                'id': d.id,
+                'senderId': d.senderId,
+                'senderName': d.senderName,
+                'recipientId': d.recipientId,
+                'recipientName': d.recipientName,
+                'subject': d.subject,
+                'body': d.body,
+                'readAt': d.isRead ? DateTime.now().toIso8601String() : null,
+                'createdAt': d.createdAt.toIso8601String(),
+              })
+          .toList(),
       ttl: CacheKeys.messagesTtl,
     );
 

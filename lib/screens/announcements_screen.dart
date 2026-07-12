@@ -49,7 +49,8 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.error_outline, size: 48, color: colorScheme.error),
+                        Icon(Icons.error_outline,
+                            size: 48, color: colorScheme.error),
                         const SizedBox(height: 16),
                         Text(ap.error!),
                       ],
@@ -64,9 +65,11 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.campaign_outlined, size: 64, color: colorScheme.onSurfaceVariant),
+                        Icon(Icons.campaign_outlined,
+                            size: 64, color: colorScheme.onSurfaceVariant),
                         const SizedBox(height: 16),
-                        Text('No announcements yet', style: theme.textTheme.bodyLarge),
+                        Text('No announcements yet',
+                            style: theme.textTheme.bodyLarge),
                       ],
                     ),
                   ),
@@ -75,7 +78,8 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
               return RefreshIndicator(
                 onRefresh: () async {
                   final sp = context.read<StudentProvider>();
-                  final classes = sp.children.map((c) => c.className).toSet().toList();
+                  final classes =
+                      sp.children.map((c) => c.className).toSet().toList();
                   if (classes.isNotEmpty) {
                     await ap.loadAnnouncements(classes);
                   }
@@ -108,22 +112,32 @@ class _AnnouncementsScreenState extends State<AnnouncementsScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Icon(Icons.campaign, size: 20, color: colorScheme.primary),
+                                  Icon(Icons.campaign,
+                                      size: 20, color: colorScheme.primary),
                                   const SizedBox(width: 8),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 3),
                                     decoration: BoxDecoration(
                                       color: colorScheme.primaryContainer,
                                       borderRadius: BorderRadius.circular(12),
                                     ),
-                                    child: Text(a.className, style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+                                    child: Text(a.className,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.w600)),
                                   ),
                                   const Spacer(),
-                                  Text(df.format(a.createdAt), style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                                  Text(df.format(a.createdAt),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                              color: colorScheme
+                                                  .onSurfaceVariant)),
                                 ],
                               ),
                               const SizedBox(height: 12),
-                              Text(a.message, style: theme.textTheme.bodyMedium),
+                              Text(a.message,
+                                  style: theme.textTheme.bodyMedium),
                             ],
                           ),
                         ),

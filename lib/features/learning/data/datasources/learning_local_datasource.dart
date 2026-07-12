@@ -19,15 +19,15 @@ class LearningLocalDataSourceImpl implements LearningLocalDataSource {
 
   @override
   Future<List<LearningTopic>> getMathTopics() => _loadTopics(
-    assetPath: 'assets/data/learning_math.json',
-    cacheKey: _mathCacheKey,
-  );
+        assetPath: 'assets/data/learning_math.json',
+        cacheKey: _mathCacheKey,
+      );
 
   @override
   Future<List<LearningTopic>> getEnglishTopics() => _loadTopics(
-    assetPath: 'assets/data/learning_english.json',
-    cacheKey: _englishCacheKey,
-  );
+        assetPath: 'assets/data/learning_english.json',
+        cacheKey: _englishCacheKey,
+      );
 
   Future<List<LearningTopic>> _loadTopics({
     required String assetPath,
@@ -49,8 +49,10 @@ class LearningLocalDataSourceImpl implements LearningLocalDataSource {
     try {
       final jsonStr = await rootBundle.loadString(assetPath);
       final List decoded = json.decode(jsonStr) as List;
-      final topics = decoded.map((e) => LearningTopic.fromJson(e as Map<String, dynamic>)).toList();
-      
+      final topics = decoded
+          .map((e) => LearningTopic.fromJson(e as Map<String, dynamic>))
+          .toList();
+
       // 3. Cache for offline use
       await cacheTopics(cacheKey, topics);
       return topics;

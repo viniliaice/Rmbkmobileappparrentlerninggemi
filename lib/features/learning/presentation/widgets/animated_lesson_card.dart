@@ -21,7 +21,8 @@ class AnimatedLessonCard extends StatefulWidget {
     super.key,
     this.title = 'Addition Adventure',
     this.subtitle = 'Add numbers together',
-    this.description = 'Learn to add numbers up to 20 with fun visual counting. Perfect for young mathematicians!',
+    this.description =
+        'Learn to add numbers up to 20 with fun visual counting. Perfect for young mathematicians!',
     this.difficulty = 1,
     this.durationMinutes = 8,
     this.xpReward = 50,
@@ -50,7 +51,11 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     if (mounted) widget.onStart?.call();
     // reset after a moment if staying on card
     await Future.delayed(const Duration(milliseconds: 800));
-    if (mounted) setState(() { _happy = false; _success = false; });
+    if (mounted)
+      setState(() {
+        _happy = false;
+        _success = false;
+      });
   }
 
   @override
@@ -64,7 +69,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
       final cardPadding = isWide ? 28.0 : 20.0;
 
       return Semantics(
-        label: '${widget.title}. ${widget.subtitle}. Difficulty level ${widget.difficulty} of 3. ${widget.durationMinutes} minutes. ${widget.xpReward} XP.',
+        label:
+            '${widget.title}. ${widget.subtitle}. Difficulty level ${widget.difficulty} of 3. ${widget.durationMinutes} minutes. ${widget.xpReward} XP.',
         button: false,
         child: Container(
           constraints: const BoxConstraints(maxWidth: 640),
@@ -73,13 +79,15 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: isDark ? const [
-                Color(0xFF1B2447),
-                Color(0xFF1A1F38),
-              ] : const [
-                Color(0xFFFFF9F0),
-                Color(0xFFF0F7FF),
-              ],
+              colors: isDark
+                  ? const [
+                      Color(0xFF1B2447),
+                      Color(0xFF1A1F38),
+                    ]
+                  : const [
+                      Color(0xFFFFF9F0),
+                      Color(0xFFF0F7FF),
+                    ],
             ),
             boxShadow: [
               BoxShadow(
@@ -126,7 +134,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
             const SizedBox(width: 8),
             DurationChip(minutes: widget.durationMinutes),
             const Spacer(),
-            LessonBadge(label: '${widget.xpReward} XP', icon: Icons.bolt_rounded),
+            LessonBadge(
+                label: '${widget.xpReward} XP', icon: Icons.bolt_rounded),
           ],
         ),
         const SizedBox(height: 18),
@@ -143,26 +152,29 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           ),
         ),
         const SizedBox(height: 16),
-        Text(widget.title,
+        Text(
+          widget.title,
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.2,
-            height: 1.15,
-          ),
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.2,
+                height: 1.15,
+              ),
         ),
         const SizedBox(height: 6),
-        Text(widget.subtitle,
+        Text(
+          widget.subtitle,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: Theme.of(context).colorScheme.primary,
-            fontWeight: FontWeight.w600,
-          ),
+                color: Theme.of(context).colorScheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 10),
-        Text(widget.description,
+        Text(
+          widget.description,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
-            height: 1.5,
-          ),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                height: 1.5,
+              ),
         ),
         const SizedBox(height: 18),
         _buildFeatureRow(context),
@@ -172,7 +184,9 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           child: LessonButton(
             key: _buttonKey,
             label: widget.isCompleted ? 'Play Again' : 'Start Lesson',
-            icon: widget.isCompleted ? Icons.replay_rounded : Icons.play_arrow_rounded,
+            icon: widget.isCompleted
+                ? Icons.replay_rounded
+                : Icons.play_arrow_rounded,
             success: _success,
             onPressed: _handleStart,
           ),
@@ -205,24 +219,28 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
                 DifficultyChip(level: widget.difficulty),
                 DurationChip(minutes: widget.durationMinutes),
                 LessonBadge(label: '${widget.xpReward} XP'),
-                LessonBadge(label: widget.badgeLabel, icon: Icons.emoji_events_rounded),
+                LessonBadge(
+                    label: widget.badgeLabel, icon: Icons.emoji_events_rounded),
               ]),
               const SizedBox(height: 14),
-              Text(widget.title,
+              Text(
+                widget.title,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.3,
                 ),
               ),
               const SizedBox(height: 4),
-              Text(widget.subtitle,
+              Text(
+                widget.subtitle,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 10),
-              Text(widget.description,
+              Text(
+                widget.description,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                   height: 1.55,
@@ -234,7 +252,9 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
               LessonButton(
                 key: _buttonKey,
                 label: widget.isCompleted ? 'Play Again' : 'Start Lesson',
-                icon: widget.isCompleted ? Icons.replay_rounded : Icons.play_arrow_rounded,
+                icon: widget.isCompleted
+                    ? Icons.replay_rounded
+                    : Icons.play_arrow_rounded,
                 success: _success,
                 onPressed: _handleStart,
               ),
@@ -255,19 +275,22 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     return Wrap(
       spacing: 14,
       runSpacing: 8,
-      children: items.map((e) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(e.$1, size: 16, color: cs.onSurfaceVariant),
-          const SizedBox(width: 6),
-          Text(e.$2,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: cs.onSurfaceVariant,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      )).toList(),
+      children: items
+          .map((e) => Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(e.$1, size: 16, color: cs.onSurfaceVariant),
+                  const SizedBox(width: 6),
+                  Text(
+                    e.$2,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                ],
+              ))
+          .toList(),
     );
   }
 }

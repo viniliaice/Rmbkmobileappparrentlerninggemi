@@ -38,8 +38,7 @@ class AuroraScaffold extends StatelessWidget {
       body: AuroraBackground(
         child: Column(
           children: [
-            if (hasAppBar)
-              _buildAppBar(context, theme),
+            if (hasAppBar) _buildAppBar(context, theme),
             Expanded(child: body),
             if (navItems != null && currentIndex != null && onNavTap != null)
               SafeArea(

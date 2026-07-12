@@ -6,6 +6,7 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/message_provider.dart';
 import '../../login_screen.dart';
 import 'package:provider/provider.dart';
+
 class QuickActions extends StatelessWidget {
   const QuickActions({super.key});
 
@@ -48,8 +49,7 @@ class QuickActions extends StatelessWidget {
                   label: 'Messages',
                   gradient: const [Color(0xFF9B59B6), Color(0xFFB39DDB)],
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                        builder: (_) => const MessagesScreen()),
+                    MaterialPageRoute(builder: (_) => const MessagesScreen()),
                   ),
                 ),
               ),

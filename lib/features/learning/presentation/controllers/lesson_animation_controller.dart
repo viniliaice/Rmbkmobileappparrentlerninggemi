@@ -104,7 +104,8 @@ class LessonCharacterHandle {
     this.speedNumber,
   });
 
-  factory LessonCharacterHandle.fromController(StateMachineController controller) {
+  factory LessonCharacterHandle.fromController(
+      StateMachineController controller) {
     return LessonCharacterHandle(
       controller: controller,
       bumpTrigger: LessonAnimationController.findTrigger(

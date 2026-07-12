@@ -23,7 +23,8 @@ class HomeworkItem {
     this.teacherId,
   });
 
-  bool get isOverdue => dueDate.isBefore(DateTime.now()) && status != 'completed';
+  bool get isOverdue =>
+      dueDate.isBefore(DateTime.now()) && status != 'completed';
 
   bool get isCompleted => status == 'completed';
 

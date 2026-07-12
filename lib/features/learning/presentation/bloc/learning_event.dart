@@ -7,4 +7,5 @@ abstract class LearningEvent extends Equatable {
 }
 
 class LoadMathTopics extends LearningEvent {}
+
 class LoadEnglishTopics extends LearningEvent {}

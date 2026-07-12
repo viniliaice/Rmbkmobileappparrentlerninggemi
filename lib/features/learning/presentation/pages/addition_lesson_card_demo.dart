@@ -42,12 +42,14 @@ class _AdditionLessonCardDemoState extends State<AdditionLessonCardDemo> {
       darkTheme: darkTheme,
       themeMode: _mode,
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(_textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(_textScale)),
         child: child!,
       ),
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Addition Lesson Card',
+          title: const Text(
+            'Addition Lesson Card',
             style: TextStyle(fontWeight: FontWeight.w700),
           ),
           centerTitle: false,
@@ -58,7 +60,8 @@ class _AdditionLessonCardDemoState extends State<AdditionLessonCardDemo> {
                   ? Icons.light_mode_rounded
                   : Icons.dark_mode_rounded),
               onPressed: () => setState(() {
-                _mode = _mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+                _mode =
+                    _mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
               }),
             ),
             PopupMenuButton<double>(
@@ -112,16 +115,16 @@ class _AdditionLessonCardDemoState extends State<AdditionLessonCardDemo> {
                 Text(
                   'Starts: $_starts  •  Tap the character to wave  •  60 FPS',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Rive: assets/rive/math_racer.riv  •  StateMachine: bumpy',
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                   textAlign: TextAlign.center,
                 ),
               ],

@@ -10,7 +10,6 @@ import '../widgets/celebration.dart';
 import '../widgets/pronounce_button.dart';
 import '../widgets/geo_shapes.dart';
 
-
 class LessonScreen extends StatefulWidget {
   final Student student;
   final LearningLesson lesson;
@@ -71,30 +70,30 @@ class _LessonScreenState extends State<LessonScreen> {
               Expanded(
                 child: ResponsiveContent(
                   child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(16),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 400),
-                    transitionBuilder: (child, animation) {
-                      return SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(0, 0.25),
-                          end: Offset.zero,
-                        ).animate(animation),
-                        child: FadeTransition(
-                          opacity: animation,
-                          child: child,
-                        ),
-                      );
-                    },
-                    child: _buildCurrentStep(theme, colorScheme),
+                    padding: const EdgeInsets.all(16),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 400),
+                      transitionBuilder: (child, animation) {
+                        return SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, 0.25),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: _buildCurrentStep(theme, colorScheme),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-        if (_showCelebration)
-          CelebrationOverlay(
+            ],
+          ),
+          if (_showCelebration)
+            CelebrationOverlay(
               title: 'Lesson Complete!',
               subtitle: widget.lesson.objective,
               xpGained: widget.lesson.xpReward,
@@ -130,9 +129,9 @@ class _LessonScreenState extends State<LessonScreen> {
           const SizedBox(width: 12),
           Text('${_currentStep + 1}/$totalSteps',
               style: theme.textTheme.labelSmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            fontWeight: FontWeight.w600,
-          )),
+                color: colorScheme.onSurfaceVariant,
+                fontWeight: FontWeight.w600,
+              )),
         ],
       ),
     );
@@ -155,19 +154,19 @@ class _LessonScreenState extends State<LessonScreen> {
       children: [
         const SizedBox(height: 16),
         Container(
-          width: 80, height: 80,
+          width: 80,
+          height: 80,
           decoration: BoxDecoration(
             color: widget.color.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(24),
           ),
-          child: Icon(Icons.menu_book_rounded,
-              color: widget.color, size: 40),
+          child: Icon(Icons.menu_book_rounded, color: widget.color, size: 40),
         ),
         const SizedBox(height: 20),
         Text(widget.lesson.title,
             style: theme.textTheme.headlineSmall?.copyWith(
-          fontWeight: FontWeight.bold,
-        )),
+              fontWeight: FontWeight.bold,
+            )),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -177,10 +176,10 @@ class _LessonScreenState extends State<LessonScreen> {
           ),
           child: Text('+${widget.lesson.xpReward} XP on completion',
               style: TextStyle(
-            color: widget.color,
-            fontWeight: FontWeight.w600,
-            fontSize: 13,
-          )),
+                color: widget.color,
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+              )),
         ),
         const SizedBox(height: 24),
         Container(
@@ -194,33 +193,37 @@ class _LessonScreenState extends State<LessonScreen> {
             children: [
               Text('Learning Objective',
                   style: theme.textTheme.labelLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              )),
+                    fontWeight: FontWeight.w600,
+                  )),
               const SizedBox(height: 8),
               Text(widget.lesson.objective,
                   style: theme.textTheme.bodyLarge?.copyWith(
-                height: 1.5,
-              )),
+                    height: 1.5,
+                  )),
               const SizedBox(height: 16),
               Text('What You\'ll Learn',
                   style: theme.textTheme.labelLarge?.copyWith(
-                fontWeight: FontWeight.w600,
-              )),
+                    fontWeight: FontWeight.w600,
+                  )),
               const SizedBox(height: 12),
-              if (widget.lesson.vocabWords != null && widget.lesson.vocabWords!.isNotEmpty) ...[
+              if (widget.lesson.vocabWords != null &&
+                  widget.lesson.vocabWords!.isNotEmpty) ...[
                 ..._buildVocabCards(theme, colorScheme),
               ],
-              if (widget.lesson.shapeIntros != null && widget.lesson.shapeIntros!.isNotEmpty) ...[
+              if (widget.lesson.shapeIntros != null &&
+                  widget.lesson.shapeIntros!.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 ..._buildShapeCards(theme, colorScheme),
               ],
-              if ((widget.lesson.vocabWords == null || widget.lesson.vocabWords!.isEmpty) &&
-                  (widget.lesson.shapeIntros == null || widget.lesson.shapeIntros!.isEmpty)) ...[
+              if ((widget.lesson.vocabWords == null ||
+                      widget.lesson.vocabWords!.isEmpty) &&
+                  (widget.lesson.shapeIntros == null ||
+                      widget.lesson.shapeIntros!.isEmpty)) ...[
                 Text(widget.lesson.explanation,
                     style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  height: 1.5,
-                )),
+                      color: colorScheme.onSurfaceVariant,
+                      height: 1.5,
+                    )),
               ],
             ],
           ),
@@ -253,14 +256,14 @@ class _LessonScreenState extends State<LessonScreen> {
           children: [
             Text('Activity ${_activityIndex + 1}',
                 style: theme.textTheme.labelLarge?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: widget.color,
-            )),
+                  fontWeight: FontWeight.w600,
+                  color: widget.color,
+                )),
             const Spacer(),
             Text('$_correctCount correct',
                 style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            )),
+                  color: colorScheme.onSurfaceVariant,
+                )),
           ],
         ),
         const SizedBox(height: 16),
@@ -284,23 +287,23 @@ class _LessonScreenState extends State<LessonScreen> {
         if (_needsContinue) ...[
           const SizedBox(height: 20),
           FilledButton.icon(
-              onPressed: () {
-                setState(() {
-                  _needsContinue = false;
-                  _currentStep++;
-                });
-              },
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                backgroundColor: widget.color,
+            onPressed: () {
+              setState(() {
+                _needsContinue = false;
+                _currentStep++;
+              });
+            },
+            style: FilledButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
               ),
-              icon: const Icon(Icons.arrow_forward),
-              label: const Text('Continue'),
+              backgroundColor: widget.color,
             ),
-          ],
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Continue'),
+          ),
+        ],
       ],
     );
   }
@@ -312,7 +315,8 @@ class _LessonScreenState extends State<LessonScreen> {
       children: [
         const SizedBox(height: 20),
         Container(
-          width: 100, height: 100,
+          width: 100,
+          height: 100,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: _scoreColor(percent).withValues(alpha: 0.15),
@@ -324,21 +328,21 @@ class _LessonScreenState extends State<LessonScreen> {
           child: Center(
             child: Text('${percent.toInt()}%',
                 style: theme.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: _scoreColor(percent),
-            )),
+                  fontWeight: FontWeight.bold,
+                  color: _scoreColor(percent),
+                )),
           ),
         ),
         const SizedBox(height: 16),
         Text('Review Complete',
             style: theme.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.bold,
-        )),
+              fontWeight: FontWeight.bold,
+            )),
         const SizedBox(height: 8),
         Text('You got $_correctCount out of $total correct',
             style: theme.textTheme.bodyMedium?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-        )),
+              color: colorScheme.onSurfaceVariant,
+            )),
         const SizedBox(height: 32),
         SizedBox(
           width: double.infinity,
@@ -404,20 +408,20 @@ class _LessonScreenState extends State<LessonScreen> {
     ).then((v) => v ?? false);
   }
 
-  bool get _isEnglish => 
-    widget.lesson.id.startsWith('abc_') ||
-    widget.lesson.id.startsWith('ph_') ||
-    widget.lesson.id.startsWith('voc_') ||
-    widget.lesson.id.startsWith('read_') ||
-    widget.lesson.id.startsWith('gr_') ||
-    widget.lesson.id.startsWith('sp_') ||
-    widget.lesson.id.startsWith('sb_') ||
-    widget.lesson.id.startsWith('spk_') ||
-    widget.lesson.id.startsWith('lis_') ||
-    widget.lesson.id.startsWith('rc_') ||
-    widget.lesson.id.startsWith('st_') ||
-    widget.lesson.id.startsWith('cw_') ||
-    widget.lesson.id.startsWith('punc_');
+  bool get _isEnglish =>
+      widget.lesson.id.startsWith('abc_') ||
+      widget.lesson.id.startsWith('ph_') ||
+      widget.lesson.id.startsWith('voc_') ||
+      widget.lesson.id.startsWith('read_') ||
+      widget.lesson.id.startsWith('gr_') ||
+      widget.lesson.id.startsWith('sp_') ||
+      widget.lesson.id.startsWith('sb_') ||
+      widget.lesson.id.startsWith('spk_') ||
+      widget.lesson.id.startsWith('lis_') ||
+      widget.lesson.id.startsWith('rc_') ||
+      widget.lesson.id.startsWith('st_') ||
+      widget.lesson.id.startsWith('cw_') ||
+      widget.lesson.id.startsWith('punc_');
 
   List<Widget> _buildVocabCards(ThemeData theme, ColorScheme colorScheme) {
     final items = widget.lesson.vocabWords ?? [];
