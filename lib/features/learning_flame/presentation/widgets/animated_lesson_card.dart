@@ -732,7 +732,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         curve: Curves.elasticOut,
-                        transform: Matrix4.identity()..scale(isTapped ? 0.85 : 1.15),
+                        transform: Matrix4.diagonal3Values(isTapped ? 0.85 : 1.15, isTapped ? 0.85 : 1.15, 1.0),
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: isTapped ? Colors.transparent : cs.surfaceContainerHigh,
