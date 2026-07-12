@@ -134,6 +134,12 @@ class LearningEngineAdapter {
   }
 
   /// Adapt the standard database curriculum model to the premium interactive LessonDefinition
+  /// Ensures that EVERY adapted lesson strictly conforms to the required 5-Activity standard:
+  /// - Activity 1: Interactive Teaching (Stage 4 Explanation & Stage 5 Demonstration)
+  /// - Activity 2: Guided Practice (Stage 6 Guided Practice)
+  /// - Activity 3: Interactive Mini Game (Stage 7 Flame Minigame)
+  /// - Activity 4: Independent Challenge (Stage 8 Adaptive Challenge Mode)
+  /// - Activity 5: Review & Mastery (Stage 11 summary & reward celebration)
   static LessonDefinition adaptLessonToDefinition(
     db.LearningLesson lesson,
     Color themeColor,
