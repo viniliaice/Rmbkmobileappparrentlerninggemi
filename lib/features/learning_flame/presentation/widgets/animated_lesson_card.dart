@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../domain/models/lesson_models.dart';
 import 'lesson_badge.dart';
@@ -5,7 +6,7 @@ import 'lesson_button.dart';
 import 'lesson_character.dart';
 import '../../domain/managers/audio_manager.dart';
 import '../game/addition_game.dart';
-import 'package:flame/game.dart';
+import 'package:flame/game.dart' hide Matrix4;
 
 /// Central Reusable Card which orchestrates the entire step-by-step generic Lesson Engine flow.
 class AnimatedLessonCard extends StatefulWidget {
@@ -31,10 +32,11 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
   final _characterKey = GlobalKey<LessonCharacterState>();
   final _buttonKey = GlobalKey<LessonButtonState>();
 
-  // Learning Engine State
+  // Learning Engine Stages
   LessonStage _currentStage = LessonStage.introduction;
   AdaptiveDifficulty _difficulty = AdaptiveDifficulty.easy;
 
+  // Active Statistics
   int _score = 0;
   int _streak = 0;
   int _consecutiveCorrect = 0;
@@ -48,6 +50,15 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
   bool _happy = false;
   final bool _success = false;
   String? _activeHint;
+
+  // Stage 4: Animated Explanation variables
+  bool _explanationMerged = false;
+  final List<double> _explanationScales = [1.0, 1.0, 1.0, 1.0, 1.0];
+  int _explanationCountIndex = 0;
+
+  // Stage 5: Interactive Demonstration variables
+  final List<bool> _demoTappedItems = [false, false, false, false, false];
+  int _demoTapCount = 0;
 
   late final AnimationController _entranceController;
   late final Animation<double> _fadeIn;
@@ -111,14 +122,39 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     });
 
     switch (nextStage) {
-      case LessonStage.learningAnimation:
-        _triggerVoicePrompt("Let's watch a quick overview with Math Buddy.");
+      case LessonStage.welcomeCharacter:
+        _triggerVoicePrompt("Hi! I am Math Buddy! Let's explore math together!");
+        break;
+      case LessonStage.learningObjective:
+        _triggerVoicePrompt("Today, our learning objective is: ${widget.definition.subtitle}.");
+        break;
+      case LessonStage.animatedExplanation:
+        setState(() {
+          _explanationMerged = false;
+          _explanationCountIndex = 0;
+          for (int i = 0; i < _explanationScales.length; i++) {
+            _explanationScales[i] = 1.0;
+          }
+        });
+        _triggerVoicePrompt(widget.definition.explanationNarrative);
+        break;
+      case LessonStage.interactiveDemonstration:
+        setState(() {
+          _demoTapCount = 0;
+          for (int i = 0; i < _demoTappedItems.length; i++) {
+            _demoTappedItems[i] = false;
+          }
+        });
+        _triggerVoicePrompt("Let's try hands-on! Tap each item to count them one by one!");
         break;
       case LessonStage.guidedPractice:
         _triggerVoicePrompt("Now, let's practice what we learned together.");
         break;
       case LessonStage.interactiveMiniGame:
         _triggerVoicePrompt("Time for the interactive game challenge!");
+        break;
+      case LessonStage.challengeMode:
+        _triggerVoicePrompt("Unleash the power! Get ready for the math challenge mode.");
         break;
       case LessonStage.successAnimation:
         _triggerVoicePrompt("Perfect! You solved the challenge successfully.");
@@ -258,12 +294,20 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     switch (_currentStage) {
       case LessonStage.introduction:
         return _buildIntroductionStage(theme, cs, isDark, isWide);
-      case LessonStage.learningAnimation:
-        return _buildLearningAnimationStage(theme, cs, isWide);
+      case LessonStage.welcomeCharacter:
+        return _buildWelcomeCharacterStage(theme, cs, isWide);
+      case LessonStage.learningObjective:
+        return _buildLearningObjectiveStage(theme, cs, isWide);
+      case LessonStage.animatedExplanation:
+        return _buildAnimatedExplanationStage(theme, cs, isWide);
+      case LessonStage.interactiveDemonstration:
+        return _buildInteractiveDemonstrationStage(theme, cs, isDark, isWide);
       case LessonStage.guidedPractice:
         return _buildGuidedPracticeStage(theme, cs, isDark, isWide);
       case LessonStage.interactiveMiniGame:
         return _buildGameStage(theme, cs, isDark, isWide);
+      case LessonStage.challengeMode:
+        return _buildChallengeModeStage(theme, cs, isDark, isWide);
       case LessonStage.successAnimation:
         return _buildSuccessAnimationStage(theme, cs, isWide);
       case LessonStage.rewards:
@@ -348,12 +392,12 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           width: double.infinity,
           child: LessonButton(
             key: _buttonKey,
-            label: 'Let\'s Begin!',
+            label: 'Start Adventure!',
             icon: Icons.play_arrow_rounded,
             success: _success,
             onPressed: () {
               widget.onStart?.call();
-              _progressToStage(LessonStage.learningAnimation);
+              _progressToStage(LessonStage.welcomeCharacter);
             },
             color: widget.definition.themePrimaryColor,
           ),
@@ -362,31 +406,33 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
-  // --- STAGE 2: LEARNING ANIMATION ---
-  Widget _buildLearningAnimationStage(ThemeData theme, ColorScheme cs, bool isWide) {
+  // --- STAGE 2: WELCOME CHARACTER ---
+  Widget _buildWelcomeCharacterStage(ThemeData theme, ColorScheme cs, bool isWide) {
     return Column(
-      key: const ValueKey('stage_learning'),
-      crossAxisAlignment: CrossAxisAlignment.start,
+      key: const ValueKey('stage_welcome_char'),
+      crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          "Meet Math Buddy!",
+          "Meet Your Friend!",
           style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 8),
         Text(
-          "Let's see how our friend is celebrating. Tap them to play a fun dance animation before we start!",
+          "I am Math Buddy, and we are going to explore wonderful things together today! Tap me to hear my welcome greeting!",
           style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+          textAlign: TextAlign.center,
         ),
         const SizedBox(height: 20),
         Center(
           child: LessonCharacter(
-            size: isWide ? 200 : 170,
+            size: isWide ? 210 : 180,
             isHappy: true,
             onTap: () {
               InteractiveLessonAudioManager.instance.playSystemSound('button_tap');
+              _triggerVoicePrompt("Hello there, young mathematician! I am so excited to learn with you today.");
             },
-            semanticLabel: 'Dancing Lottie partner',
+            semanticLabel: 'Lottie character welcoming you',
             idleLottieAsset: widget.definition.idleLottieAsset,
             celebrateLottieAsset: widget.definition.celebrateLottieAsset,
           ),
@@ -395,9 +441,9 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
         SizedBox(
           width: double.infinity,
           child: LessonButton(
-            label: "Next: Guided Practice",
-            icon: Icons.arrow_forward_rounded,
-            onPressed: () => _progressToStage(LessonStage.guidedPractice),
+            label: "What's our goal?",
+            icon: Icons.flag_rounded,
+            onPressed: () => _progressToStage(LessonStage.learningObjective),
             color: widget.definition.themePrimaryColor,
           ),
         ),
@@ -405,7 +451,338 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
-  // --- STAGE 3: GUIDED PRACTICE ---
+  // --- STAGE 3: LEARNING OBJECTIVE ---
+  Widget _buildLearningObjectiveStage(ThemeData theme, ColorScheme cs, bool isWide) {
+    return Column(
+      key: const ValueKey('stage_learning_obj'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          "Today's Mission",
+          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 10),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: cs.primaryContainer.withValues(alpha: 0.35),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: cs.primaryContainer),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.auto_awesome_rounded, color: cs.primary, size: 26),
+                  const SizedBox(width: 10),
+                  Text(
+                    "Our Objective:",
+                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.onPrimaryContainer),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                widget.definition.subtitle,
+                style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                "We will learn step-by-step how to combine and count objects visually. This helps you understand real math!",
+                style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 24),
+        SizedBox(
+          width: double.infinity,
+          child: LessonButton(
+            label: "Teach Me!",
+            icon: Icons.school_rounded,
+            onPressed: () => _progressToStage(LessonStage.animatedExplanation),
+            color: widget.definition.themePrimaryColor,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // --- STAGE 4: ANIMATED EXPLANATION (TEACHING CORNERSTONE) ---
+  Widget _buildAnimatedExplanationStage(ThemeData theme, ColorScheme cs, bool isWide) {
+    final emoji = widget.definition.explanationItemEmoji;
+    final aSize = widget.definition.explanationGroupASize;
+    final bSize = widget.definition.explanationGroupBSize;
+
+    return Column(
+      key: const ValueKey('stage_explanation'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          widget.definition.explanationTitle,
+          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          "Let's count our groups. Tap 'Combine & Count' to merge them into a single equation!",
+          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+        ),
+        const SizedBox(height: 20),
+
+        // Visual Merging Interface
+        Center(
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: cs.surfaceContainerHighest.withValues(alpha: 0.4),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Group A
+                Column(
+                  children: [
+                    Text("Group A", style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: List.generate(
+                        aSize,
+                        (index) => Transform.scale(
+                          scale: _explanationScales[index],
+                          child: Text(emoji, style: const TextStyle(fontSize: 32)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text("$aSize", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                  ],
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  _explanationMerged ? "+" : "and",
+                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
+                ),
+                const SizedBox(width: 16),
+                // Group B
+                Column(
+                  children: [
+                    Text("Group B", style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: List.generate(
+                        bSize,
+                        (index) => Transform.scale(
+                          scale: _explanationScales[aSize + index],
+                          child: Text(emoji, style: const TextStyle(fontSize: 32)),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text("$bSize", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
+                  ],
+                ),
+
+                if (_explanationMerged) ...[
+                  const SizedBox(width: 16),
+                  Text("=", style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+                  const SizedBox(width: 16),
+                  // Result
+                  Column(
+                    children: [
+                      Text("Total", style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+                      const SizedBox(height: 6),
+                      Text(
+                        _explanationCountIndex > 0 ? "$_explanationCountIndex" : "?",
+                        style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900, color: cs.primary),
+                      ),
+                    ],
+                  ),
+                ]
+              ],
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 24),
+        if (!_explanationMerged)
+          SizedBox(
+            width: double.infinity,
+            child: LessonButton(
+              label: "Combine & Count",
+              icon: Icons.call_merge_rounded,
+              onPressed: () async {
+                InteractiveLessonAudioManager.instance.playSystemSound('correct');
+                setState(() {
+                  _explanationMerged = true;
+                  _explanationCountIndex = 0;
+                });
+                _triggerVoicePrompt("Let's combine them! Now count all of them together.");
+
+                // Let's count them one by one visually with spring scale animations
+                for (int i = 0; i < (aSize + bSize); i++) {
+                  await Future.delayed(const Duration(milliseconds: 450));
+                  if (!mounted) return;
+                  setState(() {
+                    _explanationScales[i] = 1.35;
+                    _explanationCountIndex = i + 1;
+                  });
+                  final numberWord = switch (i + 1) {
+                    1 => "One",
+                    2 => "Two",
+                    3 => "Three",
+                    4 => "Four",
+                    5 => "Five",
+                    _ => "${i + 1}"
+                  };
+                  _triggerVoicePrompt(numberWord);
+
+                  await Future.delayed(const Duration(milliseconds: 200));
+                  if (!mounted) return;
+                  setState(() {
+                    _explanationScales[i] = 1.0;
+                  });
+                }
+
+                await Future.delayed(const Duration(milliseconds: 400));
+                _triggerVoicePrompt("Fantastic! Two plus Three equals Five!");
+              },
+              color: widget.definition.themePrimaryColor,
+            ),
+          )
+        else if (_explanationCountIndex == (aSize + bSize))
+          SizedBox(
+            width: double.infinity,
+            child: LessonButton(
+              label: "Now You Try It!",
+              icon: Icons.star_rounded,
+              onPressed: () => _progressToStage(LessonStage.interactiveDemonstration),
+              color: widget.definition.themePrimaryColor,
+            ),
+          ),
+      ],
+    );
+  }
+
+  // --- STAGE 5: INTERACTIVE DEMONSTRATION (ACTIVE HANDS-ON WORK) ---
+  Widget _buildInteractiveDemonstrationStage(ThemeData theme, ColorScheme cs, bool isDark, bool isWide) {
+    final emoji = widget.definition.explanationItemEmoji;
+    final totalCount = widget.definition.explanationGroupASize + widget.definition.explanationGroupBSize;
+
+    return Column(
+      key: const ValueKey('stage_demonstration'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          "Hands-On Counting!",
+          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          "Tap each floating object one-by-one to count them into the basket. Progress: $_demoTapCount / $totalCount",
+          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+        ),
+        const SizedBox(height: 20),
+
+        // Counting Items Container with subtle animations
+        Center(
+          child: Container(
+            height: 130,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: isDark ? const Color(0xFF1B1B2A) : const Color(0xFFF3F5FC),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.5)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: List.generate(
+                totalCount,
+                (index) {
+                  final isTapped = _demoTappedItems[index];
+                  return GestureDetector(
+                    onTap: isTapped
+                        ? null
+                        : () {
+                            InteractiveLessonAudioManager.instance.playSystemSound('correct');
+                            setState(() {
+                              _demoTappedItems[index] = true;
+                              _demoTapCount++;
+                            });
+                            final tapText = switch (_demoTapCount) {
+                              1 => "One!",
+                              2 => "Two!",
+                              3 => "Three!",
+                              4 => "Four!",
+                              5 => "Five!",
+                              _ => "$_demoTapCount"
+                            };
+                            _triggerVoicePrompt(tapText);
+                            if (_demoTapCount == totalCount) {
+                              _triggerVoicePrompt("Brilliant job! All objects counted. You are ready for practice!");
+                            }
+                          },
+                    child: Opacity(
+                      opacity: isTapped ? 0.35 : 1.0,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.elasticOut,
+                        transform: Matrix4.identity()..scale(isTapped ? 0.85 : 1.15),
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: isTapped ? Colors.transparent : cs.surfaceContainerHigh,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: isTapped
+                              ? []
+                              : [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.08),
+                                    blurRadius: 6,
+                                    offset: const Offset(0, 3),
+                                  )
+                                ],
+                        ),
+                        child: Text(emoji, style: const TextStyle(fontSize: 34)),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 24),
+        if (_demoTapCount == totalCount)
+          SizedBox(
+            width: double.infinity,
+            child: LessonButton(
+              label: "Let's Practice!",
+              icon: Icons.checklist_rounded,
+              onPressed: () => _progressToStage(LessonStage.guidedPractice),
+              color: widget.definition.themePrimaryColor,
+            ),
+          )
+        else
+          SizedBox(
+            width: double.infinity,
+            child: LessonButton(
+              label: "Count Them First",
+              icon: Icons.lock_outline_rounded,
+              onPressed: null,
+              color: widget.definition.themePrimaryColor,
+            ),
+          ),
+      ],
+    );
+  }
+
+  // --- STAGE 6: GUIDED PRACTICE ---
   Widget _buildGuidedPracticeStage(ThemeData theme, ColorScheme cs, bool isDark, bool isWide) {
     return Column(
       key: const ValueKey('stage_guided'),
@@ -512,7 +889,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
-  // --- STAGE 4: INTERACTIVE MINI GAME ---
+  // --- STAGE 7: INTERACTIVE MINI GAME ---
   Widget _buildGameStage(ThemeData theme, ColorScheme cs, bool isDark, bool isWide) {
     return Column(
       key: const ValueKey('stage_game'),
@@ -601,8 +978,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
 
                 _adjustDifficultyAdaptively();
 
-                if (_correctAnswers >= 5) {
-                  _progressToStage(LessonStage.successAnimation);
+                if (_correctAnswers >= 3) {
+                  _progressToStage(LessonStage.challengeMode);
                 }
 
                 Future.delayed(const Duration(milliseconds: 800), () {
@@ -648,7 +1025,93 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
-  // --- STAGE 5: SUCCESS ANIMATION ---
+  // --- STAGE 8: CHALLENGE MODE ---
+  Widget _buildChallengeModeStage(ThemeData theme, ColorScheme cs, bool isDark, bool isWide) {
+    return Column(
+      key: const ValueKey('stage_challenge'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.bolt_rounded, color: cs.primary, size: 28),
+            const SizedBox(width: 8),
+            Text(
+              "Challenge Mode!",
+              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          "Great! Let's solve two more equations to fully conquer the lesson!",
+          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+        ),
+        const SizedBox(height: 16),
+
+        Container(
+          height: 310,
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF111420) : const Color(0xFFF7F5FF),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.5)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: FlameWidget(
+            config: widget.config,
+            difficulty: AdaptiveDifficulty.hard,
+            onCorrect: () async {
+              InteractiveLessonAudioManager.instance.playSystemSound('correct');
+              if (mounted) {
+                setState(() {
+                  _correctAnswers++;
+                  _consecutiveCorrect++;
+                  _consecutiveMistakes = 0;
+                  _happy = true;
+                });
+
+                if (_correctAnswers >= 5) {
+                  _progressToStage(LessonStage.successAnimation);
+                }
+
+                Future.delayed(const Duration(milliseconds: 800), () {
+                  if (mounted) setState(() => _happy = false);
+                });
+              }
+            },
+            onWrong: () {
+              InteractiveLessonAudioManager.instance.playSystemSound('incorrect');
+              if (mounted) {
+                setState(() {
+                  _mistakes++;
+                  _consecutiveMistakes++;
+                  _consecutiveCorrect = 0;
+                });
+              }
+            },
+            onScoreChanged: (s) {
+              if (mounted) setState(() => _score = s);
+            },
+            onStreakChanged: (str) {
+              if (mounted) {
+                setState(() {
+                  _streak = str;
+                  if (str > _bestStreak) {
+                    _bestStreak = str;
+                  }
+                });
+              }
+            },
+            onQuestionChanged: (q) {
+              if (mounted) setState(() => _currentQuestion = q);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  // --- STAGE 9: SUCCESS ANIMATION ---
   Widget _buildSuccessAnimationStage(ThemeData theme, ColorScheme cs, bool isWide) {
     return Column(
       key: const ValueKey('stage_success'),
@@ -656,7 +1119,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          "Brilliant Job!",
+          "Mission Accomplished!",
           style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
@@ -687,7 +1150,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
-  // --- STAGE 6: REWARDS ---
+  // --- STAGE 10: REWARDS ---
   Widget _buildRewardsStage(ThemeData theme, ColorScheme cs, bool isWide) {
     final coinsEarned = _score ~/ 2;
     return Column(
@@ -754,7 +1217,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
-  // --- STAGE 7: SUMMARY ---
+  // --- STAGE 11: SUMMARY ---
   Widget _buildSummaryStage(ThemeData theme, ColorScheme cs, bool isWide) {
     final double accPercent = (_correctAnswers + _mistakes > 0)
         ? (_correctAnswers / (_correctAnswers + _mistakes)) * 100

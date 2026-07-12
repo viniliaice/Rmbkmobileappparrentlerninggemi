@@ -30,9 +30,13 @@ extension LessonSubjectX on LessonSubject {
 /// Enum representing the stages of the modular Learning Flow Engine.
 enum LessonStage {
   introduction,
-  learningAnimation,
+  welcomeCharacter,
+  learningObjective,
+  animatedExplanation,
+  interactiveDemonstration,
   guidedPractice,
   interactiveMiniGame,
+  challengeMode,
   successAnimation,
   rewards,
   summary,
@@ -228,6 +232,13 @@ class LessonDefinition {
   final List<LessonSection> sections;
   final List<LessonActivity> activities;
 
+  // Rich data-driven pedagogical explanation fields
+  final String explanationTitle;
+  final String explanationNarrative;
+  final int explanationGroupASize;
+  final int explanationGroupBSize;
+  final String explanationItemEmoji;
+
   const LessonDefinition({
     required this.id,
     required this.title,
@@ -245,6 +256,12 @@ class LessonDefinition {
     this.objectives = const [],
     this.sections = const [],
     this.activities = const [],
+    // Defaults for explanations
+    this.explanationTitle = 'Let\'s Learn Together!',
+    this.explanationNarrative = 'When we add things together, we join groups of objects and count them all!',
+    this.explanationGroupASize = 2,
+    this.explanationGroupBSize = 3,
+    this.explanationItemEmoji = '🍎',
   });
 }
 
