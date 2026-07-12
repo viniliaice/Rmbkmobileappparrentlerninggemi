@@ -911,17 +911,19 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     final currentSkin = LearningEngineAdapter.resolveLessonSkin(
       subject: widget.definition.subject,
       type: widget.definition.activities.isNotEmpty
-          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+          ? widget.definition.activities.first.questions.isNotEmpty
+              ? widget.definition.activities.first.questions.first.gameplayMode == GameplayMode.dragDrop ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+              : db.ActivityType.multipleChoice
           : db.ActivityType.multipleChoice,
+      lessonId: widget.definition.id,
       difficulty: widget.definition.difficultyRating,
     );
 
-    final mode = LearningEngineAdapter.getBestGameplayMode(
-      widget.definition.activities.isNotEmpty
-          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
-          : db.ActivityType.multipleChoice,
-      widget.definition.subject,
-    );
+    final mode = widget.definition.activities.isNotEmpty
+        ? widget.definition.activities.first.questions.isNotEmpty
+            ? widget.definition.activities.first.questions.first.gameplayMode
+            : GameplayMode.balloonPop
+        : GameplayMode.balloonPop;
 
     return Column(
       key: const ValueKey('stage_game'),
@@ -1066,17 +1068,19 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     final currentSkin = LearningEngineAdapter.resolveLessonSkin(
       subject: widget.definition.subject,
       type: widget.definition.activities.isNotEmpty
-          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+          ? widget.definition.activities.first.questions.isNotEmpty
+              ? widget.definition.activities.first.questions.first.gameplayMode == GameplayMode.dragDrop ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+              : db.ActivityType.multipleChoice
           : db.ActivityType.multipleChoice,
+      lessonId: widget.definition.id,
       difficulty: widget.definition.difficultyRating,
     );
 
-    final mode = LearningEngineAdapter.getBestGameplayMode(
-      widget.definition.activities.isNotEmpty
-          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
-          : db.ActivityType.multipleChoice,
-      widget.definition.subject,
-    );
+    final mode = widget.definition.activities.isNotEmpty
+        ? widget.definition.activities.first.questions.isNotEmpty
+            ? widget.definition.activities.first.questions.first.gameplayMode
+            : GameplayMode.balloonPop
+        : GameplayMode.balloonPop;
 
     return Column(
       key: const ValueKey('stage_challenge'),

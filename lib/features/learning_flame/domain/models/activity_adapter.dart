@@ -3,15 +3,6 @@ import '../../../../learning/models/topic.dart' as db;
 import '../../../../learning/models/activity.dart' as db;
 import 'lesson_models.dart';
 
-/// Gameplay modes for different interactive components inside FlameGame
-enum GameplayMode {
-  dragDrop,      // Drag numbers/objects into answer slot
-  balloonPop,    // Pop floating balloons containing answers
-  tapChallenge,  // Tap the correct objects/emojis
-  matchingCards, // Memory matching pairs
-  sequenceTrain, // Arrange numbers/items in sequence
-}
-
 /// Themed skin visual configuration
 class LessonSkin {
   final String backgroundTheme;
@@ -48,42 +39,96 @@ class LearningEngineAdapter {
     }
   }
 
-  /// Resolves the optimal skin/assets based on Subject, Activity Type, and age (implied by grade)
+  /// Resolves the optimal skin/assets based on Subject, Activity Type, and lesson topic ID
   static LessonSkin resolveLessonSkin({
     required LessonSubject subject,
     required db.ActivityType type,
+    required String lessonId,
     required int difficulty,
   }) {
+    final lowerId = lessonId.toLowerCase();
+
     if (subject == LessonSubject.math) {
-      // Math themes: Apples, Stars, Blocks, Baskets
+      // Math sub-topics: custom tailored child-friendly visual skins
+      if (lowerId.contains('count') || lowerId.contains('num')) {
+        return const LessonSkin(
+          backgroundTheme: 'math_forest',
+          draggableEmoji: '🍌', // Feed monkeys bananas!
+          targetEmoji: '🐒',
+          primaryColor: Color(0xFFFFC107),
+          secondaryColor: Color(0xFFFFD54F),
+        );
+      } else if (lowerId.contains('sub')) {
+        return const LessonSkin(
+          backgroundTheme: 'subtraction_cave',
+          draggableEmoji: '⭐', // Collect stars in subtraction caves
+          targetEmoji: '🌌',
+          primaryColor: Color(0xFFE91E63),
+          secondaryColor: Color(0xFFF06292),
+        );
+      } else if (lowerId.contains('div') || lowerId.contains('share')) {
+        return const LessonSkin(
+          backgroundTheme: 'sharing_meadow',
+          draggableEmoji: '🍪', // Share cookies!
+          targetEmoji: '🍪',
+          primaryColor: Color(0xFF795548),
+          secondaryColor: Color(0xFFA1887F),
+        );
+      } else if (lowerId.contains('frac') || lowerId.contains('pizza')) {
+        return const LessonSkin(
+          backgroundTheme: 'pizza_parlor',
+          draggableEmoji: '🍕', // Pizza fractions
+          targetEmoji: '🍽️',
+          primaryColor: Color(0xFFFF5722),
+          secondaryColor: Color(0xFFFF8A65),
+        );
+      } else if (lowerId.contains('money') || lowerId.contains('coin')) {
+        return const LessonSkin(
+          backgroundTheme: 'coin_oasis',
+          draggableEmoji: '🪙', // Count coins
+          targetEmoji: '🐷', // piggy bank
+          primaryColor: Color(0xFF4CAF50),
+          secondaryColor: Color(0xFF81C784),
+        );
+      }
+
+      // Default Addition/General Math
       final draggable = difficulty == 1 ? '🍎' : (difficulty == 2 ? '⭐' : '🧱');
-      final target = '🧺';
       return LessonSkin(
         backgroundTheme: 'math_forest',
         draggableEmoji: draggable,
-        targetEmoji: target,
+        targetEmoji: '🧺',
         primaryColor: const Color(0xFFFF6D00),
         secondaryColor: const Color(0xFFFFB74D),
       );
     } else if (subject == LessonSubject.english) {
       // English/Reading themes: Letters, Picture Tiles, Word Builders
+      if (lowerId.contains('word') || lowerId.contains('spell')) {
+        return const LessonSkin(
+          backgroundTheme: 'spelling_castle',
+          draggableEmoji: '🔤',
+          targetEmoji: '🏰',
+          primaryColor: Color(0xFF9C27B0),
+          secondaryColor: Color(0xFFBA68C8),
+        );
+      }
+
       final draggable = difficulty == 1 ? '🔤' : (difficulty == 2 ? '🧸' : '🐶');
-      final target = '📥';
       return LessonSkin(
         backgroundTheme: 'english_city',
         draggableEmoji: draggable,
-        targetEmoji: target,
+        targetEmoji: '📥',
         primaryColor: const Color(0xFF5B7CFF),
         secondaryColor: const Color(0xFF9E9DFF),
       );
     } else {
       // Science/Vocabulary/Fallbacks
-      return LessonSkin(
+      return const LessonSkin(
         backgroundTheme: 'mystery_island',
         draggableEmoji: '🦖',
         targetEmoji: '🌋',
-        primaryColor: const Color(0xFF4CAF50),
-        secondaryColor: const Color(0xFF81C784),
+        primaryColor: Color(0xFF4CAF50),
+        secondaryColor: Color(0xFF81C784),
       );
     }
   }
@@ -104,10 +149,12 @@ class LearningEngineAdapter {
     final defaultSkin = resolveLessonSkin(
       subject: subject,
       type: lesson.activities.isNotEmpty ? lesson.activities.first.type : db.ActivityType.multipleChoice,
+      lessonId: lesson.id,
       difficulty: lesson.activities.isNotEmpty ? lesson.activities.first.difficulty : 1,
     );
 
     final adaptedActivities = lesson.activities.map((act) {
+      final mode = getBestGameplayMode(act.type, subject);
       return LessonActivity(
         id: act.id,
         instruction: act.question,
@@ -118,6 +165,7 @@ class LearningEngineAdapter {
             correctAnswer: act.correctAnswer,
             choices: act.options,
             hint: act.hint,
+            gameplayMode: mode,
             difficulty: act.difficulty == 3
                 ? AdaptiveDifficulty.hard
                 : act.difficulty == 2
@@ -193,12 +241,15 @@ class GenericActivityLessonConfig implements LessonConfig {
         choices: ['1', '2', '3', '4'],
         hint: 'Count one more after one.',
         difficulty: AdaptiveDifficulty.easy,
+        gameplayMode: GameplayMode.dragDrop,
       );
     }
 
     // Sequentially or pseudo-randomly pick based on score
     final index = (currentScore ~/ 10) % filtered.length;
     final act = filtered[index];
+    final subject = dbSubject == db.Subject.mathematics ? LessonSubject.math : LessonSubject.english;
+    final mode = LearningEngineAdapter.getBestGameplayMode(act.type, subject);
 
     return LessonQuestion(
       id: act.id,
@@ -207,6 +258,7 @@ class GenericActivityLessonConfig implements LessonConfig {
       choices: List<String>.from(act.options)..shuffle(),
       hint: act.hint,
       difficulty: difficulty,
+      gameplayMode: mode,
     );
   }
 

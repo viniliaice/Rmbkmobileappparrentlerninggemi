@@ -144,7 +144,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
         bubble.setOriginalPosition(startPos);
       }
     } else {
-      // Layout balloons floating upwards
+      // Layout balloons floating upwards with staggered heights
       final double spacing = canvasSize.x / (_balloons.length + 1);
       for (int i = 0; i < _balloons.length; i++) {
         final balloon = _balloons[i];
@@ -471,6 +471,8 @@ class BalloonComponent extends CircleComponent with TapCallbacks {
   bool _popped = false;
   double _floatSpeed = 40.0;
   double _sinTime = 0.0;
+  double _swayOffset = 0.0;
+  Color _balloonColor = Colors.blue;
   List<_Particle> _particles = [];
 
   @override
@@ -484,14 +486,28 @@ class BalloonComponent extends CircleComponent with TapCallbacks {
       ),
     );
     _sinTime = index * 2.0;
-    _floatSpeed = 30.0 + math.Random().nextDouble() * 30.0;
+    _floatSpeed = 35.0 + math.Random().nextDouble() * 35.0;
+    _swayOffset = math.Random().nextDouble() * 20.0;
+
+    // Premium child-friendly pastel colors for balloon variety
+    final colors = [
+      const Color(0xFF64B5F6), // Pastel Blue
+      const Color(0xFF81C784), // Pastel Green
+      const Color(0xFFFFB74D), // Pastel Orange
+      const Color(0xFFBA68C8), // Pastel Purple
+      const Color(0xFFF06292), // Pastel Pink
+      const Color(0xFF4DB6AC), // Pastel Teal
+    ];
+    _balloonColor = colors[index % colors.length];
   }
 
   void resetPosition(double x, Vector2 canvasSize) {
     _popped = false;
     _opacity = 1.0;
     _particles.clear();
-    position = Vector2(x, canvasSize.y + radius + 10);
+    // Stagger balloon starting Y offsets organically so they do not rise clumped together
+    final staggerY = canvasSize.y + radius + 10 + (index * 60.0) + math.Random().nextDouble() * 40.0;
+    position = Vector2(x, staggerY);
   }
 
   @override
@@ -502,11 +518,11 @@ class BalloonComponent extends CircleComponent with TapCallbacks {
     if (!_popped) {
       // Floating upwards sinusoidally
       position.y -= _floatSpeed * dt;
-      position.x = spacing + math.sin(_sinTime * 2.0) * 15.0;
+      position.x = spacing + math.sin(_sinTime * 2.5) * _swayOffset;
 
       // Wrap around screen if not popped
       if (position.y < -radius * 2) {
-        position.y = gameSize.y + radius + 10;
+        position.y = gameSize.y + radius + 10 + math.Random().nextDouble() * 50.0;
       }
     } else {
       for (final p in _particles) {
@@ -527,7 +543,7 @@ class BalloonComponent extends CircleComponent with TapCallbacks {
 
     final center = Offset(radius, radius);
     final paint = Paint()
-      ..color = (isCorrect ? skin.primaryColor : skin.secondaryColor).withValues(alpha: _opacity)
+      ..color = _balloonColor.withValues(alpha: _opacity)
       ..style = PaintingStyle.fill;
 
     // Draw Balloon body
@@ -571,7 +587,7 @@ class BalloonComponent extends CircleComponent with TapCallbacks {
       return _Particle(
         pos: Vector2(radius, radius),
         velocity: Vector2(math.cos(angle) * speed, math.sin(angle) * speed),
-        color: (isCorrect ? skin.primaryColor : skin.secondaryColor),
+        color: _balloonColor,
         radius: 3.0 + rnd.nextDouble() * 4.0,
       );
     });

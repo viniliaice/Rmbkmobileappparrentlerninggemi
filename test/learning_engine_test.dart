@@ -28,6 +28,7 @@ void main() {
       final skin = LearningEngineAdapter.resolveLessonSkin(
         subject: LessonSubject.math,
         type: db.ActivityType.fillBlank,
+        lessonId: 'addition_adventure',
         difficulty: 1,
       );
       expect(skin.backgroundTheme, 'math_forest');
