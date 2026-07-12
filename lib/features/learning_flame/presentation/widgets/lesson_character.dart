@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lottie/lottie.dart';
+import '../../domain/managers/animation_manager.dart';
 
 class LessonCharacter extends StatefulWidget {
   final double size;
@@ -44,9 +45,11 @@ class LessonCharacterState extends State<LessonCharacter>
 
   String get _lottieAsset {
     if (_showCelebrate) {
-      return widget.celebrateLottieAsset ?? 'assets/lottie/math_buddy_celebrate.json';
+      return widget.celebrateLottieAsset ??
+          InteractiveLessonAnimationManager.instance.getLottieAssetPath(EducationalAssetCategory.celebration);
     }
-    return widget.idleLottieAsset ?? 'assets/lottie/math_buddy_idle.json';
+    return widget.idleLottieAsset ??
+          InteractiveLessonAnimationManager.instance.getLottieAssetPath(EducationalAssetCategory.teacherCharacter);
   }
 
   @override
