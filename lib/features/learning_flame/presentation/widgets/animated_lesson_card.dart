@@ -1049,6 +1049,31 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
         ),
         const SizedBox(height: 16),
 
+        // Native Accessible Question Overlay Card for Challenge Mode
+        if (_currentQuestion != null)
+          Semantics(
+            label: 'Question',
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+              margin: const EdgeInsets.only(bottom: 12),
+              decoration: BoxDecoration(
+                color: cs.secondaryContainer.withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: cs.secondaryContainer),
+              ),
+              child: Center(
+                child: Text(
+                  _currentQuestion!.prompt,
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                    color: cs.onSecondaryContainer,
+                  ),
+                ),
+              ),
+            ),
+          ),
+
         Container(
           height: 310,
           decoration: BoxDecoration(
