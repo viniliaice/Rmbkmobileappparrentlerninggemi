@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../repositories/learning_repository.dart';
 import 'models/progress.dart';
 import 'models/achievement.dart';
@@ -180,7 +181,7 @@ class LearningProvider extends ChangeNotifier {
     final xpGained = lesson.xpReward;
     _xpByStudent[studentId] = _xpByStudent[studentId]! + xpGained;
 
-    _progressByStudent[studentId]![lessonId] = LessonProgress(
+    final updatedProgress = LessonProgress(
       lessonId: lessonId,
       completed: true,
       xpEarned: (existing?.xpEarned ?? 0) + xpGained,
@@ -192,9 +193,33 @@ class LearningProvider extends ChangeNotifier {
       completedAt: DateTime.now(),
     );
 
+    _progressByStudent[studentId]![lessonId] = updatedProgress;
+
     _updateStreak();
     _lastUnlockedAchievement = _checkNewAchievements(studentId);
+
+    // Save locally first
     await _saveProgress();
+
+    // Resilient offline-first Supabase sync integration
+    try {
+      final supabase = Supabase.instance.client;
+      await supabase.from('student_lesson_progress').upsert({
+        'student_id': studentId,
+        'lesson_id': lessonId,
+        'completed': true,
+        'xp_earned': updatedProgress.xpEarned,
+        'total_attempts': updatedProgress.totalAttempts,
+        'correct_count': updatedProgress.correctCount,
+        'total_activities': updatedProgress.totalActivities,
+        'time_spent_seconds': updatedProgress.timeSpentInSeconds,
+        'completed_at': updatedProgress.completedAt?.toIso8601String(),
+      });
+    } catch (e) {
+      // Gracefully handle offline states or database setup exceptions
+      debugPrint('SUPABASE_SYNC_OFFLINE_OR_PENDING: $e');
+    }
+
     notifyListeners();
     return _lastUnlockedAchievement;
   }
