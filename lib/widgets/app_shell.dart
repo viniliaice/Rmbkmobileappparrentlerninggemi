@@ -11,6 +11,8 @@ import '../math/screens/topic_explorer_screen.dart';
 import '../math/screens/speed_challenge_screen.dart';
 import '../math/screens/math_hub_screen.dart';
 import '../features/learning_flame/presentation/widgets/animated_lesson_card.dart' as flame_lesson;
+import '../features/learning_flame/domain/models/lesson_models.dart';
+import '../features/learning_flame/domain/models/addition_lesson_config.dart';
 import '../theme/aurora_background.dart';
 import '../widgets/aurora_card.dart';
 import 'aurora_nav.dart';
@@ -511,31 +513,129 @@ class _ResultsScreen extends StatelessWidget {
 }
 
 /// Full-screen Flame + Lottie lesson page, accessible from Learning tab.
-class _FlameLessonPage extends StatelessWidget {
+class _FlameLessonPage extends StatefulWidget {
   const _FlameLessonPage();
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Addition – Flame Beta'),
+  State<_FlameLessonPage> createState() => _FlameLessonPageState();
+}
+
+class _FlameLessonPageState extends State<_FlameLessonPage> {
+  LessonDefinition? _selectedDefinition;
+  LessonConfig? _selectedConfig;
+
+  final List<Map<String, dynamic>> _availableLessons = [
+    {
+      'definition': const LessonDefinition(
+        id: 'addition_adventure',
+        title: 'Addition Adventure',
+        subtitle: 'Drag & Drop – Flame & Lottie Powered',
+        description: 'Solve fun addition equations by dragging floating bubbles into the dotted answer target.',
+        subject: LessonSubject.math,
+        difficultyRating: 1,
+        estimatedMinutes: 8,
+        defaultXpReward: 50,
+        badgeLabel: 'Flame Hero',
+        themePrimaryColor: Color(0xFFFF6D00),
       ),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Center(
-            child: flame_lesson.AnimatedLessonCard(
-              onStart: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Flame Addition Lesson started! 🔥'),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              },
+      'config': AdditionLessonConfig(),
+    },
+    {
+      'definition': const LessonDefinition(
+        id: 'subtraction_showdown',
+        title: 'Subtraction Showdown',
+        subtitle: 'Take Away Challenge',
+        description: 'Solve subtraction problems adaptively. Drag correct numbers to count down and win!',
+        subject: LessonSubject.math,
+        difficultyRating: 2,
+        estimatedMinutes: 10,
+        defaultXpReward: 60,
+        badgeLabel: 'Minus Master',
+        themePrimaryColor: Color(0xFFE91E63),
+      ),
+      'config': SubtractionLessonConfig(),
+    }
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    if (_selectedDefinition != null && _selectedConfig != null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(_selectedDefinition!.title),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            onPressed: () {
+              setState(() {
+                _selectedDefinition = null;
+                _selectedConfig = null;
+              });
+            },
+          ),
+        ),
+        body: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Center(
+              child: flame_lesson.AnimatedLessonCard(
+                definition: _selectedDefinition!,
+                config: _selectedConfig!,
+                onStart: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Started ${_selectedDefinition!.title}! 🔥'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ),
+      );
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Flame Beta Lessons')),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(20),
+        itemCount: _availableLessons.length,
+        itemBuilder: (context, index) {
+          final lesson = _availableLessons[index];
+          final def = lesson['definition'] as LessonDefinition;
+          final config = lesson['config'] as LessonConfig;
+
+          return Card(
+            margin: const EdgeInsets.only(bottom: 14),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              leading: Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: def.themePrimaryColor.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(Icons.star_rounded, color: def.themePrimaryColor, size: 28),
+              ),
+              title: Text(
+                def.title,
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+              ),
+              subtitle: Padding(
+                padding: const EdgeInsets.only(top: 4.0),
+                child: Text(def.subtitle),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () {
+                setState(() {
+                  _selectedDefinition = def;
+                  _selectedConfig = config;
+                });
+              },
+            ),
+          );
+        },
       ),
     );
   }

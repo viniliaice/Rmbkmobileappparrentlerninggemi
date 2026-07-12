@@ -8,6 +8,7 @@ class LessonButton extends StatefulWidget {
   final bool success;
   final IconData icon;
   final bool bounceOnDemand;
+  final Color? color;
 
   const LessonButton({
     super.key,
@@ -17,6 +18,7 @@ class LessonButton extends StatefulWidget {
     this.success = false,
     this.icon = Icons.play_arrow_rounded,
     this.bounceOnDemand = false,
+    this.color,
   });
 
   @override
@@ -71,61 +73,67 @@ class LessonButtonState extends State<LessonButton> with SingleTickerProviderSta
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final enabled = widget.onPressed != null && !widget.loading;
-    // Flame version uses secondary / orange accent to distinguish from Rive (primary blue)
-    final bgColor = cs.secondary;
+    final bgColor = widget.color ?? cs.secondary;
     final fgColor = cs.onSecondary;
+
+    // Support reduced motion setting
+    final bool useReducedMotion = MediaQuery.of(context).disableAnimations;
+
+    Widget buttonBody = FilledButton.icon(
+      onPressed: enabled ? () {
+        HapticFeedback.lightImpact();
+        widget.onPressed!.call();
+      } : null,
+      style: FilledButton.styleFrom(
+        backgroundColor: bgColor,
+        foregroundColor: fgColor,
+        minimumSize: const Size(0, 56),
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      icon: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        child: widget.loading
+            ? SizedBox(
+                width: 20, height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2.4, color: fgColor),
+              )
+            : widget.success
+                ? const Icon(Icons.check_rounded, key: ValueKey('check'))
+                : Icon(widget.icon, key: ValueKey(widget.icon)),
+      ),
+      label: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Text(
+          widget.loading ? 'Loading…' : widget.success ? 'Let\'s go!' : widget.label,
+          style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: 0.2),
+        ),
+      ),
+    );
 
     return Semantics(
       button: true,
       enabled: enabled,
       label: widget.label,
-      child: ScaleTransition(
-        scale: _bounceScale,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: enabled ? [
-              BoxShadow(
-                color: bgColor.withValues(alpha: 0.28),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
-              ),
-            ] : [],
-          ),
-          child: FilledButton.icon(
-            onPressed: enabled ? () {
-              HapticFeedback.lightImpact();
-              widget.onPressed!.call();
-            } : null,
-            style: FilledButton.styleFrom(
-              backgroundColor: bgColor,
-              foregroundColor: fgColor,
-              minimumSize: const Size(0, 56),
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            ),
-            icon: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 220),
-              child: widget.loading
-                  ? SizedBox(
-                      width: 20, height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2.4, color: fgColor),
-                    )
-                  : widget.success
-                      ? const Icon(Icons.check_rounded, key: ValueKey('check'))
-                      : Icon(widget.icon, key: ValueKey(widget.icon)),
-            ),
-            label: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Text(
-                widget.loading ? 'Loading…' : widget.success ? 'Let\'s go!' : widget.label,
-                style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.w700, letterSpacing: 0.2),
+      child: useReducedMotion
+          ? buttonBody
+          : ScaleTransition(
+              scale: _bounceScale,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: enabled ? [
+                    BoxShadow(
+                      color: bgColor.withValues(alpha: 0.28),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ] : [],
+                ),
+                child: buttonBody,
               ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }
