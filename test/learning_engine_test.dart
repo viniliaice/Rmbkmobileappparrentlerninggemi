@@ -65,10 +65,29 @@ void main() {
       expect(adapted.id, 'test_lesson');
       expect(adapted.title, 'Test Title');
       expect(adapted.subtitle, 'Test Objective');
+      expect(adapted.subject, LessonSubject.math);
       expect(adapted.defaultXpReward, 100);
       expect(adapted.badgeLabel, 'Test Badge');
       expect(adapted.activities.length, 1);
       expect(adapted.activities.first.id, 'act_1');
+    });
+
+    test('adaptLessonToDefinition converts English db LearningLesson correctly', () {
+      const dbLesson = db.LearningLesson(
+        id: 'test_english',
+        title: 'Learn Alphabet',
+        objective: 'Alphabet goal',
+        explanation: 'Some letters',
+        activities: [],
+      );
+
+      final adapted = LearningEngineAdapter.adaptLessonToDefinition(
+        dbLesson,
+        Colors.teal,
+        db.Subject.english,
+      );
+
+      expect(adapted.subject, LessonSubject.english);
     });
   });
 
