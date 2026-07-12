@@ -112,7 +112,8 @@ class _TopicListScreenState extends State<TopicListScreen> {
   Future<void> _loadTopics() async {
     final repo = sl<LearningRepository>();
     final int childGrade = _gradeForChild(widget.student);
-    final topics = await repo.getTopicsForSubject(widget.isMath, grade: childGrade);
+    final topics =
+        await repo.getTopicsForSubject(widget.isMath, grade: childGrade);
     if (mounted) {
       setState(() {
         _topics = topics;
@@ -141,17 +142,24 @@ class _TopicListScreenState extends State<TopicListScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.map_outlined, size: 64, color: Colors.grey),
+                    const Icon(Icons.map_outlined,
+                        size: 64, color: Colors.grey),
                     const SizedBox(height: 16),
                     Text(
                       'World Map Coming Soon!',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'We are currently preparing more lessons for Grade $childGrade $subjectName.',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: Colors.grey),
                     ),
                   ],
                 ),
@@ -166,12 +174,18 @@ class _TopicListScreenState extends State<TopicListScreen> {
                 children: [
                   Text(
                     'World Selection Map',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w900),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     'Complete lessons sequentially to unlock new mysterious worlds!',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Colors.grey),
                   ),
                   const SizedBox(height: 24),
                   ListView.builder(
@@ -180,7 +194,8 @@ class _TopicListScreenState extends State<TopicListScreen> {
                     itemCount: worlds.length,
                     itemBuilder: (context, index) {
                       final topic = worlds[index];
-                      final progress = lp.getTopicProgress(widget.student.id, topic.lessons);
+                      final progress =
+                          lp.getTopicProgress(widget.student.id, topic.lessons);
                       final isLast = index == worlds.length - 1;
 
                       return Column(
@@ -191,19 +206,21 @@ class _TopicListScreenState extends State<TopicListScreen> {
                             color: getThematicWorldColor(topic.id),
                             student: widget.student,
                           ).animate().fadeIn(
-                            duration: 300.ms,
-                            delay: (50 * index).ms,
-                            curve: Curves.easeOut,
-                          ),
+                                duration: 300.ms,
+                                delay: (50 * index).ms,
+                                curve: Curves.easeOut,
+                              ),
                           if (!isLast)
                             Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8.0),
+                              padding:
+                                  const EdgeInsets.symmetric(vertical: 8.0),
                               child: Center(
                                 child: Container(
                                   width: 4,
                                   height: 32,
                                   decoration: BoxDecoration(
-                                    color: getThematicWorldColor(topic.id).withValues(alpha: 0.4),
+                                    color: getThematicWorldColor(topic.id)
+                                        .withValues(alpha: 0.4),
                                     borderRadius: BorderRadius.circular(2),
                                   ),
                                 ),
@@ -261,7 +278,10 @@ class _TopicCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             gradient: LinearGradient(
-              colors: [color.withValues(alpha: 0.14), color.withValues(alpha: 0.02)],
+              colors: [
+                color.withValues(alpha: 0.14),
+                color.withValues(alpha: 0.02)
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -305,7 +325,8 @@ class _TopicCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: progress,
                           minHeight: 8,
-                          backgroundColor: theme.colorScheme.surfaceContainerHighest,
+                          backgroundColor:
+                              theme.colorScheme.surfaceContainerHighest,
                           valueColor: AlwaysStoppedAnimation(color),
                         ),
                       ),
@@ -362,7 +383,8 @@ class LessonListScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final lesson = topic.lessons[index];
               final completed = lp.isLessonCompleted(student.id, lesson.id);
-              final unlocked = lp.isLessonUnlocked(student.id, lesson.id, topic.lessons);
+              final unlocked =
+                  lp.isLessonUnlocked(student.id, lesson.id, topic.lessons);
               final isLast = index == topic.lessons.length - 1;
 
               return Column(
@@ -374,9 +396,9 @@ class LessonListScreen extends StatelessWidget {
                     color: color,
                     student: student,
                   ).animate().fadeIn(
-                    duration: 300.ms,
-                    delay: (50 * index).ms,
-                  ),
+                        duration: 300.ms,
+                        delay: (50 * index).ms,
+                      ),
                   if (!isLast)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6.0),
@@ -385,7 +407,9 @@ class LessonListScreen extends StatelessWidget {
                           width: 3,
                           height: 24,
                           decoration: BoxDecoration(
-                            color: unlocked ? color.withValues(alpha: 0.3) : Colors.grey.withValues(alpha: 0.2),
+                            color: unlocked
+                                ? color.withValues(alpha: 0.3)
+                                : Colors.grey.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -484,7 +508,9 @@ class _LessonCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
-                        color: unlocked ? colorScheme.onSurfaceVariant : Colors.grey,
+                        color: unlocked
+                            ? colorScheme.onSurfaceVariant
+                            : Colors.grey,
                       ),
                     ),
                   ],
@@ -493,7 +519,9 @@ class _LessonCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: unlocked ? color.withValues(alpha: 0.12) : Colors.grey.withValues(alpha: 0.08),
+                  color: unlocked
+                      ? color.withValues(alpha: 0.12)
+                      : Colors.grey.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(

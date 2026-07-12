@@ -40,8 +40,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       final cached = _cache.get(cacheKey);
       if (cached != null) {
         return (cached as List<dynamic>)
-            .map((e) =>
-                AttendanceRecord.fromMap(e as Map<String, dynamic>))
+            .map((e) => AttendanceRecord.fromMap(e as Map<String, dynamic>))
             .toList();
       }
     }

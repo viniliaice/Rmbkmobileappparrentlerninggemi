@@ -28,7 +28,8 @@ class SubjectSelectionScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    width: 48, height: 48,
+                    width: 48,
+                    height: 48,
                     decoration: BoxDecoration(
                       color: colorScheme.primary,
                       borderRadius: BorderRadius.circular(14),
@@ -36,10 +37,10 @@ class SubjectSelectionScreen extends StatelessWidget {
                     child: Center(
                       child: Text(student.name[0].toUpperCase(),
                           style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      )),
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          )),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -49,12 +50,12 @@ class SubjectSelectionScreen extends StatelessWidget {
                       children: [
                         Text(student.name,
                             style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        )),
+                              fontWeight: FontWeight.bold,
+                            )),
                         Text(student.className,
                             style: theme.textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        )),
+                              color: colorScheme.onSurfaceVariant,
+                            )),
                       ],
                     ),
                   ),
@@ -64,8 +65,8 @@ class SubjectSelectionScreen extends StatelessWidget {
             const SizedBox(height: 32),
             Text('Choose a Subject',
                 style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w700,
-            )),
+                  fontWeight: FontWeight.w700,
+                )),
             const SizedBox(height: 16),
             Expanded(
               child: Row(
@@ -142,7 +143,10 @@ class _SubjectCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             gradient: LinearGradient(
-              colors: [color.withValues(alpha: 0.1), color.withValues(alpha: 0.02)],
+              colors: [
+                color.withValues(alpha: 0.1),
+                color.withValues(alpha: 0.02)
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -161,14 +165,14 @@ class _SubjectCard extends StatelessWidget {
               const SizedBox(height: 16),
               Text(title,
                   style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              )),
+                    fontWeight: FontWeight.bold,
+                  )),
               const SizedBox(height: 6),
               Text(description,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              )),
+                    color: colorScheme.onSurfaceVariant,
+                  )),
             ],
           ),
         ),

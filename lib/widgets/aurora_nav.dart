@@ -46,7 +46,8 @@ class AuroraNavBar extends StatelessWidget {
           elevation: 0,
           type: BottomNavigationBarType.fixed,
           selectedItemColor: colorScheme.primary,
-          unselectedItemColor: isDark ? const Color(0xFF6A72A0) : const Color(0xFF9A9FB8),
+          unselectedItemColor:
+              isDark ? const Color(0xFF6A72A0) : const Color(0xFF9A9FB8),
           selectedFontSize: 11,
           unselectedFontSize: 11,
           items: items
@@ -58,7 +59,8 @@ class AuroraNavBar extends StatelessWidget {
                         color: colorScheme.primary.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: Icon(item.icon, size: 22, color: colorScheme.primary),
+                      child:
+                          Icon(item.icon, size: 22, color: colorScheme.primary),
                     ),
                     label: item.label,
                   ))

@@ -37,7 +37,11 @@ Future<void> setupServiceLocator() async {
     ),
   );
   sl.registerLazySingleton<LearningRepository>(
-    () => LearningRepositoryImpl(),
+    () => LearningRepositoryImpl(
+      supabaseService: sl<SupabaseService>(),
+      cache: sl<HiveCache>(),
+      connectivity: sl<ConnectivityManager>(),
+    ),
   );
   sl.registerLazySingleton<MessageRepository>(
     () => MessageRepositoryImpl(

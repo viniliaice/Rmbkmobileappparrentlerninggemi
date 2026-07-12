@@ -4,7 +4,11 @@ class LessonBadge extends StatelessWidget {
   final String label;
   final IconData icon;
   final Color? color;
-  const LessonBadge({super.key, required this.label, this.icon = Icons.auto_awesome_rounded, this.color});
+  const LessonBadge(
+      {super.key,
+      required this.label,
+      this.icon = Icons.auto_awesome_rounded,
+      this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,8 @@ class LessonBadge extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: c),
           const SizedBox(width: 5),
-          Text(label,
+          Text(
+            label,
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
@@ -41,7 +46,11 @@ class DifficultyChip extends StatelessWidget {
   const DifficultyChip({super.key, required this.level});
   @override
   Widget build(BuildContext context) {
-    final color = level == 1 ? Colors.green : level == 2 ? Colors.amber.shade700 : Colors.red.shade400;
+    final color = level == 1
+        ? Colors.green
+        : level == 2
+            ? Colors.amber.shade700
+            : Colors.red.shade400;
     return Semantics(
       label: 'Difficulty level $level of 3',
       child: Container(
@@ -52,14 +61,18 @@ class DifficultyChip extends StatelessWidget {
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: List.generate(3, (i) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 1.5),
-            child: Icon(
-              i < level ? Icons.star_rounded : Icons.star_outline_rounded,
-              size: 14,
-              color: color,
-            ),
-          )),
+          children: List.generate(
+              3,
+              (i) => Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                    child: Icon(
+                      i < level
+                          ? Icons.star_rounded
+                          : Icons.star_outline_rounded,
+                      size: 14,
+                      color: color,
+                    ),
+                  )),
         ),
       ),
     );
@@ -83,7 +96,8 @@ class DurationChip extends StatelessWidget {
         children: [
           Icon(Icons.timer_outlined, size: 14, color: cs.onSurfaceVariant),
           const SizedBox(width: 5),
-          Text('$minutes min',
+          Text(
+            '$minutes min',
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,

@@ -27,18 +27,21 @@ class ShapePainter extends CustomPainter {
         canvas.drawCircle(Offset(w / 2, h / 2), w / 2.2, stroke);
         return;
       case GeoShape.oval:
-        final rect = Rect.fromCenter(center: Offset(w / 2, h / 2), width: w, height: h * 0.65);
+        final rect = Rect.fromCenter(
+            center: Offset(w / 2, h / 2), width: w, height: h * 0.65);
         canvas.drawOval(rect, paint);
         canvas.drawOval(rect, stroke);
         return;
       case GeoShape.square:
         final side = w * 0.8;
-        final rect = Rect.fromCenter(center: Offset(w / 2, h / 2), width: side, height: side);
+        final rect = Rect.fromCenter(
+            center: Offset(w / 2, h / 2), width: side, height: side);
         canvas.drawRect(rect, paint);
         canvas.drawRect(rect, stroke);
         return;
       case GeoShape.rectangle:
-        final rect = Rect.fromCenter(center: Offset(w / 2, h / 2), width: w * 0.9, height: h * 0.55);
+        final rect = Rect.fromCenter(
+            center: Offset(w / 2, h / 2), width: w * 0.9, height: h * 0.55);
         canvas.drawRect(rect, paint);
         canvas.drawRect(rect, stroke);
         return;
@@ -79,7 +82,8 @@ class ShapePainter extends CustomPainter {
     final center = Offset(w / 2, h / 2);
     for (int i = 0; i < sides; i++) {
       final angle = (2 * math.pi / sides) * i - math.pi / 2;
-      final point = Offset(center.dx + radius * math.cos(angle), center.dy + radius * math.sin(angle));
+      final point = Offset(center.dx + radius * math.cos(angle),
+          center.dy + radius * math.sin(angle));
       if (i == 0) {
         path.moveTo(point.dx, point.dy);
       } else {

@@ -15,7 +15,8 @@ class TopicExplorerScreen extends StatefulWidget {
   final Student student;
   final int grade;
 
-  const TopicExplorerScreen({super.key, required this.student, required this.grade});
+  const TopicExplorerScreen(
+      {super.key, required this.student, required this.grade});
 
   @override
   State<TopicExplorerScreen> createState() => _TopicExplorerScreenState();
@@ -60,7 +61,8 @@ class _TopicExplorerScreenState extends State<TopicExplorerScreen> {
 
   void _openSpeedChallenge() {
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => SpeedChallengeScreen(student: widget.student, grade: widget.grade),
+      builder: (_) =>
+          SpeedChallengeScreen(student: widget.student, grade: widget.grade),
     ));
   }
 
@@ -129,52 +131,53 @@ class _TopicExplorerScreenState extends State<TopicExplorerScreen> {
           child: ResponsiveContent(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-          children: [
-            _buildHero(theme, colorScheme, isDark, mp),
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Text(
-                'Pick a Topic',
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.3,
+              children: [
+                _buildHero(theme, colorScheme, isDark, mp),
+                const SizedBox(height: 16),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    'Pick a Topic',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
                 ),
-              ),
+                const SizedBox(height: 12),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 0.92,
+                  ),
+                  itemCount: topics.length,
+                  itemBuilder: (context, index) {
+                    final topic = topics[index];
+                    return _TopicCard(
+                      topic: topic,
+                      title: topicTitles[topic] ?? topic.name,
+                      description: topicDescriptions[topic] ?? '',
+                      icon: _topicIcons[index % _topicIcons.length],
+                      gradient: _topicGradients[index % _topicGradients.length],
+                      progress: mp.topicProgress(widget.student.id, topic),
+                      onTap: () => _showTopicDetailSheet(topic, index),
+                    );
+                  },
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 0.92,
-              ),
-              itemCount: topics.length,
-              itemBuilder: (context, index) {
-                final topic = topics[index];
-                return _TopicCard(
-                  topic: topic,
-                  title: topicTitles[topic] ?? topic.name,
-                  description: topicDescriptions[topic] ?? '',
-                  icon: _topicIcons[index % _topicIcons.length],
-                  gradient: _topicGradients[index % _topicGradients.length],
-                  progress: mp.topicProgress(widget.student.id, topic),
-                  onTap: () => _showTopicDetailSheet(topic, index),
-                );
-              },
-            ),
-          ],
+          ),
         ),
-      ),
-      ),
       ),
     );
   }
 
-  Widget _buildHero(ThemeData theme, ColorScheme colorScheme, bool isDark, MathProvider mp) {
+  Widget _buildHero(
+      ThemeData theme, ColorScheme colorScheme, bool isDark, MathProvider mp) {
     final progress = mp.currentProgress;
     final xp = progress?.totalXp ?? 0;
     final streak = progress?.dailyStreak ?? 0;
@@ -208,7 +211,8 @@ class _TopicExplorerScreenState extends State<TopicExplorerScreen> {
                   color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 24),
+                child: const Icon(Icons.auto_stories_rounded,
+                    color: Colors.white, size: 24),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -225,7 +229,9 @@ class _TopicExplorerScreenState extends State<TopicExplorerScreen> {
                     const SizedBox(height: 2),
                     Text(
                       '15 topics • 3 difficulties • 3 modes',
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13),
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontSize: 13),
                     ),
                   ],
                 ),
@@ -237,9 +243,11 @@ class _TopicExplorerScreenState extends State<TopicExplorerScreen> {
             children: [
               _statBlock('XP', xp.toString(), Icons.star_rounded, Colors.amber),
               const SizedBox(width: 12),
-              _statBlock('Streak', '$streak', Icons.local_fire_department_rounded, Colors.lightGreenAccent),
+              _statBlock('Streak', '$streak',
+                  Icons.local_fire_department_rounded, Colors.lightGreenAccent),
               const SizedBox(width: 12),
-              _statBlock('Min', '$minutes', Icons.schedule_rounded, Colors.cyanAccent),
+              _statBlock(
+                  'Min', '$minutes', Icons.schedule_rounded, Colors.cyanAccent),
             ],
           ),
         ],
@@ -259,16 +267,18 @@ class _TopicExplorerScreenState extends State<TopicExplorerScreen> {
           children: [
             Icon(icon, color: color, size: 22),
             const SizedBox(height: 4),
-            Text(value, style: TextStyle(
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
-              fontSize: 18,
-            )),
-            Text(label, style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.8),
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-            )),
+            Text(value,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                  fontSize: 18,
+                )),
+            Text(label,
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.8),
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                )),
           ],
         ),
       ),
@@ -342,7 +352,8 @@ class _TopicCard extends StatelessWidget {
                   ),
                   if (hasData)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(10),
@@ -352,7 +363,9 @@ class _TopicCard extends StatelessWidget {
                         children: List.generate(3, (i) {
                           return Icon(
                             Icons.star_rounded,
-                            color: i < stars ? Colors.white : Colors.white.withValues(alpha: 0.35),
+                            color: i < stars
+                                ? Colors.white
+                                : Colors.white.withValues(alpha: 0.35),
                             size: 11,
                           );
                         }),
@@ -577,7 +590,8 @@ class _TopicDetailSheetState extends State<_TopicDetailSheet> {
     );
   }
 
-  Widget _difficultyButton(Difficulty d, String label, String emoji, bool isDark) {
+  Widget _difficultyButton(
+      Difficulty d, String label, String emoji, bool isDark) {
     final isSelected = _selectedDifficulty == d;
     const accent = Color(0xFF6C5CE7);
     return Expanded(
@@ -591,12 +605,16 @@ class _TopicDetailSheetState extends State<_TopicDetailSheet> {
             decoration: BoxDecoration(
               color: isSelected
                   ? accent.withValues(alpha: isDark ? 0.25 : 0.12)
-                  : isDark ? const Color(0xFF2A2A2E) : const Color(0xFFF8F8FA),
+                  : isDark
+                      ? const Color(0xFF2A2A2E)
+                      : const Color(0xFFF8F8FA),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: isSelected
                     ? accent.withValues(alpha: 0.6)
-                    : isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.04),
+                    : isDark
+                        ? Colors.white.withValues(alpha: 0.06)
+                        : Colors.black.withValues(alpha: 0.04),
                 width: isSelected ? 2 : 1,
               ),
             ),
@@ -605,12 +623,15 @@ class _TopicDetailSheetState extends State<_TopicDetailSheet> {
               children: [
                 Text(emoji, style: const TextStyle(fontSize: 22)),
                 const SizedBox(height: 4),
-                Text(label, style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: isSelected
-                      ? accent
-                      : isDark ? Colors.white : Colors.black87,
-                )),
+                Text(label,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: isSelected
+                          ? accent
+                          : isDark
+                              ? Colors.white
+                              : Colors.black87,
+                    )),
                 if (isSelected) ...[
                   const SizedBox(height: 2),
                   Icon(Icons.check_rounded, color: accent, size: 14),
@@ -623,7 +644,8 @@ class _TopicDetailSheetState extends State<_TopicDetailSheet> {
     );
   }
 
-  Widget _modeButton(LessonMode mode, IconData icon, String title, String subtitle, Color color, bool isDark) {
+  Widget _modeButton(LessonMode mode, IconData icon, String title,
+      String subtitle, Color color, bool isDark) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -658,7 +680,12 @@ class _TopicDetailSheetState extends State<_TopicDetailSheet> {
                             fontSize: 15,
                             color: isDark ? Colors.white : Colors.black87)),
                     const SizedBox(height: 2),
-                    Text(subtitle, style: TextStyle(fontSize: 12, color: isDark ? Colors.grey.shade400 : Colors.grey.shade600)),
+                    Text(subtitle,
+                        style: TextStyle(
+                            fontSize: 12,
+                            color: isDark
+                                ? Colors.grey.shade400
+                                : Colors.grey.shade600)),
                   ],
                 ),
               ),

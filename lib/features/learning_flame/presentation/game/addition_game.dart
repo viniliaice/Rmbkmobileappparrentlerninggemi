@@ -33,7 +33,10 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   int streak = 0;
 
   late AnswerSlotComponent _slot;
+  AnswerSlotComponent get slot => _slot;
+
   final List<NumberBubbleComponent> _bubbles = [];
+  bool _isSubmittingAnswer = false;
 
   @override
   Color backgroundColor() => Colors.transparent;
@@ -49,6 +52,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   }
 
   void _newQuestion() {
+    _isSubmittingAnswer = false;
     for (final child in [...children]) {
       if (child is NumberBubbleComponent || child is AnswerSlotComponent) {
         child.removeFromParent();
@@ -70,7 +74,8 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
 
     for (int i = 0; i < _currentQuestion.choices.length; i++) {
       final valueText = _currentQuestion.choices[i];
-      final isCorrect = lessonConfig.isAnswerCorrect(_currentQuestion, valueText);
+      final isCorrect =
+          lessonConfig.isAnswerCorrect(_currentQuestion, valueText);
 
       final bubble = NumberBubbleComponent(
         value: valueText,
@@ -112,6 +117,9 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   }
 
   void _handleAnswerSubmission(bool correct) {
+    if (_isSubmittingAnswer) return;
+    _isSubmittingAnswer = true;
+
     if (correct) {
       score += 10 + (streak * 2);
       streak++;
@@ -128,7 +136,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
       }
 
       Future.delayed(const Duration(milliseconds: 700), () {
-        if (isMounted) {
+        if (isMounted && !isRemoving) {
           _newQuestion();
         }
       });
@@ -141,7 +149,14 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
       for (final bubble in _bubbles) {
         bubble.shake();
       }
+      _isSubmittingAnswer = false;
     }
+  }
+
+  @override
+  void onRemove() {
+    _bubbles.clear();
+    super.onRemove();
   }
 }
 
@@ -186,7 +201,8 @@ class AnswerSlotComponent extends PositionComponent {
 }
 
 /// Draggable circular number bubble component
-class NumberBubbleComponent extends CircleComponent with DragCallbacks {
+class NumberBubbleComponent extends CircleComponent
+    with DragCallbacks, TapCallbacks {
   final String value;
   final bool isCorrect;
   final void Function(bool correct) onDroppedInSlot;
@@ -255,9 +271,7 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
 
     final center = Offset(radius, radius);
     final paint = Paint()
-      ..color = (isCorrect
-              ? const Color(0xFF5B7CFF)
-              : const Color(0xFF7C8CFF))
+      ..color = (isCorrect ? const Color(0xFF5B7CFF) : const Color(0xFF7C8CFF))
           .withValues(alpha: _opacity)
       ..style = PaintingStyle.fill;
 
@@ -266,7 +280,8 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     final gloss = Paint()
       ..color = Colors.white.withValues(alpha: 0.25 * _opacity)
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(radius * 0.7, radius * 0.65), radius * 0.35, gloss);
+    canvas.drawCircle(
+        Offset(radius * 0.7, radius * 0.65), radius * 0.35, gloss);
 
     final tp = TextPainter(
       text: TextSpan(text: value, style: _textPaint.style),
@@ -274,6 +289,14 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     )..layout();
 
     tp.paint(canvas, Offset(radius - tp.width / 2, radius - tp.height / 2));
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    super.onTapDown(event);
+    if (_exploded) return;
+    // Accessibility tap-to-submit fallback
+    onDroppedInSlot(isCorrect);
   }
 
   @override
@@ -290,11 +313,9 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     position += event.localDelta;
 
     final game = findGame()! as FlameLessonGame;
-    final slot = game.children.whereType<AnswerSlotComponent>().firstOrNull;
-    if (slot != null) {
-      final isOver = _checkOverlap(slot);
-      slot.highlight = isOver;
-    }
+    final slot = game.slot;
+    final isOver = _checkOverlap(slot);
+    slot.highlight = isOver;
   }
 
   @override
@@ -304,21 +325,20 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     priority = 0;
 
     final game = findGame()! as FlameLessonGame;
-    final slot = game.children.whereType<AnswerSlotComponent>().firstOrNull;
+    final slot = game.slot;
 
-    if (slot != null) {
-      slot.highlight = false;
-      if (_checkOverlap(slot)) {
-        onDroppedInSlot(isCorrect);
-        return;
-      }
+    slot.highlight = false;
+    if (_checkOverlap(slot)) {
+      onDroppedInSlot(isCorrect);
+      return;
     }
 
     add(
       _ComponentActionEffect(
         duration: 0.3,
         onUpdate: (progress) {
-          position.setFrom(_originalPos + (position - _originalPos) * (1.0 - progress));
+          position.setFrom(
+              _originalPos + (position - _originalPos) * (1.0 - progress));
         },
       ),
     );
@@ -331,8 +351,13 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
       slot.size.x,
       slot.size.y,
     );
-    final bubbleCenter = Offset(position.x, position.y);
-    return slotRect.contains(bubbleCenter);
+    final bubbleRect = Rect.fromLTWH(
+      position.x - radius,
+      position.y - radius,
+      radius * 2,
+      radius * 2,
+    );
+    return slotRect.overlaps(bubbleRect);
   }
 
   void shake() {
@@ -371,7 +396,8 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
       return _Particle(
         pos: Vector2(radius, radius),
         velocity: Vector2(math.cos(angle) * speed, math.sin(angle) * speed),
-        color: HSVColor.fromAHSV(1.0, rnd.nextDouble() * 360, 0.8, 0.9).toColor(),
+        color:
+            HSVColor.fromAHSV(1.0, rnd.nextDouble() * 360, 0.8, 0.9).toColor(),
         radius: 3.0 + rnd.nextDouble() * 4.0,
       );
     });
@@ -394,7 +420,8 @@ class _Particle {
   });
 
   void update(double dt) {
-    pos += velocity * dt;
+    pos.x += velocity.x * dt;
+    pos.y += velocity.y * dt;
     life -= dt;
   }
 

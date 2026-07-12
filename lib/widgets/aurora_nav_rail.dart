@@ -50,7 +50,8 @@ class AuroraNavRail extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    width: 36, height: 36,
+                    width: 36,
+                    height: 36,
                     decoration: const BoxDecoration(
                       gradient: LinearGradient(
                         colors: [Color(0xFF00BCD4), Color(0xFF3D5AFE)],
@@ -58,11 +59,14 @@ class AuroraNavRail extends StatelessWidget {
                       borderRadius: BorderRadius.all(Radius.circular(10)),
                     ),
                     child: const Center(
-                      child: Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 20),
+                      child: Icon(Icons.auto_awesome_rounded,
+                          color: Colors.white, size: 20),
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text('MBK', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                  Text('MBK',
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700)),
                 ],
               ),
             ),
@@ -79,7 +83,8 @@ class AuroraNavRail extends StatelessWidget {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => onDestinationSelected(i),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 14),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
                         color: selected
@@ -90,26 +95,36 @@ class AuroraNavRail extends StatelessWidget {
                         children: [
                           Icon(
                             item.icon,
-                            color: selected ? colorScheme.primary : colorScheme.onSurfaceVariant,
+                            color: selected
+                                ? colorScheme.primary
+                                : colorScheme.onSurfaceVariant,
                             size: 22,
                           ),
                           const SizedBox(width: 12),
                           Text(
                             item.label,
                             style: TextStyle(
-                              color: selected ? colorScheme.primary : colorScheme.onSurfaceVariant,
-                              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                              color: selected
+                                  ? colorScheme.primary
+                                  : colorScheme.onSurfaceVariant,
+                              fontWeight:
+                                  selected ? FontWeight.w700 : FontWeight.w500,
                               fontSize: 14,
                             ),
                           ),
                           const Spacer(),
                           if (selected)
                             Container(
-                              width: 4, height: 24,
+                              width: 4,
+                              height: 24,
                               decoration: const BoxDecoration(
-                                borderRadius: BorderRadius.all(Radius.circular(3)),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(3)),
                                 gradient: LinearGradient(
-                                  colors: [Color(0xFF00BCD4), Color(0xFF3D5AFE)],
+                                  colors: [
+                                    Color(0xFF00BCD4),
+                                    Color(0xFF3D5AFE)
+                                  ],
                                 ),
                               ),
                             ),

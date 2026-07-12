@@ -14,7 +14,8 @@ class LearningBloc extends Bloc<LearningEvent, LearningState> {
     on<LoadEnglishTopics>(_onLoadEnglish);
   }
 
-  Future<void> _onLoadMath(LoadMathTopics event, Emitter<LearningState> emit) async {
+  Future<void> _onLoadMath(
+      LoadMathTopics event, Emitter<LearningState> emit) async {
     emit(LearningLoading());
     final result = await repository.getMathTopics();
     result.fold(
@@ -23,7 +24,8 @@ class LearningBloc extends Bloc<LearningEvent, LearningState> {
     );
   }
 
-  Future<void> _onLoadEnglish(LoadEnglishTopics event, Emitter<LearningState> emit) async {
+  Future<void> _onLoadEnglish(
+      LoadEnglishTopics event, Emitter<LearningState> emit) async {
     emit(LearningLoading());
     final result = await repository.getEnglishTopics();
     result.fold(

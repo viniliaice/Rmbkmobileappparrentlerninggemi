@@ -6,7 +6,7 @@ import 'package:rive/rive.dart';
 import '../controllers/lesson_animation_controller.dart';
 
 /// Production-ready Rive character for lesson cards.
-/// 
+///
 /// Features:
 /// - Rive StateMachine with graceful fallback
 /// - Idle: breathe (scale), blink (overlay), smile
@@ -75,12 +75,18 @@ class LessonCharacterState extends State<LessonCharacter>
       reverseDuration: const Duration(milliseconds: 220),
     );
     _tapScale = TweenSequence<double>([
-      TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.93)
-        .chain(CurveTween(curve: Curves.easeOut)), weight: 35),
-      TweenSequenceItem(tween: Tween(begin: 0.93, end: 1.06)
-        .chain(CurveTween(curve: Curves.easeOut)), weight: 35),
-      TweenSequenceItem(tween: Tween(begin: 1.06, end: 1.0)
-        .chain(CurveTween(curve: Curves.elasticOut)), weight: 30),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.0, end: 0.93)
+              .chain(CurveTween(curve: Curves.easeOut)),
+          weight: 35),
+      TweenSequenceItem(
+          tween: Tween(begin: 0.93, end: 1.06)
+              .chain(CurveTween(curve: Curves.easeOut)),
+          weight: 35),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.06, end: 1.0)
+              .chain(CurveTween(curve: Curves.elasticOut)),
+          weight: 30),
     ]).animate(_tapController);
 
     // Celebrate – gentle wobble
@@ -129,6 +135,7 @@ class LessonCharacterState extends State<LessonCharacter>
     await _triggerTap(interaction: 'celebrate');
     _celebrateController.forward(from: 0);
   }
+
   Future<void> startLesson() async {
     _handle?.startLesson();
     await celebrate();
@@ -188,14 +195,15 @@ class LessonCharacterState extends State<LessonCharacter>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     return Semantics(
       label: widget.semanticLabel,
       button: widget.onTap != null,
       child: MouseRegion(
         onEnter: (_) => setState(() => _isHovering = true),
         onExit: (_) => setState(() => _isHovering = false),
-        cursor: widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+        cursor:
+            widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
         child: GestureDetector(
           onTap: widget.onTap != null ? _handleTap : null,
           behavior: HitTestBehavior.opaque,
@@ -208,18 +216,19 @@ class LessonCharacterState extends State<LessonCharacter>
               ]),
               builder: (context, child) {
                 final breatheScale = _breathe.value;
-                final tapScale = _tapController.isAnimating ? _tapScale.value : 1.0;
+                final tapScale =
+                    _tapController.isAnimating ? _tapScale.value : 1.0;
                 final hoverScale = _isHovering ? 1.03 : 1.0;
-                
+
                 // Celebrate wobble
                 double wobble = 0;
                 if (_celebrateController.isAnimating) {
                   final t = _celebrateController.value;
                   wobble = math.sin(t * math.pi * 6) * 0.035 * (1 - t);
                 }
-                
+
                 final totalScale = breatheScale * tapScale * hoverScale;
-                
+
                 return Transform.scale(
                   scale: totalScale,
                   child: Transform.rotate(
@@ -248,7 +257,8 @@ class LessonCharacterState extends State<LessonCharacter>
                             borderRadius: BorderRadius.circular(100),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.18),
+                                color: Colors.black
+                                    .withValues(alpha: isDark ? 0.35 : 0.18),
                                 blurRadius: 16,
                                 spreadRadius: 2,
                               ),
@@ -268,12 +278,15 @@ class LessonCharacterState extends State<LessonCharacter>
                       // Loading placeholder – still accessible, no layout shift
                       Container(
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(24),
                         ),
-                        child: const Center(child: CircularProgressIndicator(strokeWidth: 2.5)),
+                        child: const Center(
+                            child: CircularProgressIndicator(strokeWidth: 2.5)),
                       ),
-                    
+
                     // Flutter-driven blink overlay (top-center, subtle)
                     // We fake eyes blinking with a dark bar – works for any Rive asset
                     if (_eyesClosed)
@@ -288,7 +301,7 @@ class LessonCharacterState extends State<LessonCharacter>
                           ),
                         ),
                       ),
-                    
+
                     // Smile / happy sparkle overlay
                     if (widget.isHappy)
                       Positioned.fill(
@@ -347,8 +360,10 @@ class _SparklePainter extends CustomPainter {
       final r = 2.8 * scale * (1 - progress * 0.3);
       canvas.drawCircle(p, r, paint);
       // cross sparkle
-      canvas.drawRect(Rect.fromCenter(center: p, width: r * 4.5, height: r * 0.9), paint);
-      canvas.drawRect(Rect.fromCenter(center: p, width: r * 0.9, height: r * 4.5), paint);
+      canvas.drawRect(
+          Rect.fromCenter(center: p, width: r * 4.5, height: r * 0.9), paint);
+      canvas.drawRect(
+          Rect.fromCenter(center: p, width: r * 0.9, height: r * 4.5), paint);
     }
   }
 

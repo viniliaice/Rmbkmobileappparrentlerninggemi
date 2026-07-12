@@ -39,8 +39,7 @@ class HomeworkRepositoryImpl implements HomeworkRepository {
       final cached = _cache.get(cacheKey);
       if (cached != null) {
         return (cached as List<dynamic>)
-            .map(
-                (e) => HomeworkItem.fromMap(e as Map<String, dynamic>))
+            .map((e) => HomeworkItem.fromMap(e as Map<String, dynamic>))
             .toList();
       }
     }

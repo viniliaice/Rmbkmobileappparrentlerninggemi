@@ -169,8 +169,7 @@ class StudentMathProgress {
 
   Map<String, dynamic> toJson() => {
         'studentId': studentId,
-        'topicProgress': topicProgress
-            .map((k, v) => MapEntry(k, v.toJson())),
+        'topicProgress': topicProgress.map((k, v) => MapEntry(k, v.toJson())),
         'totalXp': totalXp,
         'dailyStreak': dailyStreak,
         'lastPlayedDate': lastPlayedDate?.toIso8601String(),
@@ -182,20 +181,20 @@ class StudentMathProgress {
   factory StudentMathProgress.fromJson(Map<String, dynamic> json) =>
       StudentMathProgress(
         studentId: json['studentId'] as String,
-        topicProgress: (json['topicProgress'] as Map<String, dynamic>?)
-                ?.map((k, v) =>
-                    MapEntry(k, TopicProgress.fromJson(v as Map<String, dynamic>))) ??
+        topicProgress: (json['topicProgress'] as Map<String, dynamic>?)?.map(
+                (k, v) => MapEntry(
+                    k, TopicProgress.fromJson(v as Map<String, dynamic>))) ??
             {},
         totalXp: json['totalXp'] as int? ?? 0,
         dailyStreak: json['dailyStreak'] as int? ?? 0,
         lastPlayedDate: json['lastPlayedDate'] != null
             ? DateTime.parse(json['lastPlayedDate'] as String)
             : null,
-        recentSpeedChallenges:
-            (json['recentSpeedChallenges'] as List?)
-                    ?.map((r) => SpeedChallengeResult.fromJson(r as Map<String, dynamic>))
-                    .toList() ??
-                [],
+        recentSpeedChallenges: (json['recentSpeedChallenges'] as List?)
+                ?.map((r) =>
+                    SpeedChallengeResult.fromJson(r as Map<String, dynamic>))
+                .toList() ??
+            [],
         weeklyActiveMinutes: json['weeklyActiveMinutes'] as int? ?? 0,
       );
 }
@@ -238,8 +237,11 @@ Map<MathTopic, String> topicDescriptions = {
 
 String difficultyLabel(Difficulty d) {
   switch (d) {
-    case Difficulty.easy: return 'Easy';
-    case Difficulty.medium: return 'Medium';
-    case Difficulty.hard: return 'Hard';
+    case Difficulty.easy:
+      return 'Easy';
+    case Difficulty.medium:
+      return 'Medium';
+    case Difficulty.hard:
+      return 'Hard';
   }
 }

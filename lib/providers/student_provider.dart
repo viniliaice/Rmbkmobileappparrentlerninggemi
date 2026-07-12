@@ -35,8 +35,7 @@ class StudentProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _children =
-          await _studentRepository.getChildrenByParentId(parentId);
+      _children = await _studentRepository.getChildrenByParentId(parentId);
     } catch (e, stackTrace) {
       _error = 'Failed to load children.';
       debugPrint('LOAD_CHILDREN_ERROR: $e');
@@ -53,10 +52,8 @@ class StudentProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final results =
-          _studentRepository.getExamResults(studentId);
-      final comments =
-          _studentRepository.getTeacherComments(studentId);
+      final results = _studentRepository.getExamResults(studentId);
+      final comments = _studentRepository.getTeacherComments(studentId);
       final both = await Future.wait([results, comments]);
       _allExams = both[0] as List<ExamResult>;
       _teacherComments = both[1] as Map<String, String>;

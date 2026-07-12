@@ -119,7 +119,8 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
     _showFeedback = false;
     _currentQuestion = _questions.isNotEmpty ? _questions[0] : null;
     _currentOptions = _currentQuestion != null
-        ? _pickThreeOptions(_currentQuestion!.options, _currentQuestion!.correctAnswer)
+        ? _pickThreeOptions(
+            _currentQuestion!.options, _currentQuestion!.correctAnswer)
         : [];
     _timer = Timer.periodic(const Duration(seconds: 1), _onTick);
   }
@@ -200,8 +201,10 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
         _showFeedback = false;
         _questionIndex++;
         if (_questionIndex >= _questions.length) {
-          _questions = QuestionGenerator.generateSpeedChallenge(widget.grade, 50);
-          _questions.shuffle(math.Random(DateTime.now().millisecondsSinceEpoch));
+          _questions =
+              QuestionGenerator.generateSpeedChallenge(widget.grade, 50);
+          _questions
+              .shuffle(math.Random(DateTime.now().millisecondsSinceEpoch));
           _questionIndex = 0;
         }
         _currentQuestion = _questions[_questionIndex];
@@ -243,23 +246,34 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
 
   String _ratingLabel(String rating) {
     switch (rating) {
-      case 'A+': return 'Superstar!';
-      case 'A':  return 'Excellent!';
-      case 'B':  return 'Great Job!';
-      case 'C':  return 'Good Try!';
-      case 'D':  return 'Keep Practicing!';
-      default:   return 'Don\'t Give Up!';
+      case 'A+':
+        return 'Superstar!';
+      case 'A':
+        return 'Excellent!';
+      case 'B':
+        return 'Great Job!';
+      case 'C':
+        return 'Good Try!';
+      case 'D':
+        return 'Keep Practicing!';
+      default:
+        return 'Don\'t Give Up!';
     }
   }
 
   Color _ratingColor(String rating) {
     switch (rating) {
       case 'A+':
-      case 'A':  return Colors.green;
-      case 'B':  return Colors.blue;
-      case 'C':  return Colors.orange;
-      case 'D':  return Colors.deepOrange;
-      default:   return Colors.red;
+      case 'A':
+        return Colors.green;
+      case 'B':
+        return Colors.blue;
+      case 'C':
+        return Colors.orange;
+      case 'D':
+        return Colors.deepOrange;
+      default:
+        return Colors.red;
     }
   }
 
@@ -361,15 +375,15 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
           end: Alignment.bottomRight,
           colors: dark
               ? [
-            const Color(0xFF0F0F23),
-            const Color(0xFF1A1A3E),
-            const Color(0xFF0D0D1A),
-          ]
+                  const Color(0xFF0F0F23),
+                  const Color(0xFF1A1A3E),
+                  const Color(0xFF0D0D1A),
+                ]
               : [
-            const Color(0xFFF8FAFF),
-            const Color(0xFFE8F0FF),
-            const Color(0xFFF0F4FF),
-          ],
+                  const Color(0xFFF8FAFF),
+                  const Color(0xFFE8F0FF),
+                  const Color(0xFFF0F4FF),
+                ],
         ),
       ),
     );
@@ -431,7 +445,8 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.check_circle, size: 16, color: Colors.green.shade700),
+                Icon(Icons.check_circle,
+                    size: 16, color: Colors.green.shade700),
                 const SizedBox(width: 4),
                 Text(
                   '$_correctCount',
@@ -512,7 +527,8 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
               scale: _combo > 5 ? 1.1 : 1.0,
               duration: const Duration(milliseconds: 200),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Colors.amber, Colors.orange],
@@ -549,8 +565,8 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
     final timerColor = fraction > 0.5
         ? Colors.green
         : fraction > 0.25
-        ? Colors.orange
-        : Colors.red;
+            ? Colors.orange
+            : Colors.red;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
@@ -700,7 +716,8 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
   }
 
   // ── Question Area ────────────────────────────────────────────────
-  Widget _buildQuestionArea(ThemeData theme, ColorScheme colorScheme, bool dark) {
+  Widget _buildQuestionArea(
+      ThemeData theme, ColorScheme colorScheme, bool dark) {
     final q = _currentQuestion!;
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 400),
@@ -740,8 +757,7 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
                     spreadRadius: -4,
                   ),
                   BoxShadow(
-                    color:
-                    Colors.black.withValues(alpha: dark ? 0.3 : 0.04),
+                    color: Colors.black.withValues(alpha: dark ? 0.3 : 0.04),
                     blurRadius: 16,
                     offset: const Offset(0, 4),
                   ),
@@ -914,13 +930,13 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
         gradient: LinearGradient(
           colors: _lastCorrect
               ? [
-            Colors.green.withValues(alpha: 0.2),
-            Colors.green.withValues(alpha: 0.1),
-          ]
+                  Colors.green.withValues(alpha: 0.2),
+                  Colors.green.withValues(alpha: 0.1),
+                ]
               : [
-            Colors.red.withValues(alpha: 0.2),
-            Colors.red.withValues(alpha: 0.1),
-          ],
+                  Colors.red.withValues(alpha: 0.2),
+                  Colors.red.withValues(alpha: 0.1),
+                ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
@@ -949,13 +965,12 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
             child: Text(
               _lastCorrect
                   ? '+${10 + (_timeLeft ~/ 5) + (_combo ~/ 3) * 5} pts!'
-                  '${_combo > 2 ? "  x$_combo Combo!" : ""}'
+                      '${_combo > 2 ? "  x$_combo Combo!" : ""}'
                   : 'Answer: ${_currentQuestion?.correctAnswer}',
               style: theme.textTheme.bodyLarge?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: _lastCorrect
-                    ? Colors.green.shade800
-                    : Colors.red.shade800,
+                color:
+                    _lastCorrect ? Colors.green.shade800 : Colors.red.shade800,
               ),
               textAlign: TextAlign.center,
             ),
@@ -1008,8 +1023,7 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
           ),
           const SizedBox(height: 8),
           Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [ratingColor, ratingColor.withValues(alpha: 0.7)],
@@ -1045,8 +1059,8 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
             ),
           ),
           const SizedBox(height: 28),
-          _buildResultCard('Questions Answered', '$total',
-              Icons.help_outline, colorScheme.primary),
+          _buildResultCard('Questions Answered', '$total', Icons.help_outline,
+              colorScheme.primary),
           _buildResultCard('Correct Answers', '$_correctCount',
               Icons.check_circle, Colors.green),
           _buildResultCard('Incorrect Answers', '$_incorrectCount',
@@ -1059,8 +1073,7 @@ class _SpeedChallengeScreenState extends State<SpeedChallengeScreen>
           ),
           _buildResultCard('Best Combo', 'x$_bestCombo',
               Icons.local_fire_department, Colors.amber),
-          _buildResultCard(
-              'Final Score', '$_score', Icons.star, Colors.amber),
+          _buildResultCard('Final Score', '$_score', Icons.star, Colors.amber),
           _buildResultCard('Personal Best', '$_personalBest',
               Icons.emoji_events, Colors.amber.shade700),
           const SizedBox(height: 28),

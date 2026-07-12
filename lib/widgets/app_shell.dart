@@ -10,7 +10,8 @@ import '../learning/screens/hub_screen.dart';
 import '../math/screens/topic_explorer_screen.dart';
 import '../math/screens/speed_challenge_screen.dart';
 import '../math/screens/math_hub_screen.dart';
-import '../features/learning_flame/presentation/widgets/animated_lesson_card.dart' as flame_lesson;
+import '../features/learning_flame/presentation/widgets/animated_lesson_card.dart'
+    as flame_lesson;
 import '../features/learning_flame/domain/models/lesson_models.dart';
 import '../features/learning_flame/domain/models/addition_lesson_config.dart';
 import '../theme/aurora_background.dart';
@@ -53,8 +54,10 @@ class _AppShellState extends State<AppShell> {
             onDestinationSelected: _onTap,
             items: const [
               AuroraRailItem(icon: Icons.home_rounded, label: 'Home'),
-              AuroraRailItem(icon: Icons.mail_outline_rounded, label: 'Messages'),
-              AuroraRailItem(icon: Icons.auto_stories_rounded, label: 'Learning'),
+              AuroraRailItem(
+                  icon: Icons.mail_outline_rounded, label: 'Messages'),
+              AuroraRailItem(
+                  icon: Icons.auto_stories_rounded, label: 'Learning'),
               AuroraRailItem(icon: Icons.bar_chart_rounded, label: 'Results'),
             ],
           ),
@@ -95,8 +98,10 @@ class _AppShellState extends State<AppShell> {
               onTap: _onTap,
               items: const [
                 AuroraNavItem(icon: Icons.home_rounded, label: 'Home'),
-                AuroraNavItem(icon: Icons.mail_outline_rounded, label: 'Messages'),
-                AuroraNavItem(icon: Icons.auto_stories_rounded, label: 'Learning'),
+                AuroraNavItem(
+                    icon: Icons.mail_outline_rounded, label: 'Messages'),
+                AuroraNavItem(
+                    icon: Icons.auto_stories_rounded, label: 'Learning'),
                 AuroraNavItem(icon: Icons.bar_chart_rounded, label: 'Results'),
               ],
             ),
@@ -179,7 +184,8 @@ class _LearningScreenState extends State<_LearningScreen> {
         subtitle: 'Pick a math topic to practice',
         color: const Color(0xFFFF6B6B),
         onTap: () => _pickChildAndGo(
-          (child) => TopicExplorerScreen(student: child, grade: _gradeForChild(child)),
+          (child) =>
+              TopicExplorerScreen(student: child, grade: _gradeForChild(child)),
         ),
       ),
       _FeatureCard(
@@ -188,7 +194,8 @@ class _LearningScreenState extends State<_LearningScreen> {
         subtitle: 'Race the clock with quick math',
         color: Colors.amber.shade700,
         onTap: () => _pickChildAndGo(
-          (child) => SpeedChallengeScreen(student: child, grade: _gradeForChild(child)),
+          (child) => SpeedChallengeScreen(
+              student: child, grade: _gradeForChild(child)),
         ),
       ),
       _FeatureCard(
@@ -215,7 +222,8 @@ class _LearningScreenState extends State<_LearningScreen> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: Text('Explore and practice',
-                      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                      style: theme.textTheme.titleLarge
+                          ?.copyWith(fontWeight: FontWeight.w700)),
                 ),
                 if (desktop) ...[
                   // 2-column grid on desktop
@@ -230,7 +238,10 @@ class _LearningScreenState extends State<_LearningScreen> {
                   ),
                 ] else ...[
                   // Single-column list on mobile
-                  ...featureCards.expand((w) => [w, const SizedBox(height: 12)]).toList()..removeLast(),
+                  ...featureCards
+                      .expand((w) => [w, const SizedBox(height: 12)])
+                      .toList()
+                    ..removeLast(),
                 ],
               ],
             ),
@@ -278,8 +289,8 @@ class _FeatureCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700)),
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(subtitle,
                     style: TextStyle(
@@ -315,41 +326,48 @@ class _ChildPickerSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(child: Container(width: 60, height: 5,
-              decoration: BoxDecoration(
-                  color: isDark ? Colors.white24 : Colors.black12,
-                  borderRadius: BorderRadius.circular(3)))),
+          Center(
+              child: Container(
+                  width: 60,
+                  height: 5,
+                  decoration: BoxDecoration(
+                      color: isDark ? Colors.white24 : Colors.black12,
+                      borderRadius: BorderRadius.circular(3)))),
           const SizedBox(height: 18),
           Text('Select a Child',
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 14),
           ...children.map((child) => Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: () => onSelected(child),
-              borderRadius: BorderRadius.circular(16),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 48, height: 48,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(colors: [
-                          theme.colorScheme.primary,
-                          theme.colorScheme.primary.withValues(alpha: 0.7)
-                        ]),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Center(
-                          child: Text(child.name[0].toUpperCase(),
-                              style: const TextStyle(color: Colors.white,
-                                  fontWeight: FontWeight.w800, fontSize: 20))),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                        child: Column(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => onSelected(child),
+                  borderRadius: BorderRadius.circular(16),
+                  child: Padding(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(colors: [
+                              theme.colorScheme.primary,
+                              theme.colorScheme.primary.withValues(alpha: 0.7)
+                            ]),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Center(
+                              child: Text(child.name[0].toUpperCase(),
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 20))),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                            child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(child.name,
@@ -357,18 +375,19 @@ class _ChildPickerSheet extends StatelessWidget {
                                     fontWeight: FontWeight.w700, fontSize: 16)),
                             const SizedBox(height: 2),
                             Text('Class ${child.className}',
-                                style: TextStyle(fontSize: 13,
+                                style: TextStyle(
+                                    fontSize: 13,
                                     color: theme.colorScheme.onSurfaceVariant)),
                           ],
                         )),
-                    Icon(Icons.chevron_right_rounded,
-                        color: theme.colorScheme.onSurfaceVariant
-                            .withValues(alpha: 0.5)),
-                  ],
+                        Icon(Icons.chevron_right_rounded,
+                            color: theme.colorScheme.onSurfaceVariant
+                                .withValues(alpha: 0.5)),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          )),
+              )),
         ],
       ),
     );
@@ -397,8 +416,10 @@ class _ResultsScreen extends StatelessWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.child_care_outlined, size: 64,
-                          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
+                      Icon(Icons.child_care_outlined,
+                          size: 64,
+                          color: colorScheme.onSurfaceVariant
+                              .withValues(alpha: 0.5)),
                       const SizedBox(height: 16),
                       Text('No Children Linked',
                           style: theme.textTheme.titleMedium
@@ -419,7 +440,8 @@ class _ResultsScreen extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(bottom: 16),
-                      child: Text('Select a child to view their academic results',
+                      child: Text(
+                          'Select a child to view their academic results',
                           style: theme.textTheme.bodyMedium
                               ?.copyWith(color: colorScheme.onSurfaceVariant)),
                     ),
@@ -427,18 +449,20 @@ class _ResultsScreen extends StatelessWidget {
                       Wrap(
                         spacing: 12,
                         runSpacing: 12,
-                        children: sp.children.map((student) => SizedBox(
-                          width: 440,
-                          child: _buildStudentResultCard(
-                              context, theme, colorScheme, student),
-                        )).toList(),
+                        children: sp.children
+                            .map((student) => SizedBox(
+                                  width: 440,
+                                  child: _buildStudentResultCard(
+                                      context, theme, colorScheme, student),
+                                ))
+                            .toList(),
                       ),
                     ] else ...[
                       ...sp.children.map((student) => Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _buildStudentResultCard(
-                            context, theme, colorScheme, student),
-                      )),
+                            padding: const EdgeInsets.only(bottom: 12),
+                            child: _buildStudentResultCard(
+                                context, theme, colorScheme, student),
+                          )),
                     ],
                   ],
                 ),
@@ -450,8 +474,8 @@ class _ResultsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStudentResultCard(
-      BuildContext context, ThemeData theme, ColorScheme colorScheme, dynamic student) {
+  Widget _buildStudentResultCard(BuildContext context, ThemeData theme,
+      ColorScheme colorScheme, dynamic student) {
     return AuroraCard(
       padding: const EdgeInsets.all(18),
       onTap: () => Navigator.of(context).push(
@@ -461,7 +485,8 @@ class _ResultsScreen extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 56, height: 56,
+            width: 56,
+            height: 56,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
@@ -473,8 +498,10 @@ class _ResultsScreen extends StatelessWidget {
             ),
             child: Center(
               child: Text(student.name[0].toUpperCase(),
-                  style: const TextStyle(color: Colors.white,
-                      fontWeight: FontWeight.w800, fontSize: 22)),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22)),
             ),
           ),
           const SizedBox(width: 16),
@@ -490,8 +517,8 @@ class _ResultsScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(Icons.class_rounded, size: 14,
-                        color: colorScheme.onSurfaceVariant),
+                    Icon(Icons.class_rounded,
+                        size: 14, color: colorScheme.onSurfaceVariant),
                     const SizedBox(width: 4),
                     Text('Class ${student.className}',
                         style: TextStyle(
@@ -530,7 +557,8 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
         id: 'addition_adventure',
         title: 'Addition Adventure',
         subtitle: 'Drag & Drop – Flame & Lottie Powered',
-        description: 'Solve fun addition equations by dragging floating bubbles into the dotted answer target.',
+        description:
+            'Solve fun addition equations by dragging floating bubbles into the dotted answer target.',
         subject: LessonSubject.math,
         difficultyRating: 1,
         estimatedMinutes: 8,
@@ -545,7 +573,8 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
         id: 'subtraction_showdown',
         title: 'Subtraction Showdown',
         subtitle: 'Take Away Challenge',
-        description: 'Solve subtraction problems adaptively. Drag correct numbers to count down and win!',
+        description:
+            'Solve subtraction problems adaptively. Drag correct numbers to count down and win!',
         subject: LessonSubject.math,
         difficultyRating: 2,
         estimatedMinutes: 10,
@@ -583,7 +612,8 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
                 onStart: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Started ${_selectedDefinition!.title}! 🔥'),
+                      content:
+                          Text('Started ${_selectedDefinition!.title}! 🔥'),
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -607,20 +637,24 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
 
           return Card(
             margin: const EdgeInsets.only(bottom: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: def.themePrimaryColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(Icons.star_rounded, color: def.themePrimaryColor, size: 28),
+                child: Icon(Icons.star_rounded,
+                    color: def.themePrimaryColor, size: 28),
               ),
               title: Text(
                 def.title,
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4.0),

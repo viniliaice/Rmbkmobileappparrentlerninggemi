@@ -28,7 +28,8 @@ class LessonScreen extends StatefulWidget {
   State<LessonScreen> createState() => _LessonScreenState();
 }
 
-class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMixin {
+class _LessonScreenState extends State<LessonScreen>
+    with TickerProviderStateMixin {
   late List<MathQuestion> _questions;
   int _currentIndex = 0;
   int _correctCount = 0;
@@ -105,7 +106,12 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
         _xpEarned += 15 + (widget.difficulty == Difficulty.hard ? 5 : 0);
         break;
       case LessonMode.mastery:
-        _xpEarned += 25 + (widget.difficulty == Difficulty.hard ? 10 : widget.difficulty == Difficulty.medium ? 5 : 0);
+        _xpEarned += 25 +
+            (widget.difficulty == Difficulty.hard
+                ? 10
+                : widget.difficulty == Difficulty.medium
+                    ? 5
+                    : 0);
         break;
     }
   }
@@ -140,11 +146,23 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
   void _calculateStars() {
     final acc = _correctCount / _questions.length;
     if (widget.mode == LessonMode.mastery) {
-      _starsEarned = acc >= 0.95 ? 3 : acc >= 0.75 ? 2 : 1;
+      _starsEarned = acc >= 0.95
+          ? 3
+          : acc >= 0.75
+              ? 2
+              : 1;
     } else if (widget.mode == LessonMode.challenge) {
-      _starsEarned = acc >= 0.8 ? 3 : acc >= 0.6 ? 2 : 1;
+      _starsEarned = acc >= 0.8
+          ? 3
+          : acc >= 0.6
+              ? 2
+              : 1;
     } else {
-      _starsEarned = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+      _starsEarned = acc >= 0.9
+          ? 3
+          : acc >= 0.7
+              ? 2
+              : 1;
     }
   }
 
@@ -155,7 +173,8 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF0F0F23) : const Color(0xFFF8FAFF),
+      backgroundColor:
+          isDark ? const Color(0xFF0F0F23) : const Color(0xFFF8FAFF),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: Text(_modeTitle(),
@@ -171,9 +190,12 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
 
   String _modeTitle() {
     switch (widget.mode) {
-      case LessonMode.practice: return 'Practice Mode';
-      case LessonMode.challenge: return 'Challenge Mode';
-      case LessonMode.mastery: return 'Mastery Quiz';
+      case LessonMode.practice:
+        return 'Practice Mode';
+      case LessonMode.challenge:
+        return 'Challenge Mode';
+      case LessonMode.mastery:
+        return 'Mastery Quiz';
     }
   }
 
@@ -222,7 +244,10 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
               curve: Curves.easeOutCubic,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [colorScheme.primary, colorScheme.primary.withValues(alpha: 0.7)],
+                  colors: [
+                    colorScheme.primary,
+                    colorScheme.primary.withValues(alpha: 0.7)
+                  ],
                 ),
               ),
             ),
@@ -237,12 +262,15 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         children: [
-          _statBubble(Icons.check_circle_rounded, Colors.green, '$_correctCount', 'Correct', theme),
+          _statBubble(Icons.check_circle_rounded, Colors.green,
+              '$_correctCount', 'Correct', theme),
           const SizedBox(width: 8),
-          _statBubble(Icons.star_rounded, Colors.amber, '$_xpEarned', 'XP', theme),
+          _statBubble(
+              Icons.star_rounded, Colors.amber, '$_xpEarned', 'XP', theme),
           const SizedBox(width: 8),
           if (widget.mode == LessonMode.mastery) ...[
-            _statBubble(Icons.favorite_rounded, Colors.red, '$_lives', 'Lives', theme),
+            _statBubble(
+                Icons.favorite_rounded, Colors.red, '$_lives', 'Lives', theme),
             const SizedBox(width: 8),
           ],
           const Spacer(),
@@ -262,7 +290,8 @@ class _LessonScreenState extends State<LessonScreen> with TickerProviderStateMix
     );
   }
 
-  Widget _statBubble(IconData icon, Color color, String value, String label, ThemeData theme) {
+  Widget _statBubble(
+      IconData icon, Color color, String value, String label, ThemeData theme) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
