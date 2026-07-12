@@ -9,6 +9,7 @@ import '../models/message.dart';
 import '../theme/aurora_background.dart';
 import '../widgets/aurora_card.dart';
 import '../widgets/aurora_button.dart';
+import '../widgets/responsive_content.dart';
 
 class MessagesScreen extends StatefulWidget {
   const MessagesScreen({super.key});
@@ -58,10 +59,11 @@ class _MessagesScreenState extends State<MessagesScreen>
       body: AuroraBackground(
         child: SafeArea(
           bottom: false,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+          child: ResponsiveContent(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Row(
                   children: [
                     Text('Messages',
@@ -155,7 +157,7 @@ class _MessagesScreenState extends State<MessagesScreen>
           ),
         ),
       ),
-    );
+    ));
   }
 }
 

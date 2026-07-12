@@ -11,6 +11,8 @@ import 'widgets/dashboard/welcome_section.dart';
 import 'widgets/dashboard/student_cards.dart';
 import 'widgets/dashboard/quick_actions.dart';
 import 'widgets/dashboard/announcements_preview.dart';
+import '../widgets/responsive.dart';
+import '../widgets/responsive_content.dart';
 import 'messages_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -104,53 +106,112 @@ class _DashboardScreenState extends State<DashboardScreen>
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
+    final wide = !isMobile(context);
 
     return Scaffold(
       body: AuroraBackground(
         child: RefreshIndicator(
           onRefresh: _onRefresh,
-          child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            slivers: [
-              SliverToBoxAdapter(
-                child: FadeTransition(
-                  opacity: _fadeController,
-                  child: WelcomeSection(userName: auth.user?.name),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: FadeTransition(
-                  opacity: CurvedAnimation(
-                    parent: _staggerController,
-                    curve: const Interval(0.0, 0.5),
+          child: ResponsiveContent(
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(
+                  child: FadeTransition(
+                    opacity: _fadeController,
+                    child: WelcomeSection(userName: auth.user?.name),
                   ),
-                  child: Consumer<StudentProvider>(
-                    builder: (_, sp, __) => StudentCards(
-                      students: sp.children,
+                ),
+                if (wide)
+                  SliverToBoxAdapter(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FadeTransition(
+                                opacity: CurvedAnimation(
+                                  parent: _staggerController,
+                                  curve: const Interval(0.0, 0.5),
+                                ),
+                                child: Consumer<StudentProvider>(
+                                  builder: (_, sp, __) => StudentCards(
+                                    students: sp.children,
+                                    padding: const EdgeInsets.fromLTRB(20, 8, 12, 8),
+                                  ),
+                                ),
+                              ),
+                              FadeTransition(
+                                opacity: CurvedAnimation(
+                                  parent: _staggerController,
+                                  curve: const Interval(0.2, 0.7),
+                                ),
+                                child: const QuickActions(
+                                  padding: EdgeInsets.fromLTRB(20, 8, 12, 8),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FadeTransition(
+                                opacity: CurvedAnimation(
+                                  parent: _staggerController,
+                                  curve: const Interval(0.4, 1.0),
+                                ),
+                                child: const AnnouncementsPreview(
+                                  padding: EdgeInsets.fromLTRB(12, 8, 20, 8),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else ...[
+                  SliverToBoxAdapter(
+                    child: FadeTransition(
+                      opacity: CurvedAnimation(
+                        parent: _staggerController,
+                        curve: const Interval(0.0, 0.5),
+                      ),
+                      child: Consumer<StudentProvider>(
+                        builder: (_, sp, __) => StudentCards(
+                          students: sp.children,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: FadeTransition(
-                  opacity: CurvedAnimation(
-                    parent: _staggerController,
-                    curve: const Interval(0.2, 0.7),
+                  SliverToBoxAdapter(
+                    child: FadeTransition(
+                      opacity: CurvedAnimation(
+                        parent: _staggerController,
+                        curve: const Interval(0.2, 0.7),
+                      ),
+                      child: const QuickActions(),
+                    ),
                   ),
-                  child: const QuickActions(),
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: FadeTransition(
-                  opacity: CurvedAnimation(
-                    parent: _staggerController,
-                    curve: const Interval(0.4, 1.0),
+                  SliverToBoxAdapter(
+                    child: FadeTransition(
+                      opacity: CurvedAnimation(
+                        parent: _staggerController,
+                        curve: const Interval(0.4, 1.0),
+                      ),
+                      child: const AnnouncementsPreview(),
+                    ),
                   ),
-                  child: const AnnouncementsPreview(),
-                ),
-              ),
-              const SliverToBoxAdapter(child: SizedBox(height: 100)),
-            ],
+                ],
+                const SliverToBoxAdapter(child: SizedBox(height: 100)),
+              ],
+            ),
           ),
         ),
       ),

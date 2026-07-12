@@ -4,15 +4,20 @@ import '../../../widgets/aurora_card.dart';
 
 class StudentCards extends StatelessWidget {
   final List<Student> students;
+  final EdgeInsetsGeometry? padding;
 
-  const StudentCards({super.key, required this.students});
+  const StudentCards({
+    super.key,
+    required this.students,
+    this.padding,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+      padding: padding ?? const EdgeInsets.fromLTRB(20, 8, 20, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
