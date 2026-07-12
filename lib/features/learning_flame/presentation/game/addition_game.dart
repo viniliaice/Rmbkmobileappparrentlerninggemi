@@ -5,10 +5,10 @@ import 'package:flame/events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../domain/models/lesson_models.dart';
+import '../../domain/models/activity_adapter.dart';
 
 /// Central Reusable Flame Canvas Component used to build modular, clean gameplay challenges.
-/// Provides physical drag-and-drop systems, automatic dynamic scaling,
-/// and support for multiple question subjects (Math, English, Science, Reading, Vocabulary).
+/// Supports both Bubble Drag-and-drop challenges AND Floating Balloon Pop challenges!
 class FlameLessonGame extends FlameGame with DragCallbacks {
   final LessonConfig lessonConfig;
   AdaptiveDifficulty difficulty;
@@ -17,6 +17,8 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   final ValueChanged<int> onScoreChanged;
   final ValueChanged<int> onStreakChanged;
   final ValueChanged<LessonQuestion> onQuestionChanged;
+  final GameplayMode gameplayMode;
+  final LessonSkin skin;
 
   FlameLessonGame({
     required this.lessonConfig,
@@ -26,14 +28,20 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
     required this.onScoreChanged,
     required this.onStreakChanged,
     required this.onQuestionChanged,
+    this.gameplayMode = GameplayMode.dragDrop,
+    required this.skin,
   });
 
   late LessonQuestion _currentQuestion;
   int score = 0;
   int streak = 0;
 
-  late AnswerSlotComponent _slot;
+  // Drag & Drop specific elements
+  AnswerSlotComponent? _slot;
   final List<NumberBubbleComponent> _bubbles = [];
+
+  // Balloon Pop / Tap specific elements
+  final List<BalloonComponent> _balloons = [];
 
   @override
   Color backgroundColor() => Colors.transparent;
@@ -49,12 +57,16 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   }
 
   void _newQuestion() {
+    // Clean up previous components
     for (final child in [...children]) {
-      if (child is NumberBubbleComponent || child is AnswerSlotComponent) {
+      if (child is NumberBubbleComponent ||
+          child is AnswerSlotComponent ||
+          child is BalloonComponent) {
         child.removeFromParent();
       }
     }
     _bubbles.clear();
+    _balloons.clear();
 
     _currentQuestion = lessonConfig.generateNextQuestion(
       currentScore: score,
@@ -63,24 +75,49 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
     );
     onQuestionChanged(_currentQuestion);
 
-    _slot = AnswerSlotComponent()
-      ..size = Vector2(130, 70)
-      ..anchor = Anchor.center;
-    add(_slot);
+    if (gameplayMode == GameplayMode.dragDrop || gameplayMode == GameplayMode.sequenceTrain) {
+      // Build Drag & Drop slots and floating bubble objects
+      _slot = AnswerSlotComponent(skin: skin)
+        ..size = Vector2(130, 70)
+        ..anchor = Anchor.center;
+      add(_slot!);
 
-    for (int i = 0; i < _currentQuestion.choices.length; i++) {
-      final valueText = _currentQuestion.choices[i];
-      final isCorrect = lessonConfig.isAnswerCorrect(_currentQuestion, valueText);
+      for (int i = 0; i < _currentQuestion.choices.length; i++) {
+        final valueText = _currentQuestion.choices[i];
+        final isCorrect = lessonConfig.isAnswerCorrect(_currentQuestion, valueText);
 
-      final bubble = NumberBubbleComponent(
-        value: valueText,
-        isCorrect: isCorrect,
-        radius: 35.0,
-        onDroppedInSlot: (correct) => _handleAnswerSubmission(correct),
-      )..anchor = Anchor.center;
+        final bubble = NumberBubbleComponent(
+          value: valueText,
+          isCorrect: isCorrect,
+          radius: 35.0,
+          onDroppedInSlot: (correct) => _handleAnswerSubmission(correct),
+          skin: skin,
+        )..anchor = Anchor.center;
 
-      _bubbles.add(bubble);
-      add(bubble);
+        _bubbles.add(bubble);
+        add(bubble);
+      }
+    } else {
+      // Balloon Pop / Tap Challenges mode
+      final double spacing = size.x / (_currentQuestion.choices.length + 1);
+      for (int i = 0; i < _currentQuestion.choices.length; i++) {
+        final valueText = _currentQuestion.choices[i];
+        final isCorrect = lessonConfig.isAnswerCorrect(_currentQuestion, valueText);
+
+        final balloon = BalloonComponent(
+          value: valueText,
+          isCorrect: isCorrect,
+          radius: 34.0,
+          onPopped: (correct) => _handleAnswerSubmission(correct),
+          skin: skin,
+          gameSize: size,
+          index: i,
+          spacing: spacing,
+        )..anchor = Anchor.center;
+
+        _balloons.add(balloon);
+        add(balloon);
+      }
     }
 
     _layoutElements(size);
@@ -92,16 +129,27 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
     final cx = canvasSize.x / 2;
     final cy = canvasSize.y / 2;
 
-    _slot.position = Vector2(cx, cy - 30);
+    if (gameplayMode == GameplayMode.dragDrop || gameplayMode == GameplayMode.sequenceTrain) {
+      if (_slot != null) {
+        _slot!.position = Vector2(cx, cy - 30);
+      }
 
-    final spacing = canvasSize.x / (_bubbles.length + 1);
-    final bottomY = cy + 70;
+      final spacing = canvasSize.x / (_bubbles.length + 1);
+      final bottomY = cy + 70;
 
-    for (int i = 0; i < _bubbles.length; i++) {
-      final bubble = _bubbles[i];
-      final verticalOffset = i.isEven ? 0.0 : 15.0;
-      final startPos = Vector2(spacing * (i + 1), bottomY + verticalOffset);
-      bubble.setOriginalPosition(startPos);
+      for (int i = 0; i < _bubbles.length; i++) {
+        final bubble = _bubbles[i];
+        final verticalOffset = i.isEven ? 0.0 : 15.0;
+        final startPos = Vector2(spacing * (i + 1), bottomY + verticalOffset);
+        bubble.setOriginalPosition(startPos);
+      }
+    } else {
+      // Layout balloons floating upwards
+      final double spacing = canvasSize.x / (_balloons.length + 1);
+      for (int i = 0; i < _balloons.length; i++) {
+        final balloon = _balloons[i];
+        balloon.resetPosition(spacing * (i + 1), canvasSize);
+      }
     }
   }
 
@@ -119,11 +167,22 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
       onStreakChanged(streak);
       onCorrect();
 
-      for (final bubble in _bubbles) {
-        if (bubble.isCorrect) {
-          bubble.celebrateExplosion();
-        } else {
-          bubble.fadeOut();
+      // Fun microcelebrations
+      if (gameplayMode == GameplayMode.dragDrop || gameplayMode == GameplayMode.sequenceTrain) {
+        for (final bubble in _bubbles) {
+          if (bubble.isCorrect) {
+            bubble.celebrateExplosion();
+          } else {
+            bubble.fadeOut();
+          }
+        }
+      } else {
+        for (final balloon in _balloons) {
+          if (balloon.isCorrect) {
+            balloon.popBalloon();
+          } else {
+            balloon.fadeOut();
+          }
         }
       }
 
@@ -138,8 +197,14 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
       onWrong();
       HapticFeedback.mediumImpact();
 
-      for (final bubble in _bubbles) {
-        bubble.shake();
+      if (gameplayMode == GameplayMode.dragDrop || gameplayMode == GameplayMode.sequenceTrain) {
+        for (final bubble in _bubbles) {
+          bubble.shake();
+        }
+      } else {
+        for (final balloon in _balloons) {
+          balloon.shake();
+        }
       }
     }
   }
@@ -147,7 +212,10 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
 
 /// Flame Component for the destination Answer Slot
 class AnswerSlotComponent extends PositionComponent {
+  final LessonSkin skin;
   bool highlight = false;
+
+  AnswerSlotComponent({required this.skin});
 
   @override
   void render(Canvas canvas) {
@@ -158,24 +226,22 @@ class AnswerSlotComponent extends PositionComponent {
 
     final paint = Paint()
       ..color = highlight
-          ? const Color(0xFFFFB74D).withValues(alpha: 0.35)
+          ? skin.secondaryColor.withValues(alpha: 0.35)
           : const Color(0xFFECEFF4)
       ..style = PaintingStyle.fill;
     canvas.drawRRect(rrect, paint);
 
     final border = Paint()
-      ..color = highlight ? const Color(0xFFFF9800) : const Color(0xFFC5C9D6)
+      ..color = highlight ? skin.primaryColor : const Color(0xFFC5C9D6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.0;
     canvas.drawRRect(rrect, border);
 
     final tp = TextPainter(
-      text: const TextSpan(
-        text: '?',
-        style: TextStyle(
+      text: TextSpan(
+        text: skin.targetEmoji,
+        style: const TextStyle(
           fontSize: 30,
-          fontWeight: FontWeight.w900,
-          color: Color(0xFF8A8FA3),
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -185,17 +251,19 @@ class AnswerSlotComponent extends PositionComponent {
   }
 }
 
-/// Draggable circular number bubble component
+/// Draggable number/object bubble component
 class NumberBubbleComponent extends CircleComponent with DragCallbacks {
   final String value;
   final bool isCorrect;
   final void Function(bool correct) onDroppedInSlot;
+  final LessonSkin skin;
 
   NumberBubbleComponent({
     required this.value,
     required this.isCorrect,
     required double radius,
     required this.onDroppedInSlot,
+    required this.skin,
   }) : super(radius: radius);
 
   late final TextPaint _textPaint;
@@ -211,7 +279,7 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
     await super.onLoad();
     _textPaint = TextPaint(
       style: const TextStyle(
-        fontSize: 24,
+        fontSize: 22,
         fontWeight: FontWeight.w900,
         color: Colors.white,
       ),
@@ -255,10 +323,7 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
 
     final center = Offset(radius, radius);
     final paint = Paint()
-      ..color = (isCorrect
-              ? const Color(0xFF5B7CFF)
-              : const Color(0xFF7C8CFF))
-          .withValues(alpha: _opacity)
+      ..color = (isCorrect ? skin.primaryColor : skin.secondaryColor).withValues(alpha: _opacity)
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(center, radius, paint);
@@ -268,9 +333,11 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
       ..style = PaintingStyle.fill;
     canvas.drawCircle(Offset(radius * 0.7, radius * 0.65), radius * 0.35, gloss);
 
+    // Render Draggable Skin Emoji alongside text if wanted
     final tp = TextPainter(
-      text: TextSpan(text: value, style: _textPaint.style),
+      text: TextSpan(text: '$value\n${skin.draggableEmoji}', style: _textPaint.style.copyWith(height: 1.1)),
       textDirection: TextDirection.ltr,
+      textAlign: TextAlign.center,
     )..layout();
 
     tp.paint(canvas, Offset(radius - tp.width / 2, radius - tp.height / 2));
@@ -378,13 +445,173 @@ class NumberBubbleComponent extends CircleComponent with DragCallbacks {
   }
 }
 
+/// Floating interactive Balloon Component for Balloon Pop / Tap Challenges
+class BalloonComponent extends CircleComponent with TapCallbacks {
+  final String value;
+  final bool isCorrect;
+  final void Function(bool correct) onPopped;
+  final LessonSkin skin;
+  final Vector2 gameSize;
+  final int index;
+  final double spacing;
+
+  BalloonComponent({
+    required this.value,
+    required this.isCorrect,
+    required double radius,
+    required this.onPopped,
+    required this.skin,
+    required this.gameSize,
+    required this.index,
+    required this.spacing,
+  }) : super(radius: radius);
+
+  late final TextPaint _textPaint;
+  double _opacity = 1.0;
+  bool _popped = false;
+  double _floatSpeed = 40.0;
+  double _sinTime = 0.0;
+  List<_Particle> _particles = [];
+
+  @override
+  Future<void> onLoad() async {
+    await super.onLoad();
+    _textPaint = TextPaint(
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w900,
+        color: Colors.white,
+      ),
+    );
+    _sinTime = index * 2.0;
+    _floatSpeed = 30.0 + math.Random().nextDouble() * 30.0;
+  }
+
+  void resetPosition(double x, Vector2 canvasSize) {
+    _popped = false;
+    _opacity = 1.0;
+    _particles.clear();
+    position = Vector2(x, canvasSize.y + radius + 10);
+  }
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    _sinTime += dt;
+
+    if (!_popped) {
+      // Floating upwards sinusoidally
+      position.y -= _floatSpeed * dt;
+      position.x = spacing + math.sin(_sinTime * 2.0) * 15.0;
+
+      // Wrap around screen if not popped
+      if (position.y < -radius * 2) {
+        position.y = gameSize.y + radius + 10;
+      }
+    } else {
+      for (final p in _particles) {
+        p.update(dt);
+      }
+      _particles.removeWhere((p) => p.life <= 0);
+    }
+  }
+
+  @override
+  void render(Canvas canvas) {
+    if (_popped) {
+      for (final p in _particles) {
+        p.render(canvas);
+      }
+      return;
+    }
+
+    final center = Offset(radius, radius);
+    final paint = Paint()
+      ..color = (isCorrect ? skin.primaryColor : skin.secondaryColor).withValues(alpha: _opacity)
+      ..style = PaintingStyle.fill;
+
+    // Draw Balloon body
+    canvas.drawCircle(center, radius, paint);
+
+    // Balloon string/tail
+    final tail = Path()
+      ..moveTo(radius, radius * 2)
+      ..lineTo(radius - 5, radius * 2 + 10)
+      ..lineTo(radius + 5, radius * 2 + 10)
+      ..close();
+    canvas.drawPath(tail, paint);
+
+    // Shiny gloss overlay
+    final gloss = Paint()
+      ..color = Colors.white.withValues(alpha: 0.28 * _opacity)
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(Offset(radius * 0.7, radius * 0.65), radius * 0.35, gloss);
+
+    // Render Answer Choices inside Balloon
+    final tp = TextPainter(
+      text: TextSpan(text: value, style: _textPaint.style),
+      textDirection: TextDirection.ltr,
+    )..layout();
+
+    tp.paint(canvas, Offset(radius - tp.width / 2, radius - tp.height / 2));
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    if (_popped) return;
+    onPopped(isCorrect);
+  }
+
+  void popBalloon() {
+    _popped = true;
+    final rnd = math.Random();
+    _particles = List.generate(20, (_) {
+      final angle = rnd.nextDouble() * math.pi * 2;
+      final speed = 100.0 + rnd.nextDouble() * 150.0;
+      return _Particle(
+        pos: Vector2(radius, radius),
+        velocity: Vector2(math.cos(angle) * speed, math.sin(angle) * speed),
+        color: (isCorrect ? skin.primaryColor : skin.secondaryColor),
+        radius: 3.0 + rnd.nextDouble() * 4.0,
+      );
+    });
+  }
+
+  void shake() {
+    final startX = position.x;
+    add(
+      _ComponentActionEffect(
+        duration: 0.35,
+        onUpdate: (progress) {
+          final wave = progress * 30;
+          position.x = startX + math.sin(wave) * 7 * (1.0 - progress);
+        },
+        onComplete: () {
+          position.x = startX;
+        },
+      ),
+    );
+  }
+
+  void fadeOut() {
+    add(
+      _ComponentActionEffect(
+        duration: 0.4,
+        onUpdate: (progress) {
+          _opacity = (1.0 - progress).clamp(0.0, 1.0);
+        },
+      ),
+    );
+  }
+}
+
 class _Particle {
   Vector2 pos;
   Vector2 velocity;
   Color color;
   double radius;
-  double life = 0.6;
-  final double maxLife = 0.6;
+  double life = 0.5;
+  final double maxLife = 0.5;
 
   _Particle({
     required this.pos,

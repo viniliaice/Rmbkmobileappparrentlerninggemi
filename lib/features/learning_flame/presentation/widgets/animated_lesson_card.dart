@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../../../learning/models/activity.dart' as db;
 import '../../domain/models/lesson_models.dart';
+import '../../domain/models/activity_adapter.dart';
 import 'lesson_badge.dart';
 import 'lesson_button.dart';
 import 'lesson_character.dart';
@@ -48,7 +50,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
 
   LessonQuestion? _currentQuestion;
   bool _happy = false;
-  final bool _success = false;
+  bool _success = false;
   String? _activeHint;
 
   // Stage 4: Animated Explanation variables
@@ -123,7 +125,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
 
     switch (nextStage) {
       case LessonStage.welcomeCharacter:
-        _triggerVoicePrompt("Hi! I am Math Buddy! Let's explore math together!");
+        _triggerVoicePrompt("Hi! Let's explore this subject together!");
         break;
       case LessonStage.learningObjective:
         _triggerVoicePrompt("Today, our learning objective is: ${widget.definition.subtitle}.");
@@ -154,7 +156,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
         _triggerVoicePrompt("Time for the interactive game challenge!");
         break;
       case LessonStage.challengeMode:
-        _triggerVoicePrompt("Unleash the power! Get ready for the math challenge mode.");
+        _triggerVoicePrompt("Unleash the power! Get ready for the challenge mode.");
         break;
       case LessonStage.successAnimation:
         _triggerVoicePrompt("Perfect! You solved the challenge successfully.");
@@ -795,7 +797,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
         ),
         const SizedBox(height: 4),
         Text(
-          "Select the correct math answer below. We'll show you tips if you get stuck!",
+          "Select the correct answer below. We'll show you tips if you get stuck!",
           style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 16),
@@ -809,8 +811,10 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           ),
           child: Center(
             child: Text(
-              "5 + 3 = ?",
-              style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900, color: cs.primary),
+              widget.definition.activities.isNotEmpty
+                  ? widget.definition.activities.first.instruction
+                  : "5 + 3 = ?",
+              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, color: cs.primary),
             ),
           ),
         ),
@@ -822,12 +826,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           mainAxisSpacing: 10,
           crossAxisSpacing: 10,
           childAspectRatio: 2.2,
-          children: [
-            _buildChoiceButton("6", false, cs),
-            _buildChoiceButton("8", true, cs),
-            _buildChoiceButton("9", false, cs),
-            _buildChoiceButton("10", false, cs),
-          ],
+          children: _buildPracticeChoices(cs),
         ),
         const SizedBox(height: 14),
         if (_activeHint != null)
@@ -855,6 +854,22 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     );
   }
 
+  List<Widget> _buildPracticeChoices(ColorScheme cs) {
+    if (widget.definition.activities.isEmpty || widget.definition.activities.first.questions.isEmpty) {
+      return [
+        _buildChoiceButton("6", false, cs),
+        _buildChoiceButton("8", true, cs),
+        _buildChoiceButton("9", false, cs),
+        _buildChoiceButton("10", false, cs),
+      ];
+    }
+    final firstQ = widget.definition.activities.first.questions.first;
+    return firstQ.choices.map((choice) {
+      final isCorrect = choice.trim().toLowerCase() == firstQ.correctAnswer.trim().toLowerCase();
+      return _buildChoiceButton(choice, isCorrect, cs);
+    }).toList();
+  }
+
   Widget _buildChoiceButton(String text, bool isCorrect, ColorScheme cs) {
     return Semantics(
       button: true,
@@ -872,7 +887,9 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           } else {
             InteractiveLessonAudioManager.instance.playSystemSound('incorrect');
             setState(() {
-              _activeHint = "Try adding 5 and 3 again by counting from 5 upwards.";
+              _activeHint = widget.definition.activities.isNotEmpty && widget.definition.activities.first.questions.isNotEmpty
+                  ? widget.definition.activities.first.questions.first.hint ?? "Try again! You can do it!"
+                  : "Let's review the question together.";
             });
           }
         },
@@ -891,6 +908,21 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
 
   // --- STAGE 7: INTERACTIVE MINI GAME ---
   Widget _buildGameStage(ThemeData theme, ColorScheme cs, bool isDark, bool isWide) {
+    final currentSkin = LearningEngineAdapter.resolveLessonSkin(
+      subject: widget.definition.subject,
+      type: widget.definition.activities.isNotEmpty
+          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+          : db.ActivityType.multipleChoice,
+      difficulty: widget.definition.difficultyRating,
+    );
+
+    final mode = LearningEngineAdapter.getBestGameplayMode(
+      widget.definition.activities.isNotEmpty
+          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+          : db.ActivityType.multipleChoice,
+      widget.definition.subject,
+    );
+
     return Column(
       key: const ValueKey('stage_game'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -966,6 +998,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           child: FlameWidget(
             config: widget.config,
             difficulty: _difficulty,
+            skin: currentSkin,
+            gameplayMode: mode,
             onCorrect: () async {
               InteractiveLessonAudioManager.instance.playSystemSound('correct');
               if (mounted) {
@@ -1018,7 +1052,9 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
         ),
         const SizedBox(height: 12),
         Text(
-          'Drag the correct value bubble and drop it securely inside the central question target area.',
+          mode == GameplayMode.dragDrop
+              ? 'Drag the correct value bubble and drop it securely inside the central question target area.'
+              : 'Tap or pop the floating balloons matching the correct math value as fast as you can!',
           style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.35),
         ),
       ],
@@ -1027,6 +1063,21 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
 
   // --- STAGE 8: CHALLENGE MODE ---
   Widget _buildChallengeModeStage(ThemeData theme, ColorScheme cs, bool isDark, bool isWide) {
+    final currentSkin = LearningEngineAdapter.resolveLessonSkin(
+      subject: widget.definition.subject,
+      type: widget.definition.activities.isNotEmpty
+          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+          : db.ActivityType.multipleChoice,
+      difficulty: widget.definition.difficultyRating,
+    );
+
+    final mode = LearningEngineAdapter.getBestGameplayMode(
+      widget.definition.activities.isNotEmpty
+          ? widget.config.lessonType == 'addition' ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+          : db.ActivityType.multipleChoice,
+      widget.definition.subject,
+    );
+
     return Column(
       key: const ValueKey('stage_challenge'),
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1085,6 +1136,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
           child: FlameWidget(
             config: widget.config,
             difficulty: AdaptiveDifficulty.hard,
+            skin: currentSkin,
+            gameplayMode: mode,
             onCorrect: () async {
               InteractiveLessonAudioManager.instance.playSystemSound('correct');
               if (mounted) {
@@ -1324,6 +1377,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
 class FlameWidget extends StatefulWidget {
   final LessonConfig config;
   final AdaptiveDifficulty difficulty;
+  final LessonSkin skin;
+  final GameplayMode gameplayMode;
   final VoidCallback onCorrect;
   final VoidCallback onWrong;
   final ValueChanged<int> onScoreChanged;
@@ -1334,6 +1389,8 @@ class FlameWidget extends StatefulWidget {
     super.key,
     required this.config,
     required this.difficulty,
+    required this.skin,
+    required this.gameplayMode,
     required this.onCorrect,
     required this.onWrong,
     required this.onScoreChanged,
@@ -1354,6 +1411,8 @@ class _FlameWidgetState extends State<FlameWidget> {
     _game = FlameLessonGame(
       lessonConfig: widget.config,
       difficulty: widget.difficulty,
+      skin: widget.skin,
+      gameplayMode: widget.gameplayMode,
       onCorrect: widget.onCorrect,
       onWrong: widget.onWrong,
       onScoreChanged: widget.onScoreChanged,
