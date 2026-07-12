@@ -5,7 +5,7 @@ import '../../../domain/models/activity_adapter.dart';
 import '../lesson_character.dart';
 import '../flame_widget.dart';
 
-class GameStageWidget extends StatelessWidget {
+class MinigameStageWidget extends StatelessWidget {
   final LessonDefinition definition;
   final LessonConfig config;
   final AdaptiveDifficulty difficulty;
@@ -21,7 +21,7 @@ class GameStageWidget extends StatelessWidget {
   final ValueChanged<int> onStreakChanged;
   final ValueChanged<LessonQuestion> onQuestionChanged;
 
-  const GameStageWidget({
+  const MinigameStageWidget({
     super.key,
     required this.definition,
     required this.config,
@@ -63,7 +63,7 @@ class GameStageWidget extends StatelessWidget {
         : GameplayMode.balloonPop;
 
     return Column(
-      key: const ValueKey('stage_game'),
+      key: const ValueKey('stage_minigame'),
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
