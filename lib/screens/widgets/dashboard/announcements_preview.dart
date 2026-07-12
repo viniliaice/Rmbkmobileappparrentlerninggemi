@@ -6,7 +6,12 @@ import '../../../widgets/aurora_card.dart';
 import '../../announcements_screen.dart';
 
 class AnnouncementsPreview extends StatelessWidget {
-  const AnnouncementsPreview({super.key});
+  final EdgeInsetsGeometry? padding;
+
+  const AnnouncementsPreview({
+    super.key,
+    this.padding,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +19,7 @@ class AnnouncementsPreview extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+      padding: padding ?? const EdgeInsets.fromLTRB(20, 8, 20, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

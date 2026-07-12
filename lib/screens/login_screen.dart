@@ -6,6 +6,7 @@ import '../widgets/app_shell.dart';
 import '../theme/aurora_background.dart';
 import '../widgets/aurora_card.dart';
 import '../widgets/aurora_button.dart';
+import '../widgets/responsive_content.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -63,12 +64,15 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(height: 40),
+            child: ResponsiveContent(
+              maxWidth: 460,
+              desktopPadding: 0,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 40),
                   Container(
                     width: 88,
                     height: 88,
@@ -189,6 +193,6 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }
