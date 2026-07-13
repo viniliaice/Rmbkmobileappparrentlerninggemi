@@ -6,6 +6,7 @@
 --   2. Adds `prevent_role_escalation` trigger to prevent updating profiles.role except via service_role.
 --   3. Hardens `attendance_summary` RPC with explicit caller verification and safe search_path.
 --   4. Defines and secures the `student_lesson_progress` table and RLS policies.
+--   5. Adds INSERT policy for users to create their own parent profiles safely if missing.
 -- ============================================================================
 
 BEGIN;
@@ -141,5 +142,10 @@ CREATE POLICY "Parents delete own children progress"
       SELECT 1 FROM public.students WHERE id = student_lesson_progress.student_id AND parent_id = auth.uid()
     )
   );
+
+-- ── 5. Add INSERT policy for profiles ────────────────────────────────────────
+-- Allows authenticated users to safely insert their own profile with the role forced to 'parent'
+CREATE POLICY "Users insert own profile" ON public.profiles
+  FOR INSERT WITH CHECK (auth.uid() = id AND role = 'parent');
 
 COMMIT;

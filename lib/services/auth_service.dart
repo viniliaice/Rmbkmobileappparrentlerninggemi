@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sp;
 
@@ -64,10 +65,14 @@ class AuthService {
       await _persistSession(response.session);
       return profile;
     } on sp.AuthException catch (e) {
+      debugPrint('LOGIN_AUTH_ERROR: ${e.message} (code: ${e.statusCode})');
       throw _mapSupabaseAuthError(e);
-    } on AuthException {
+    } on AuthException catch (e) {
+      debugPrint('LOGIN_EXCEPTION: ${e.message}');
       rethrow;
-    } catch (e) {
+    } catch (e, stackTrace) {
+      debugPrint('LOGIN_UNKNOWN_ERROR: $e');
+      debugPrint(stackTrace.toString());
       throw const AuthException('Login failed. Please try again.');
     }
   }
