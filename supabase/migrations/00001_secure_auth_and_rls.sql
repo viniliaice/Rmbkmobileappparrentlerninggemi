@@ -16,7 +16,8 @@ BEGIN;
 -- The Supabase Auth `auth.users` table handles passwords internally.
 
 CREATE TABLE IF NOT EXISTS public.profiles (
-  id        UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  id        TEXT PRIMARY KEY,
+  auth_id   UUID REFERENCES auth.users(id) ON DELETE CASCADE,
   name      TEXT NOT NULL DEFAULT '',
   email     TEXT NOT NULL DEFAULT '',
   role      TEXT NOT NULL DEFAULT 'parent' CHECK (role IN ('parent', 'teacher', 'supervisor', 'admin')),
@@ -26,11 +27,15 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 );
 
 -- Populate profiles from existing users (migration).
--- NOTE: This assumes `users` table has `id`, `name`, `email`, `role` columns.
-INSERT INTO public.profiles (id, name, email, role, photo_url)
-SELECT id, name, email, role, photo_url
-FROM public.users
-ON CONFLICT (id) DO NOTHING;
+-- NOTE: This checks if the legacy `users` table exists first to prevent errors.
+DO $$
+BEGIN
+  IF EXISTS (SELECT FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users') THEN
+    EXECUTE 'INSERT INTO public.profiles (id, name, email, role, photo_url)
+             SELECT id, name, email, role, photo_url FROM public.users
+             ON CONFLICT (id) DO NOTHING';
+  END IF;
+END $$;
 
 -- ── Step 2: Migrate existing users into Supabase Auth ───────────────────────
 -- For each existing user in the `users` table, create a Supabase Auth account.
@@ -67,26 +72,26 @@ ALTER TABLE public.report_comments ENABLE ROW LEVEL SECURITY;
 
 -- Profiles: users can read their own row
 CREATE POLICY "Users read own profile" ON public.profiles
-  FOR SELECT USING (auth.uid() = id);
+  FOR SELECT USING (auth.uid() = auth_id);
 
 -- Profiles: users can update their own row (name, photo_url only)
 CREATE POLICY "Users update own profile" ON public.profiles
-  FOR UPDATE USING (auth.uid() = id)
-  WITH CHECK (auth.uid() = id);
+  FOR UPDATE USING (auth.uid() = auth_id)
+  WITH CHECK (auth.uid() = auth_id);
 
 -- Students: parents can only see their own children
 CREATE POLICY "Parents read own children" ON public.students
-  FOR SELECT USING (parent_id = auth.uid() OR EXISTS (
-    SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role = 'teacher'
+  FOR SELECT USING (parent_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid()) OR EXISTS (
+    SELECT 1 FROM public.profiles WHERE auth_id = auth.uid() AND role = 'teacher'
   ));
 
 -- Exams: scoped via student → parent relationship
 CREATE POLICY "Parents read child exams" ON public.exams
   FOR SELECT USING (
     student_id IN (
-      SELECT id FROM public.students WHERE parent_id = auth.uid()
+      SELECT id FROM public.students WHERE parent_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
     ) OR EXISTS (
-      SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
+      SELECT 1 FROM public.profiles WHERE auth_id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
     )
   );
 
@@ -94,9 +99,9 @@ CREATE POLICY "Parents read child exams" ON public.exams
 CREATE POLICY "Parents read child attendance" ON public.attendance
   FOR SELECT USING (
     student_id IN (
-      SELECT id FROM public.students WHERE parent_id = auth.uid()
+      SELECT id FROM public.students WHERE parent_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
     ) OR EXISTS (
-      SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
+      SELECT 1 FROM public.profiles WHERE auth_id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
     )
   );
 
@@ -104,28 +109,28 @@ CREATE POLICY "Parents read child attendance" ON public.attendance
 CREATE POLICY "Parents read child homework" ON public.homework
   FOR SELECT USING (
     student_id IN (
-      SELECT id FROM public.students WHERE parent_id = auth.uid()
+      SELECT id FROM public.students WHERE parent_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
     ) OR EXISTS (
-      SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
+      SELECT 1 FROM public.profiles WHERE auth_id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
     )
   );
 
 -- Messages: users can only see messages they sent or received
 CREATE POLICY "Users read own messages" ON public.messages
   FOR SELECT USING (
-    auth.uid()::text = sender_id OR auth.uid()::text = recipient_id
+    sender_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid()) OR recipient_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
   );
 
 -- Messages: authenticated users can insert (send) messages
 CREATE POLICY "Authenticated users send messages" ON public.messages
   FOR INSERT WITH CHECK (
-    auth.uid()::text = sender_id
+    sender_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
   );
 
 -- Messages: recipients can update (mark read) their own messages
 CREATE POLICY "Recipients update own messages" ON public.messages
   FOR UPDATE USING (
-    auth.uid()::text = recipient_id
+    recipient_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
   );
 
 -- Announcements: readable by authenticated users whose children's classes match
@@ -133,10 +138,10 @@ CREATE POLICY "Parents read announcements" ON public.announcements
   FOR SELECT USING (
     EXISTS (
       SELECT 1 FROM public.students
-      WHERE parent_id = auth.uid()
+      WHERE parent_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
         AND class_name = announcements.class_name
     ) OR EXISTS (
-      SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
+      SELECT 1 FROM public.profiles WHERE auth_id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
     )
   );
 
@@ -144,9 +149,9 @@ CREATE POLICY "Parents read announcements" ON public.announcements
 CREATE POLICY "Parents read child comments" ON public.report_comments
   FOR SELECT USING (
     student_id IN (
-      SELECT id FROM public.students WHERE parent_id = auth.uid()
+      SELECT id FROM public.students WHERE parent_id IN (SELECT id FROM public.profiles WHERE auth_id = auth.uid())
     ) OR EXISTS (
-      SELECT 1 FROM public.profiles WHERE id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
+      SELECT 1 FROM public.profiles WHERE auth_id = auth.uid() AND role IN ('teacher', 'supervisor', 'admin')
     )
   );
 
