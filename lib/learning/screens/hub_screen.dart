@@ -441,6 +441,7 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
               child: flame_lesson.AnimatedLessonCard(
                 definition: _selectedDefinition!,
                 config: _selectedConfig!,
+                studentId: "child_student_beta",
                 onStart: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(

@@ -88,6 +88,7 @@ class _AdditionLessonFlameDemoState extends State<AdditionLessonFlameDemo> {
                 AnimatedLessonCard(
                   definition: _additionDefinition,
                   config: _additionConfig,
+                  studentId: "child_student_beta",
                   onStart: () {
                     setState(() => _starts++);
                     ScaffoldMessenger.of(context).showSnackBar(

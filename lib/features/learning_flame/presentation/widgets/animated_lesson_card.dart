@@ -21,6 +21,7 @@ import 'stages/summary_stage.dart';
 class AnimatedLessonCard extends StatefulWidget {
   final LessonDefinition definition;
   final LessonConfig config;
+  final String studentId;
   final VoidCallback? onStart;
   final void Function(LessonResult)? onCompleted;
 
@@ -28,6 +29,7 @@ class AnimatedLessonCard extends StatefulWidget {
     super.key,
     required this.definition,
     required this.config,
+    required this.studentId,
     this.onStart,
     this.onCompleted,
   });
@@ -45,6 +47,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
   late final Animation<double> _fadeIn;
   late final Animation<Offset> _slideUp;
   late final DateTime _startTime;
+  bool _resultsSaved = false;
 
   @override
   void initState() {
@@ -69,10 +72,15 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
   }
 
   void _saveLessonResults(LessonFlowState state) {
-    final double completionPercent = (state.correctAnswers / 5.0).clamp(0.0, 1.0);
-    final double acc = (state.correctAnswers + state.mistakes > 0)
-        ? state.correctAnswers / (state.correctAnswers + state.mistakes)
-        : 0.0;
+    if (_resultsSaved) return;
+
+    final int totalAnswers = state.correctAnswers + state.mistakes;
+    final double acc = totalAnswers > 0 ? state.correctAnswers / totalAnswers : 0.0;
+
+    // Enforce explicit minimum challenge accuracy rule
+    final double completionPercent = (acc >= LessonCompletionRule.minChallengeAccuracy) ? 1.0 : 0.0;
+
+    _resultsSaved = true;
 
     int computedStars = 1;
     if (acc >= 0.90) {
@@ -82,7 +90,7 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
     }
 
     final result = LessonResult(
-      studentId: "child_student_beta",
+      studentId: widget.studentId,
       lessonId: widget.definition.id,
       completionPercentage: completionPercent,
       accuracy: acc,
@@ -93,6 +101,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
       mistakes: state.mistakes,
       bestStreak: state.bestStreak,
       completedAt: DateTime.now(),
+      correctAnswers: state.correctAnswers,
+      totalPresented: totalAnswers,
     );
 
     widget.onCompleted?.call(result);

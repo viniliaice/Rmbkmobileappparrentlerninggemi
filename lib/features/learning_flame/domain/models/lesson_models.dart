@@ -179,6 +179,33 @@ class LessonProgress {
   }
 }
 
+/// Configurable threshold values for interactive lesson completion to avoid scattered magic numbers.
+class LessonCompletionRule {
+  static const int requiredMiniGameCorrect = 3;
+  static const int requiredChallengeCorrect = 5;
+  static const double minChallengeAccuracy = 0.60;
+  static const Set<LessonStage> mathMandatoryStages = {
+    LessonStage.introduction,
+    LessonStage.welcomeCharacter,
+    LessonStage.learningObjective,
+    LessonStage.animatedExplanation,
+    LessonStage.interactiveDemonstration,
+    LessonStage.guidedPractice,
+    LessonStage.interactiveMiniGame,
+    LessonStage.challengeMode,
+    LessonStage.summary,
+  };
+  static const Set<LessonStage> englishMandatoryStages = {
+    LessonStage.introduction,
+    LessonStage.welcomeCharacter,
+    LessonStage.learningObjective,
+    LessonStage.guidedPractice,
+    LessonStage.interactiveMiniGame,
+    LessonStage.challengeMode,
+    LessonStage.summary,
+  };
+}
+
 /// Static historical record summarizing a completed lesson result.
 class LessonResult {
   final String studentId;
@@ -192,6 +219,8 @@ class LessonResult {
   final int mistakes;
   final int bestStreak;
   final DateTime completedAt;
+  final int correctAnswers;
+  final int totalPresented;
 
   const LessonResult({
     required this.studentId,
@@ -205,6 +234,8 @@ class LessonResult {
     required this.mistakes,
     required this.bestStreak,
     required this.completedAt,
+    required this.correctAnswers,
+    required this.totalPresented,
   });
 
   Map<String, dynamic> toMap() {
@@ -220,6 +251,8 @@ class LessonResult {
       'mistakes': mistakes,
       'best_streak': bestStreak,
       'completed_at': completedAt.toIso8601String(),
+      'correct_answers': correctAnswers,
+      'total_presented': totalPresented,
     };
   }
 }
