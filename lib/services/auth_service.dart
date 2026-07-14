@@ -111,14 +111,12 @@ class AuthService {
 
   /// Fetches the authenticated user's profile from the `profiles` table.
   ///
-  /// Looks up by `auth_id` (Supabase Auth UUID) but returns the profile's
-  /// text `id` as the user identity, since all other tables reference
-  /// `profiles.id`.
+  /// Looks up by `id` (Supabase Auth UUID) which matches profiles.id.
   Future<AppUser> _fetchProfile(String userId) async {
     var data = await _client
         .from('profiles')
         .select('id, name, email, role, photo_url')
-        .eq('auth_id', userId)
+        .eq('id', userId)
         .maybeSingle();
 
     if (data == null) {
@@ -127,7 +125,6 @@ class AuthService {
         throw const AuthException('User profile not found.');
       }
       await _client.from('profiles').insert({
-        'auth_id': userId,
         'id': userId,
         'email': authUser.email ?? '',
         'name': authUser.userMetadata?['name'] ?? authUser.email ?? 'User',
@@ -136,7 +133,7 @@ class AuthService {
       data = await _client
           .from('profiles')
           .select('id, name, email, role, photo_url')
-          .eq('auth_id', userId)
+          .eq('id', userId)
           .maybeSingle();
       if (data == null) {
         throw const AuthException('User profile not found.');

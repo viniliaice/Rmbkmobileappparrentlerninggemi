@@ -49,6 +49,15 @@ enum AdaptiveDifficulty {
   hard,
 }
 
+/// Gameplay modes for different interactive components inside FlameGame
+enum GameplayMode {
+  dragDrop,      // Drag numbers/objects into answer slot
+  balloonPop,    // Pop floating balloons containing answers
+  tapChallenge,  // Tap the correct objects/emojis
+  matchingCards, // Memory matching pairs
+  sequenceTrain, // Arrange numbers/items in sequence
+}
+
 /// Defines a specific pedagogical objective for the lesson.
 class LessonObjective {
   final String id;
@@ -97,6 +106,7 @@ class LessonQuestion {
   final String? hint;
   final String? audioNarrationAsset;
   final AdaptiveDifficulty difficulty;
+  final GameplayMode gameplayMode;
 
   const LessonQuestion({
     required this.id,
@@ -106,6 +116,7 @@ class LessonQuestion {
     this.hint,
     this.audioNarrationAsset,
     this.difficulty = AdaptiveDifficulty.easy,
+    this.gameplayMode = GameplayMode.dragDrop,
   });
 }
 
