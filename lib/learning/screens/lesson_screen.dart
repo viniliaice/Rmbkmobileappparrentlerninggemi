@@ -90,7 +90,6 @@ class _LessonScreenState extends State<LessonScreen> {
                   child: AnimatedLessonCard(
                     definition: definition,
                     config: config,
-                    studentId: widget.student.id,
                     onStart: () {
                       // Custom start action hook if needed
                     },
@@ -103,9 +102,9 @@ class _LessonScreenState extends State<LessonScreen> {
                       await lp.completeLesson(
                         widget.student.id,
                         widget.lesson.id,
-                        result.correctAnswers, // Use exact tracked correct count
-                        result.totalPresented, // Use exact tracked presented questions
-                        timeSpentInSeconds: _timer.elapsed.inSeconds > 0 ? _timer.elapsed.inSeconds : result.durationSeconds,
+                        result.score ~/ 10, // approximate correct count
+                        widget.lesson.activities.length,
+                        timeSpentInSeconds: _timer.elapsed.inSeconds,
                       );
                     },
                   ),

@@ -3,7 +3,6 @@ import '../cache/hive_cache.dart';
 import '../repositories/auth_repository.dart';
 import '../repositories/student_repository.dart';
 import '../repositories/learning_repository.dart';
-import '../repositories/progress_repository.dart';
 import '../repositories/message_repository.dart';
 import '../repositories/announcement_repository.dart';
 import '../repositories/attendance_repository.dart';
@@ -39,12 +38,6 @@ Future<void> setupServiceLocator() async {
   );
   sl.registerLazySingleton<LearningRepository>(
     () => LearningRepositoryImpl(),
-  );
-  sl.registerLazySingleton<ProgressRepository>(
-    () => ProgressRepositoryImpl(
-      cache: sl<HiveCache>(),
-      connectivity: sl<ConnectivityManager>(),
-    ),
   );
   sl.registerLazySingleton<MessageRepository>(
     () => MessageRepositoryImpl(

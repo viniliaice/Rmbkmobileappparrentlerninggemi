@@ -17,8 +17,6 @@ class LessonFlowState {
   final bool happy;
   final bool success;
   final String? activeHint;
-  final int stageCorrectAnswers;
-  final int stageAttempts;
 
   const LessonFlowState({
     required this.currentStageIndex,
@@ -35,8 +33,6 @@ class LessonFlowState {
     required this.happy,
     required this.success,
     this.activeHint,
-    this.stageCorrectAnswers = 0,
-    this.stageAttempts = 0,
   });
 
   LessonStage get currentStage => activeStages[currentStageIndex];
@@ -56,8 +52,6 @@ class LessonFlowState {
     bool? happy,
     bool? success,
     String? Function()? activeHint,
-    int? stageCorrectAnswers,
-    int? stageAttempts,
   }) {
     return LessonFlowState(
       currentStageIndex: currentStageIndex ?? this.currentStageIndex,
@@ -74,8 +68,6 @@ class LessonFlowState {
       happy: happy ?? this.happy,
       success: success ?? this.success,
       activeHint: activeHint != null ? activeHint() : this.activeHint,
-      stageCorrectAnswers: stageCorrectAnswers ?? this.stageCorrectAnswers,
-      stageAttempts: stageAttempts ?? this.stageAttempts,
     );
   }
 }
@@ -100,8 +92,6 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
           bestStreak: 0,
           happy: false,
           success: false,
-          stageCorrectAnswers: 0,
-          stageAttempts: 0,
         ));
 
   static List<LessonStage> _buildDataDrivenFlow(LessonDefinition definition) {
@@ -135,8 +125,6 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
       emit(state.copyWith(
         currentStageIndex: state.currentStageIndex + 1,
         activeHint: () => null,
-        stageCorrectAnswers: 0,
-        stageAttempts: 0,
       ));
       _onStageActivated(state.currentStage);
     }
@@ -199,16 +187,12 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
 
   void handleCorrect() {
     final nextCorrect = state.correctAnswers + 1;
-    final nextStageCorrect = state.stageCorrectAnswers + 1;
-    final nextStageAttempts = state.stageAttempts + 1;
     final nextStreak = state.streak + 1;
     final nextBest = nextStreak > state.bestStreak ? nextStreak : state.bestStreak;
     final nextConsecutiveCorrect = state.consecutiveCorrect + 1;
 
     emit(state.copyWith(
       correctAnswers: nextCorrect,
-      stageCorrectAnswers: nextStageCorrect,
-      stageAttempts: nextStageAttempts,
       streak: nextStreak,
       bestStreak: nextBest,
       consecutiveCorrect: nextConsecutiveCorrect,
@@ -218,9 +202,9 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
 
     _adjustDifficultyAdaptively();
 
-    if (state.currentStage == LessonStage.interactiveMiniGame && nextStageCorrect >= LessonCompletionRule.requiredMiniGameCorrect) {
+    if (state.currentStage == LessonStage.interactiveMiniGame && state.correctAnswers >= 3) {
       progressToNextStage();
-    } else if (state.currentStage == LessonStage.challengeMode && nextStageCorrect >= LessonCompletionRule.requiredChallengeCorrect) {
+    } else if (state.currentStage == LessonStage.challengeMode && state.correctAnswers >= 5) {
       progressToNextStage();
     }
 
@@ -233,14 +217,12 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
 
   void handleWrong() {
     final nextConsecutiveMistakes = state.consecutiveMistakes + 1;
-    final nextStageAttempts = state.stageAttempts + 1;
 
     emit(state.copyWith(
       streak: 0,
       consecutiveMistakes: nextConsecutiveMistakes,
       consecutiveCorrect: 0,
       mistakes: state.mistakes + 1,
-      stageAttempts: nextStageAttempts,
     ));
 
     _adjustDifficultyAdaptively();
@@ -310,8 +292,6 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
       bestStreak: 0,
       happy: false,
       success: false,
-      stageCorrectAnswers: 0,
-      stageAttempts: 0,
     ));
   }
 }
