@@ -18,9 +18,10 @@ class ExplanationStageWidget extends StatefulWidget {
 }
 
 class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
-  bool _explanationMerged = false;
-  final List<double> _explanationScales = [1.0, 1.0, 1.0, 1.0, 1.0];
-  int _explanationCountIndex = 0;
+  bool _actionTriggered = false;
+  final List<double> _scales = List.generate(10, (_) => 1.0);
+  int _counterIndex = 0;
+  final List<bool> _subtractionCrossed = List.generate(5, (_) => false);
 
   void _triggerVoicePrompt(String text) {
     InteractiveLessonAudioManager.instance.speakNarration(text);
@@ -30,153 +31,394 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final emoji = widget.definition.explanationItemEmoji;
-    final aSize = widget.definition.explanationGroupASize;
-    final bSize = widget.definition.explanationGroupBSize;
+    final topic = widget.definition.topicId ?? '';
 
-    return Column(
-      key: const ValueKey('stage_explanation'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          widget.definition.explanationTitle,
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          "Let's count our groups. Tap 'Combine & Count' to merge them into a single equation!",
-          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
-        ),
-        const SizedBox(height: 20),
+    Widget content;
+    String actionLabel = "Learn Concept";
+    IconData actionIcon = Icons.school_rounded;
+    VoidCallback? onActionTap;
 
-        // Visual Merging Interface
-        Center(
-          child: Container(
-            padding: const EdgeInsets.all(16),
+    // 1. COUNTING TOPIC
+    if (topic == 'counting') {
+      actionLabel = "Count Objects";
+      actionIcon = Icons.pin_rounded;
+      onActionTap = () async {
+        InteractiveLessonAudioManager.instance.playSystemSound('correct');
+        setState(() {
+          _actionTriggered = true;
+          _counterIndex = 0;
+        });
+        _triggerVoicePrompt("Let's count these items one by one!");
+        for (int i = 0; i < 5; i++) {
+          await Future.delayed(const Duration(milliseconds: 500));
+          if (!mounted) return;
+          setState(() {
+            _scales[i] = 1.4;
+            _counterIndex = i + 1;
+          });
+          final text = switch (i + 1) {
+            1 => "One!",
+            2 => "Two!",
+            3 => "Three!",
+            4 => "Four!",
+            5 => "Five!",
+            _ => "${i + 1}"
+          };
+          _triggerVoicePrompt(text);
+          await Future.delayed(const Duration(milliseconds: 200));
+          if (!mounted) return;
+          setState(() {
+            _scales[i] = 1.0;
+          });
+        }
+        await Future.delayed(const Duration(milliseconds: 400));
+        _triggerVoicePrompt("Incredible! We counted 5 items in total.");
+      };
+
+      content = Column(
+        children: [
+          Text("Let's practice counting forward. Touch each balloon to count together!",
+              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          const SizedBox(height: 18),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(
+              5,
+              (index) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                child: Transform.scale(
+                  scale: _scales[index],
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: index < _counterIndex ? cs.primaryContainer : cs.surfaceContainerHigh,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Text('🎈', style: TextStyle(fontSize: 30)),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _counterIndex > 0 ? "Total Count: $_counterIndex" : "Tap below to start counting!",
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
+          ),
+        ],
+      );
+    }
+    // 2. ADDITION TOPIC
+    else if (topic == 'addition') {
+      actionLabel = "Combine & Count";
+      actionIcon = Icons.add_circle_outline_rounded;
+      onActionTap = () async {
+        InteractiveLessonAudioManager.instance.playSystemSound('correct');
+        setState(() {
+          _actionTriggered = true;
+          _counterIndex = 0;
+        });
+        _triggerVoicePrompt("Let's add group A and group B! Count them altogether.");
+        for (int i = 0; i < 5; i++) {
+          await Future.delayed(const Duration(milliseconds: 500));
+          if (!mounted) return;
+          setState(() {
+            _scales[i] = 1.35;
+            _counterIndex = i + 1;
+          });
+          final text = switch (i + 1) {
+            1 => "One!",
+            2 => "Two!",
+            3 => "Three!",
+            4 => "Four!",
+            5 => "Five!",
+            _ => "${i + 1}"
+          };
+          _triggerVoicePrompt(text);
+          await Future.delayed(const Duration(milliseconds: 200));
+          if (!mounted) return;
+          setState(() {
+            _scales[i] = 1.0;
+          });
+        }
+        await Future.delayed(const Duration(milliseconds: 400));
+        _triggerVoicePrompt("Excellent! Three plus two equals five!");
+      };
+
+      content = Column(
+        children: [
+          Text("Addition means combining two separate groups into a single total.",
+              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: cs.surfaceContainerHighest.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(20),
+              color: cs.surfaceContainerHighest.withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Group A
-                Column(
-                  children: [
-                    Text("Group A", style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: List.generate(
-                        aSize,
-                        (index) => Transform.scale(
-                          scale: _explanationScales[index],
-                          child: Text(emoji, style: const TextStyle(fontSize: 32)),
-                        ),
-                      ),
+                Row(
+                  children: List.generate(
+                    2,
+                    (i) => Transform.scale(
+                      scale: _scales[i],
+                      child: const Text('🍎', style: TextStyle(fontSize: 28)),
                     ),
-                    const SizedBox(height: 4),
-                    Text("$aSize", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
-                  ],
-                ),
-                const SizedBox(width: 16),
-                Text(
-                  _explanationMerged ? "+" : "and",
-                  style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary),
-                ),
-                const SizedBox(width: 16),
-                // Group B
-                Column(
-                  children: [
-                    Text("Group B", style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: List.generate(
-                        bSize,
-                        (index) => Transform.scale(
-                          scale: _explanationScales[aSize + index],
-                          child: Text(emoji, style: const TextStyle(fontSize: 32)),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text("$bSize", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900)),
-                  ],
-                ),
-
-                if (_explanationMerged) ...[
-                  const SizedBox(width: 16),
-                  Text("=", style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
-                  const SizedBox(width: 16),
-                  // Result
-                  Column(
-                    children: [
-                      Text("Total", style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
-                      const SizedBox(height: 6),
-                      Text(
-                        _explanationCountIndex > 0 ? "$_explanationCountIndex" : "?",
-                        style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900, color: cs.primary),
-                      ),
-                    ],
                   ),
+                ),
+                const SizedBox(width: 10),
+                Text("+", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+                const SizedBox(width: 10),
+                // Group B
+                Row(
+                  children: List.generate(
+                    3,
+                    (i) => Transform.scale(
+                      scale: _scales[2 + i],
+                      child: const Text('🍎', style: TextStyle(fontSize: 28)),
+                    ),
+                  ),
+                ),
+                if (_actionTriggered) ...[
+                  const SizedBox(width: 10),
+                  Text("=", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+                  const SizedBox(width: 10),
+                  Text("$_counterIndex", style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, color: cs.primary)),
                 ]
               ],
             ),
           ),
-        ),
+        ],
+      );
+    }
+    // 3. SUBTRACTION TOPIC
+    else if (topic == 'subtraction') {
+      actionLabel = "Take Away 2";
+      actionIcon = Icons.remove_circle_outline_rounded;
+      onActionTap = () async {
+        InteractiveLessonAudioManager.instance.playSystemSound('correct');
+        setState(() {
+          _actionTriggered = true;
+          _counterIndex = 5;
+        });
+        _triggerVoicePrompt("Let's take away two items from five! Watch carefully.");
+        await Future.delayed(const Duration(milliseconds: 600));
+        if (!mounted) return;
+        setState(() {
+          _subtractionCrossed[4] = true;
+          _counterIndex = 4;
+        });
+        _triggerVoicePrompt("One taken away, four left!");
+        await Future.delayed(const Duration(milliseconds: 1000));
+        if (!mounted) return;
+        setState(() {
+          _subtractionCrossed[3] = true;
+          _counterIndex = 3;
+        });
+        _triggerVoicePrompt("Two taken away, three left!");
+        await Future.delayed(const Duration(milliseconds: 600));
+        _triggerVoicePrompt("Superb! Five minus two equals three!");
+      };
 
+      content = Column(
+        children: [
+          Text("Subtraction means taking away items from a group and counting what is left.",
+              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          const SizedBox(height: 18),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(
+              5,
+              (index) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Opacity(
+                      opacity: _subtractionCrossed[index] ? 0.25 : 1.0,
+                      child: const Text('⭐', style: TextStyle(fontSize: 32)),
+                    ),
+                    if (_subtractionCrossed[index])
+                      const Icon(Icons.close, color: Colors.red, size: 36),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            _actionTriggered ? "Remaining: $_counterIndex" : "We start with 5 stars.",
+            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
+          ),
+        ],
+      );
+    }
+    // 4. FRACTIONS TOPIC
+    else if (topic == 'fractions') {
+      actionLabel = "Explore Parts";
+      actionIcon = Icons.pie_chart_outline_rounded;
+      onActionTap = () {
+        setState(() => _actionTriggered = true);
+        _triggerVoicePrompt("A fraction represents equal parts of a whole shape! This shape is divided into four equal sectors. One shaded sector represents one fourth of the shape.");
+      };
+
+      content = Column(
+        children: [
+          Text("Fractions help us divide a whole item into equal portions.",
+              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 90,
+                height: 90,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: cs.primary, width: 3),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        color: cs.primary.withValues(alpha: 0.35),
+                        child: const Center(child: Text("1/2", style: TextStyle(fontWeight: FontWeight.bold))),
+                      ),
+                    ),
+                    Container(width: 3, color: cs.primary),
+                    Expanded(
+                      child: Container(
+                        color: Colors.transparent,
+                        child: const Center(child: Text("1/2", style: TextStyle(fontWeight: FontWeight.bold))),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text("This circle is divided into 2 equal parts!",
+              style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
+        ],
+      );
+    }
+    // 5. OTHER MATH TOPICS (Geometry, Time, Money, Measurement)
+    else if (widget.definition.subject == LessonSubject.math) {
+      actionLabel = "Read Worked Example";
+      actionIcon = Icons.visibility_rounded;
+      onActionTap = () {
+        setState(() => _actionTriggered = true);
+        _triggerVoicePrompt("Let's review this together. ${widget.definition.description}");
+      };
+
+      content = Column(
+        children: [
+          Text("Mathematical Core Concept Explanation:",
+              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: cs.surfaceContainerHighest.withValues(alpha: 0.35),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: cs.primary.withValues(alpha: 0.15)),
+            ),
+            child: Text(
+              widget.definition.description,
+              style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      );
+    }
+    // 6. ENGLISH TOPICS (Phonics, Grammar, Vocabulary, Storytelling, Writing)
+    else {
+      actionLabel = "Listen & Model";
+      actionIcon = Icons.volume_up_rounded;
+      onActionTap = () {
+        setState(() => _actionTriggered = true);
+        _triggerVoicePrompt("Let's learn this language rule. ${widget.definition.description}");
+      };
+
+      content = Column(
+        children: [
+          Text("Language Modeling & Explanation:",
+              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: cs.primaryContainer.withValues(alpha: 0.25),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: cs.primary.withValues(alpha: 0.2)),
+            ),
+            child: Column(
+              children: [
+                Text(
+                  widget.definition.title,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  widget.definition.description,
+                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.4, fontStyle: FontStyle.italic),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Column(
+      key: const ValueKey('stage_explanation_v2'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: cs.primary.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(Icons.menu_book_rounded, color: cs.primary, size: 20),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                widget.definition.explanationTitle,
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        content,
         const SizedBox(height: 24),
-        if (!_explanationMerged)
+        if (!_actionTriggered)
           SizedBox(
             width: double.infinity,
             child: LessonButton(
-              label: "Combine & Count",
-              icon: Icons.call_merge_rounded,
-              onPressed: () async {
-                InteractiveLessonAudioManager.instance.playSystemSound('correct');
-                setState(() {
-                  _explanationMerged = true;
-                  _explanationCountIndex = 0;
-                });
-                _triggerVoicePrompt("Let's combine them! Now count all of them together.");
-
-                // Let's count them one by one visually with spring scale animations
-                for (int i = 0; i < (aSize + bSize); i++) {
-                  await Future.delayed(const Duration(milliseconds: 450));
-                  if (!mounted) return;
-                  setState(() {
-                    _explanationScales[i] = 1.35;
-                    _explanationCountIndex = i + 1;
-                  });
-                  final numberWord = switch (i + 1) {
-                    1 => "One",
-                    2 => "Two",
-                    3 => "Three",
-                    4 => "Four",
-                    5 => "Five",
-                    _ => "${i + 1}"
-                  };
-                  _triggerVoicePrompt(numberWord);
-
-                  await Future.delayed(const Duration(milliseconds: 200));
-                  if (!mounted) return;
-                  setState(() {
-                    _explanationScales[i] = 1.0;
-                  });
-                }
-
-                await Future.delayed(const Duration(milliseconds: 400));
-                _triggerVoicePrompt("Fantastic! Combined sum is $_explanationCountIndex!");
-              },
+              label: actionLabel,
+              icon: actionIcon,
+              onPressed: onActionTap,
               color: widget.definition.themePrimaryColor,
             ),
           )
-        else if (_explanationCountIndex == (aSize + bSize))
+        else
           SizedBox(
             width: double.infinity,
             child: LessonButton(
-              label: "Now You Try It!",
-              icon: Icons.star_rounded,
+              label: "Continue Adventure!",
+              icon: Icons.arrow_forward_rounded,
               onPressed: widget.onNext,
               color: widget.definition.themePrimaryColor,
             ),

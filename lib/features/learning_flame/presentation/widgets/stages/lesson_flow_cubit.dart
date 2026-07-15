@@ -17,6 +17,8 @@ class LessonFlowState {
   final bool happy;
   final bool success;
   final String? activeHint;
+  final int independentCorrectAnswers;
+  final int independentAttempts;
 
   const LessonFlowState({
     required this.currentStageIndex,
@@ -33,9 +35,14 @@ class LessonFlowState {
     required this.happy,
     required this.success,
     this.activeHint,
+    this.independentCorrectAnswers = 0,
+    this.independentAttempts = 0,
   });
 
   LessonStage get currentStage => activeStages[currentStageIndex];
+
+  double get independentAccuracy =>
+      independentAttempts > 0 ? independentCorrectAnswers / independentAttempts : 0.0;
 
   LessonFlowState copyWith({
     int? currentStageIndex,
@@ -52,6 +59,8 @@ class LessonFlowState {
     bool? happy,
     bool? success,
     String? Function()? activeHint,
+    int? independentCorrectAnswers,
+    int? independentAttempts,
   }) {
     return LessonFlowState(
       currentStageIndex: currentStageIndex ?? this.currentStageIndex,
@@ -68,6 +77,8 @@ class LessonFlowState {
       happy: happy ?? this.happy,
       success: success ?? this.success,
       activeHint: activeHint != null ? activeHint() : this.activeHint,
+      independentCorrectAnswers: independentCorrectAnswers ?? this.independentCorrectAnswers,
+      independentAttempts: independentAttempts ?? this.independentAttempts,
     );
   }
 }
@@ -101,10 +112,11 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
       LessonStage.learningObjective,
     ];
 
-    // Data-driven stage building: Math has Explanation & Active Demonstrations.
-    // Non-math (English, spelling, reading, vocabulary, science) bypasses counting.
-    if (definition.subject == LessonSubject.math) {
-      flow.add(LessonStage.animatedExplanation);
+    // Explanation is included as part of explicit modeling/instruction
+    flow.add(LessonStage.animatedExplanation);
+
+    // Demonstration stage is included only if explicitly metadata-appropriate
+    if (definition.isInteractiveDemoAppropriate) {
       flow.add(LessonStage.interactiveDemonstration);
     }
 
@@ -191,6 +203,9 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
     final nextBest = nextStreak > state.bestStreak ? nextStreak : state.bestStreak;
     final nextConsecutiveCorrect = state.consecutiveCorrect + 1;
 
+    final isIndependent = state.currentStage == LessonStage.interactiveMiniGame ||
+        state.currentStage == LessonStage.challengeMode;
+
     emit(state.copyWith(
       correctAnswers: nextCorrect,
       streak: nextStreak,
@@ -198,10 +213,17 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
       consecutiveCorrect: nextConsecutiveCorrect,
       consecutiveMistakes: 0,
       happy: true,
+      independentCorrectAnswers: isIndependent
+          ? state.independentCorrectAnswers + 1
+          : state.independentCorrectAnswers,
+      independentAttempts: isIndependent
+          ? state.independentAttempts + 1
+          : state.independentAttempts,
     ));
 
     _adjustDifficultyAdaptively();
 
+    // Guided Practice is single question, Mini-Game requires 3 correct, Challenge requires 5 correct
     if (state.currentStage == LessonStage.interactiveMiniGame && state.correctAnswers >= 3) {
       progressToNextStage();
     } else if (state.currentStage == LessonStage.challengeMode && state.correctAnswers >= 5) {
@@ -217,12 +239,17 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
 
   void handleWrong() {
     final nextConsecutiveMistakes = state.consecutiveMistakes + 1;
+    final isIndependent = state.currentStage == LessonStage.interactiveMiniGame ||
+        state.currentStage == LessonStage.challengeMode;
 
     emit(state.copyWith(
       streak: 0,
       consecutiveMistakes: nextConsecutiveMistakes,
       consecutiveCorrect: 0,
       mistakes: state.mistakes + 1,
+      independentAttempts: isIndependent
+          ? state.independentAttempts + 1
+          : state.independentAttempts,
     ));
 
     _adjustDifficultyAdaptively();

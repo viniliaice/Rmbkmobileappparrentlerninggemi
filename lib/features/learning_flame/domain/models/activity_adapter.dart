@@ -203,6 +203,16 @@ class LearningEngineAdapter {
       explanationGroupASize: 3,
       explanationGroupBSize: 2,
       explanationItemEmoji: defaultSkin.draggableEmoji,
+      topicId: lesson.topic,
+      grade: lesson.grade,
+      learningObjective: lesson.objective,
+      prerequisites: lesson.prerequisites,
+      instructionStrategy: lesson.instructionStrategy,
+      supportedActivityTypes: lesson.supportedActivityTypes,
+      masteryRequirement: lesson.masteryRequirement,
+      isTtsRequired: lesson.isTtsRequired,
+      isLearnerProductionRequired: lesson.isLearnerProductionRequired,
+      isInteractiveDemoAppropriate: lesson.isInteractiveDemoAppropriate,
     );
   }
 }
@@ -255,6 +265,28 @@ class GenericActivityLessonConfig implements LessonConfig {
     final index = (currentScore ~/ 10) % filtered.length;
     final act = filtered[index];
     final subject = dbSubject == db.Subject.mathematics ? LessonSubject.math : LessonSubject.english;
+
+    // Check if spelling topic is active or learner production is required
+    final isSpelling = lesson.topic == 'spelling' || lesson.isLearnerProductionRequired;
+
+    if (isSpelling) {
+      // Dynamically convert simple recognition choice to an active letter sequence construction task
+      final word = act.correctAnswer.trim().toUpperCase();
+      final letters = word.split('');
+      final commaCorrectAnswer = letters.join(',');
+      final shuffledLetters = List<String>.from(letters)..shuffle();
+
+      return LessonQuestion(
+        id: act.id,
+        prompt: 'Spell: $word',
+        correctAnswer: commaCorrectAnswer,
+        choices: shuffledLetters,
+        hint: 'Arrange letters in correct order: $word',
+        difficulty: difficulty,
+        gameplayMode: GameplayMode.sequenceTrain,
+      );
+    }
+
     final mode = LearningEngineAdapter.getBestGameplayMode(act.type, subject);
 
     return LessonQuestion(

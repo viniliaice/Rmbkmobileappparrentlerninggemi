@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../learning/models/activity.dart' as db;
 
 /// Enum representing the academic subject categories supported by the generic framework.
 enum LessonSubject {
@@ -250,6 +251,18 @@ class LessonDefinition {
   final int explanationGroupBSize;
   final String explanationItemEmoji;
 
+  // Explicit curriculum metadata properties
+  final String? topicId;
+  final String? grade;
+  final String? learningObjective;
+  final List<String>? prerequisites;
+  final String? instructionStrategy;
+  final List<db.ActivityType>? supportedActivityTypes;
+  final double masteryRequirement;
+  final bool isTtsRequired;
+  final bool isLearnerProductionRequired;
+  final bool isInteractiveDemoAppropriate;
+
   const LessonDefinition({
     required this.id,
     required this.title,
@@ -273,6 +286,16 @@ class LessonDefinition {
     this.explanationGroupASize = 2,
     this.explanationGroupBSize = 3,
     this.explanationItemEmoji = '🍎',
+    this.topicId,
+    this.grade,
+    this.learningObjective,
+    this.prerequisites,
+    this.instructionStrategy,
+    this.supportedActivityTypes,
+    this.masteryRequirement = 0.80,
+    this.isTtsRequired = false,
+    this.isLearnerProductionRequired = false,
+    this.isInteractiveDemoAppropriate = false,
   });
 }
 

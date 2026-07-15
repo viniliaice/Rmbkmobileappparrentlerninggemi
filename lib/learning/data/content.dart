@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import '../models/topic.dart';
 import '../models/vocab_word.dart';
 import '../models/geo_shape.dart';
+import '../models/activity.dart';
 import 'helpers.dart';
 
 class LearningContent {
 
   static List<LearningTopic> get mathematics =>
-      _mathTopics.map((t) => t.toTopic()).toList();
+      _mathTopics.map((t) => t.toTopic(Subject.mathematics)).toList();
 
   static List<LearningTopic> get english =>
-      _englishTopics.map((t) => t.toTopic()).toList();
+      _englishTopics.map((t) => t.toTopic(Subject.english)).toList();
 
   static List<LearningTopic> topicsForSubject(bool isMath) =>
       isMath ? mathematics : english;
@@ -954,7 +955,7 @@ class LearningContent {
       ], xp: 75),
       L('pat_10', 'Pattern Word Problems', 'Solve pattern problems in real life.', 'Find and use patterns around you.', 'Story Pattern', '📖', activities: [
         A.mc('p10_a1', 'Every 3 days you water a plant. Day 1 water, Day 4 water, Day __?', '+3.', ['5','6','7','8'], '7'),
-        A.mc('p10_a2', 'You save  Mon,  Tue,  Wed. Thu?', '+1 each day.', ['','','',''], ''),
+        A.mc('p10_a2', 'If you save \$1 every day Mon-Thu, how much do you save?', '4 days of saving.', ['\$3','\$4','\$5','\$6'], '\$4'),
         A.fb('p10_a3', 'Beads: red,blue,red,blue. 5th bead is __', 'Odd=red.', ['red','blue','green','yellow'], 'red'),
         A.tap('p10_a4', 'Clap every 4 counts: 1,5,9, next?', '+4.', ['10','11','12','13'], '13'),
       ], xp: 80),
@@ -997,10 +998,10 @@ class LearningContent {
         A.tap('wp5_a4', '16 eggs in cartons of 2 = ? cartons', '16÷2=?', ['6','7','8','9'], '8'),
       ], xp: 70),
       L('wp_6', 'Money Stories', 'Solve money word problems.', 'Add, subtract, multiply money amounts.', 'Money Stories', '💰', activities: [
-        A.mc('wp6_a1', '75¢ + 25¢ = ?', '75+25=?', ['75¢','.00','.25','.50'], '.00'),
-        A.mc('wp6_a2', '.00 - .50 = ?', '5-2.50=?', ['.00','.50','.00','.50'], '.50'),
+        A.mc('wp6_a1', '75¢ + 25¢ = ?', '75+25=?', ['50¢','75¢','\$1.00','\$1.25'], '\$1.00'),
+        A.mc('wp6_a2', '\$5.00 - \$2.50 = ?', '5-2.50=?', ['\$2.00','\$2.50','\$3.00','\$3.50'], '\$2.50'),
         A.fb('wp6_a3', '3 × 25¢ = __ ¢', '3 quarters.', ['50','75','100','125'], '75'),
-        A.tap('wp6_a4', '.00 - .50 = ?', '10-3.50=?', ['.00','.50','.00','.50'], '.50'),
+        A.tap('wp6_a4', '\$10.00 - \$3.50 = ?', '10-3.50=?', ['\$5.50','\$6.00','\$6.50','\$7.00'], '\$6.50'),
       ], xp: 70),
       L('wp_7', 'Time Stories', 'Solve time word problems.', 'Add and subtract time.', 'Time Stories', '⏰', activities: [
         A.mc('wp7_a1', 'Start 2:00, end 3:00. Duration?', '1 hour.', ['30 min','1 hour','2 hours','90 min'], '1 hour'),
@@ -1017,13 +1018,13 @@ class LearningContent {
       L('wp_9', 'Multi-Step Stories', 'Solve problems with two steps.', 'First add, then subtract (or vice versa).', 'Two-Step', '2️⃣', activities: [
         A.mc('wp9_a1', 'Have 10 toys. Get 3 more. Give 2 away. Left?', '10+3=13, 13-2=?', ['9','10','11','12'], '11'),
         A.mc('wp9_a2', '8 cookies. Eat 2. Friend gives 3 more. Total?', '8-2=6, 6+3=?', ['7','8','9','10'], '9'),
-        A.fb('wp9_a3', '.00. Spend .50. Find .00. Have ', '5-2.5=2.5, 2.5+1=?', ['.50','.00','.50','.00'], '.50'),
+        A.fb('wp9_a3', 'Have \$5.00. Spend \$2.50. Find \$1.00. How much do you have now?', '5 - 2.50 = 2.50, then 2.50 + 1.00 = ?', ['\$2.50','\$3.00','\$3.50','\$4.00'], '\$3.50'),
         A.drag('wp9_a4', 'Steps for: 5+3-2', '', ['add 3','subtract 2','start 5'], 'start 5,add 3,subtract 2'),
       ], xp: 80),
       L('wp_10', 'Challenge Stories', 'Tricky word problems using all skills.', 'Think carefully about what the question asks.', 'Challenge', '🏆', activities: [
         A.mc('wp10_a1', '24 students in groups of 4. How many groups?', '24÷4=?', ['4','5','6','8'], '6'),
         A.mc('wp10_a2', '36 eggs, 12 per carton. How many cartons?', '36÷12=?', ['2','3','4','5'], '3'),
-        A.fb('wp10_a3', 'Share  among 4 kids =  each.', '20÷4=?', ['','','',''], ''),
+        A.fb('wp10_a3', 'Share 20 candies among 4 kids = __ each', '20 ÷ 4 = ?', ['3','4','5','6'], '5'),
         A.tap('wp10_a4', '3 km walk, stop every 500 m. How many stops?', '3000÷500=?', ['4','5','6','7'], '6'),
       ], xp: 90),
     ],
@@ -1679,7 +1680,7 @@ class LearningContent {
 
   // E8. Speaking
   static final _speakingTopic = T(
-    id: 'speaking', title: 'Speaking', description: 'Practice speaking English phrases and sentences.',
+    id: 'speaking', title: 'Speaking Comprehension & Modeling', description: 'Understand and practice modeling common spoken English phrases and sentences.',
     icon: Icons.mic, color: Colors.cyan, order: 8,
     lessons: [
       L('spk_1', 'Greetings', 'Learn hello, goodbye, and greetings.', 'Say "Hello!" when you meet someone.', 'Hello', '👋', activities: [
@@ -1881,7 +1882,7 @@ class LearningContent {
 
   // E11. Storytelling
   static final _storytellingTopic = T(
-    id: 'storytelling', title: 'Storytelling', description: 'Learn to tell stories in English.',
+    id: 'storytelling', title: 'Storytelling & Narrative Structure', description: 'Understand and practice key structure and components of English storytelling.',
     icon: Icons.theater_comedy, color: Colors.deepOrange, order: 11,
     lessons: [
       L('st_1', 'Start a Story', 'Learn how to begin a story.', '"Once upon a time..." starts many stories!', 'Start', '📖', activities: [
@@ -1949,7 +1950,7 @@ class LearningContent {
 
   // E12. Creative Writing
   static final _creativeWritingTopic = T(
-    id: 'creative_writing', title: 'Creative Writing', description: 'Use your imagination to write in English.',
+    id: 'creative_writing', title: 'Guided Sentence & Story Planning', description: 'Learn the fundamentals of structuring and planning creative sentences and stories.',
     icon: Icons.edit, color: Colors.lightGreen, order: 12,
     lessons: [
       L('cw_1', 'Write About Yourself', 'Write a simple sentence about you.', '"I am a boy. I am 7 years old."', 'About Me', '✏️', activities: [
@@ -2054,7 +2055,7 @@ class LearningContent {
         A.mc('punc6_a1', 'Which shows ownership? cats toy?', 'Add apostrophe.', ["cat's toy","cats toy","cat toy","cat toys"], "cat's toy"),
         A.mc('punc6_a2', 'Shows that something belongs to someone', 'Ownership.', ['ownership','color','size','shape'], 'ownership'),
         A.fb('punc6_a3', 'The dog__ bone (dog owns it)', "dog's", ["dog's","dogs","dog","dog'"], "dog's"),
-        A.tap('punc6_a4', 'Which has correct apostrophe?', 'Shows ownership.', ["The girl's book","The girls book","The girl book","The girls book"], "The girl's book"),
+        A.tap('punc6_a4', 'Which has correct apostrophe?', 'Shows ownership.', ["The girl's book","The girls book","The girl book","The girl books"], "The girl's book"),
       ], xp: 65),
       L('punc_7', 'Quotation Marks (" ")', 'Use quotes for what people say.', '"Hello," she said.', 'Quote', '💬', activities: [
         A.mc('punc7_a1', 'Which has quotes for speech?', '"Words" show speech.', ['"Hi!" said Tom.','Hi! said Tom.','Tom said hi.','Hi Tom.'], '"Hi!" said Tom.'),
