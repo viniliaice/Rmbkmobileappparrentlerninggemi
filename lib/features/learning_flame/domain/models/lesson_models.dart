@@ -52,9 +52,9 @@ enum AdaptiveDifficulty {
 
 /// Gameplay modes for different interactive components inside FlameGame
 enum GameplayMode {
-  dragDrop,      // Drag numbers/objects into answer slot
-  balloonPop,    // Pop floating balloons containing answers
-  tapChallenge,  // Tap the correct objects/emojis
+  dragDrop, // Drag numbers/objects into answer slot
+  balloonPop, // Pop floating balloons containing answers
+  tapChallenge, // Tap the correct objects/emojis
   matchingCards, // Memory matching pairs
   sequenceTrain, // Arrange numbers/items in sequence
 }
@@ -282,7 +282,8 @@ class LessonDefinition {
     this.activities = const [],
     // Defaults for explanations
     this.explanationTitle = 'Let\'s Learn Together!',
-    this.explanationNarrative = 'When we add things together, we join groups of objects and count them all!',
+    this.explanationNarrative =
+        'When we add things together, we join groups of objects and count them all!',
     this.explanationGroupASize = 2,
     this.explanationGroupBSize = 3,
     this.explanationItemEmoji = '🍎',

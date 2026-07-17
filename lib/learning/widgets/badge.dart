@@ -21,9 +21,13 @@ class AchievementBadgeWidget extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: unlocked ? color.withValues(alpha: 0.15) : Colors.grey.withValues(alpha: 0.1),
+        color: unlocked
+            ? color.withValues(alpha: 0.15)
+            : Colors.grey.withValues(alpha: 0.1),
         border: Border.all(
-          color: unlocked ? color.withValues(alpha: 0.5) : Colors.grey.withValues(alpha: 0.3),
+          color: unlocked
+              ? color.withValues(alpha: 0.5)
+              : Colors.grey.withValues(alpha: 0.3),
           width: 2,
         ),
       ),

@@ -16,7 +16,8 @@ void main() {
       expect(mode, GameplayMode.balloonPop);
     });
 
-    test('getBestGameplayMode maps multipleChoice to tapChallenge for English', () {
+    test('getBestGameplayMode maps multipleChoice to tapChallenge for English',
+        () {
       final mode = LearningEngineAdapter.getBestGameplayMode(
         db.ActivityType.multipleChoice,
         LessonSubject.english,
@@ -72,7 +73,8 @@ void main() {
       expect(adapted.activities.first.id, 'act_1');
     });
 
-    test('adaptLessonToDefinition converts English db LearningLesson correctly', () {
+    test('adaptLessonToDefinition converts English db LearningLesson correctly',
+        () {
       const dbLesson = db.LearningLesson(
         id: 'test_english',
         title: 'Learn Alphabet',

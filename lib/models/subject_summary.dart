@@ -92,7 +92,8 @@ class SubjectSummary {
   static List<SubjectSummary> fromMonthlyExams(List<ExamResult> exams) {
     return _fromExams(
       exams,
-      (type) => type == 'Homework' ||
+      (type) =>
+          type == 'Homework' ||
           type == 'Classwork' ||
           type == 'CA' ||
           type == 'Attendance',

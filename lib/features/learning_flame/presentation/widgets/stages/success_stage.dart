@@ -26,12 +26,14 @@ class SuccessStageWidget extends StatelessWidget {
       children: [
         Text(
           "Mission Accomplished!",
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          style:
+              theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
         Text(
           "You completed the active mini-game stage flawlessly!",
-          style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+          style:
+              theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         Center(

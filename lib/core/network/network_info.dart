@@ -18,6 +18,7 @@ class NetworkInfoImpl implements NetworkInfo {
   @override
   Stream<bool> get onConnectivityChanged =>
       connectivity.onConnectivityChanged.map(
-        (results) => !results.contains(ConnectivityResult.none) && results.isNotEmpty,
+        (results) =>
+            !results.contains(ConnectivityResult.none) && results.isNotEmpty,
       );
 }

@@ -22,11 +22,14 @@ class LessonSkin {
 
 class LearningEngineAdapter {
   /// Maps a dynamic ActivityType and Subject to the best high-fidelity interactive GameplayMode.
-  static GameplayMode getBestGameplayMode(db.ActivityType type, LessonSubject subject) {
+  static GameplayMode getBestGameplayMode(
+      db.ActivityType type, LessonSubject subject) {
     switch (type) {
       case db.ActivityType.multipleChoice:
         // Balloon pop is highly engaging for math multiple choice, English uses tap challenges
-        return subject == LessonSubject.math ? GameplayMode.balloonPop : GameplayMode.tapChallenge;
+        return subject == LessonSubject.math
+            ? GameplayMode.balloonPop
+            : GameplayMode.tapChallenge;
       case db.ActivityType.fillBlank:
         return GameplayMode.dragDrop;
       case db.ActivityType.dragOrder:
@@ -113,7 +116,8 @@ class LearningEngineAdapter {
         );
       }
 
-      final draggable = difficulty == 1 ? '🔤' : (difficulty == 2 ? '🧸' : '🐶');
+      final draggable =
+          difficulty == 1 ? '🔤' : (difficulty == 2 ? '🧸' : '🐶');
       return LessonSkin(
         backgroundTheme: 'english_city',
         draggableEmoji: draggable,
@@ -145,7 +149,9 @@ class LearningEngineAdapter {
     Color themeColor,
     db.Subject dbSubject,
   ) {
-    final subject = dbSubject == db.Subject.mathematics ? LessonSubject.math : LessonSubject.english;
+    final subject = dbSubject == db.Subject.mathematics
+        ? LessonSubject.math
+        : LessonSubject.english;
 
     final objectives = [
       LessonObjective(id: '${lesson.id}_obj', description: lesson.objective),
@@ -154,9 +160,12 @@ class LearningEngineAdapter {
     // Determine visual emojis for animations
     final defaultSkin = resolveLessonSkin(
       subject: subject,
-      type: lesson.activities.isNotEmpty ? lesson.activities.first.type : db.ActivityType.multipleChoice,
+      type: lesson.activities.isNotEmpty
+          ? lesson.activities.first.type
+          : db.ActivityType.multipleChoice,
       lessonId: lesson.id,
-      difficulty: lesson.activities.isNotEmpty ? lesson.activities.first.difficulty : 1,
+      difficulty:
+          lesson.activities.isNotEmpty ? lesson.activities.first.difficulty : 1,
     );
 
     final adaptedActivities = lesson.activities.map((act) {
@@ -188,10 +197,12 @@ class LearningEngineAdapter {
       subtitle: lesson.objective,
       description: lesson.explanation,
       subject: subject,
-      difficultyRating: lesson.activities.isNotEmpty ? lesson.activities.first.difficulty : 1,
+      difficultyRating:
+          lesson.activities.isNotEmpty ? lesson.activities.first.difficulty : 1,
       estimatedMinutes: 6,
       defaultXpReward: lesson.xpReward,
-      badgeLabel: lesson.badgeName.isNotEmpty ? lesson.badgeName : 'Lesson Champion',
+      badgeLabel:
+          lesson.badgeName.isNotEmpty ? lesson.badgeName : 'Lesson Champion',
       themePrimaryColor: themeColor,
       themeSecondaryColor: themeColor.withValues(alpha: 0.6),
       idleLottieAsset: 'assets/lottie/math_buddy_idle.json',
@@ -228,7 +239,8 @@ class GenericActivityLessonConfig implements LessonConfig {
   });
 
   @override
-  String get lessonType => dbSubject == db.Subject.mathematics ? 'mathematics' : 'english';
+  String get lessonType =>
+      dbSubject == db.Subject.mathematics ? 'mathematics' : 'english';
 
   @override
   LessonQuestion generateNextQuestion({
@@ -243,9 +255,11 @@ class GenericActivityLessonConfig implements LessonConfig {
             : 1;
 
     // Filter activities by adaptive difficulty if any exist
-    var filtered = lesson.activities.where((act) => act.difficulty == targetDiff).toList();
+    var filtered =
+        lesson.activities.where((act) => act.difficulty == targetDiff).toList();
     if (filtered.isEmpty) {
-      filtered = lesson.activities; // fallback to all if none match difficulty exactly
+      filtered =
+          lesson.activities; // fallback to all if none match difficulty exactly
     }
 
     if (filtered.isEmpty) {
@@ -264,10 +278,13 @@ class GenericActivityLessonConfig implements LessonConfig {
     // Sequentially or pseudo-randomly pick based on score
     final index = (currentScore ~/ 10) % filtered.length;
     final act = filtered[index];
-    final subject = dbSubject == db.Subject.mathematics ? LessonSubject.math : LessonSubject.english;
+    final subject = dbSubject == db.Subject.mathematics
+        ? LessonSubject.math
+        : LessonSubject.english;
 
     // Check if spelling topic is active or learner production is required
-    final isSpelling = lesson.topic == 'spelling' || lesson.isLearnerProductionRequired;
+    final isSpelling =
+        lesson.topic == 'spelling' || lesson.isLearnerProductionRequired;
 
     if (isSpelling) {
       // Dynamically convert simple recognition choice to an active letter sequence construction task
@@ -302,6 +319,7 @@ class GenericActivityLessonConfig implements LessonConfig {
 
   @override
   bool isAnswerCorrect(LessonQuestion question, String chosenAnswer) {
-    return question.correctAnswer.trim().toLowerCase() == chosenAnswer.trim().toLowerCase();
+    return question.correctAnswer.trim().toLowerCase() ==
+        chosenAnswer.trim().toLowerCase();
   }
 }

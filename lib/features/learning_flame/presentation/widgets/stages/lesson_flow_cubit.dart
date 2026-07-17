@@ -41,8 +41,9 @@ class LessonFlowState {
 
   LessonStage get currentStage => activeStages[currentStageIndex];
 
-  double get independentAccuracy =>
-      independentAttempts > 0 ? independentCorrectAnswers / independentAttempts : 0.0;
+  double get independentAccuracy => independentAttempts > 0
+      ? independentCorrectAnswers / independentAttempts
+      : 0.0;
 
   LessonFlowState copyWith({
     int? currentStageIndex,
@@ -73,11 +74,13 @@ class LessonFlowState {
       correctAnswers: correctAnswers ?? this.correctAnswers,
       mistakes: mistakes ?? this.mistakes,
       bestStreak: bestStreak ?? this.bestStreak,
-      currentQuestion: currentQuestion != null ? currentQuestion() : this.currentQuestion,
+      currentQuestion:
+          currentQuestion != null ? currentQuestion() : this.currentQuestion,
       happy: happy ?? this.happy,
       success: success ?? this.success,
       activeHint: activeHint != null ? activeHint() : this.activeHint,
-      independentCorrectAnswers: independentCorrectAnswers ?? this.independentCorrectAnswers,
+      independentCorrectAnswers:
+          independentCorrectAnswers ?? this.independentCorrectAnswers,
       independentAttempts: independentAttempts ?? this.independentAttempts,
     );
   }
@@ -148,7 +151,8 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
         _triggerVoicePrompt("Hi! Let's explore this subject together!");
         break;
       case LessonStage.learningObjective:
-        _triggerVoicePrompt("Today, our learning objective is: ${definition.subtitle}.");
+        _triggerVoicePrompt(
+            "Today, our learning objective is: ${definition.subtitle}.");
         break;
       case LessonStage.guidedPractice:
         _triggerVoicePrompt("Now, let's practice what we learned together.");
@@ -157,16 +161,19 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
         _triggerVoicePrompt("Time for the interactive game challenge!");
         break;
       case LessonStage.challengeMode:
-        _triggerVoicePrompt("Unleash the power! Get ready for the challenge mode.");
+        _triggerVoicePrompt(
+            "Unleash the power! Get ready for the challenge mode.");
         break;
       case LessonStage.successAnimation:
         _triggerVoicePrompt("Perfect! You solved the challenge successfully.");
         break;
       case LessonStage.rewards:
-        _triggerVoicePrompt("Hooray! Look at all the amazing badges and coins you earned.");
+        _triggerVoicePrompt(
+            "Hooray! Look at all the amazing badges and coins you earned.");
         break;
       case LessonStage.summary:
-        _triggerVoicePrompt("Fantastic work today. Let's look at your educational stats.");
+        _triggerVoicePrompt(
+            "Fantastic work today. Let's look at your educational stats.");
         break;
       default:
         break;
@@ -200,11 +207,13 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
   void handleCorrect() {
     final nextCorrect = state.correctAnswers + 1;
     final nextStreak = state.streak + 1;
-    final nextBest = nextStreak > state.bestStreak ? nextStreak : state.bestStreak;
+    final nextBest =
+        nextStreak > state.bestStreak ? nextStreak : state.bestStreak;
     final nextConsecutiveCorrect = state.consecutiveCorrect + 1;
 
-    final isIndependent = state.currentStage == LessonStage.interactiveMiniGame ||
-        state.currentStage == LessonStage.challengeMode;
+    final isIndependent =
+        state.currentStage == LessonStage.interactiveMiniGame ||
+            state.currentStage == LessonStage.challengeMode;
 
     emit(state.copyWith(
       correctAnswers: nextCorrect,
@@ -224,9 +233,11 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
     _adjustDifficultyAdaptively();
 
     // Guided Practice is single question, Mini-Game requires 3 correct, Challenge requires 5 correct
-    if (state.currentStage == LessonStage.interactiveMiniGame && state.correctAnswers >= 3) {
+    if (state.currentStage == LessonStage.interactiveMiniGame &&
+        state.correctAnswers >= 3) {
       progressToNextStage();
-    } else if (state.currentStage == LessonStage.challengeMode && state.correctAnswers >= 5) {
+    } else if (state.currentStage == LessonStage.challengeMode &&
+        state.correctAnswers >= 5) {
       progressToNextStage();
     }
 
@@ -239,8 +250,9 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
 
   void handleWrong() {
     final nextConsecutiveMistakes = state.consecutiveMistakes + 1;
-    final isIndependent = state.currentStage == LessonStage.interactiveMiniGame ||
-        state.currentStage == LessonStage.challengeMode;
+    final isIndependent =
+        state.currentStage == LessonStage.interactiveMiniGame ||
+            state.currentStage == LessonStage.challengeMode;
 
     emit(state.copyWith(
       streak: 0,
@@ -262,7 +274,8 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
           difficulty: AdaptiveDifficulty.medium,
           consecutiveCorrect: 0,
         ));
-        _triggerVoicePrompt("Incredible progress! Advancing to Medium difficulty.");
+        _triggerVoicePrompt(
+            "Incredible progress! Advancing to Medium difficulty.");
       } else if (state.difficulty == AdaptiveDifficulty.medium) {
         emit(state.copyWith(
           difficulty: AdaptiveDifficulty.hard,
@@ -278,13 +291,15 @@ class LessonFlowCubit extends Cubit<LessonFlowState> {
           difficulty: AdaptiveDifficulty.medium,
           consecutiveMistakes: 0,
         ));
-        _triggerVoicePrompt("Taking a breather. Readjusting back to Medium difficulty.");
+        _triggerVoicePrompt(
+            "Taking a breather. Readjusting back to Medium difficulty.");
       } else if (state.difficulty == AdaptiveDifficulty.medium) {
         emit(state.copyWith(
           difficulty: AdaptiveDifficulty.easy,
           consecutiveMistakes: 0,
         ));
-        _triggerVoicePrompt("Let's review the basics. Readjusting back to Easy difficulty.");
+        _triggerVoicePrompt(
+            "Let's review the basics. Readjusting back to Easy difficulty.");
       }
     }
   }

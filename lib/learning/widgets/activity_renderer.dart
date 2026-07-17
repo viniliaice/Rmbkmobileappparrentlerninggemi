@@ -3,6 +3,8 @@ import '../models/lesson.dart';
 import '../models/activity.dart';
 import '../models/vocab_word.dart';
 import 'pronounce_button.dart';
+import 'drag_order_list.dart';
+import 'number_line_painter.dart';
 
 class ActivityRenderer extends StatefulWidget {
   final LearningActivity activity;
@@ -110,8 +112,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                 Expanded(
                   child: Text(widget.activity.hint,
                       style: theme.textTheme.bodySmall?.copyWith(
-                    color: Colors.amber.shade900,
-                  )),
+                        color: Colors.amber.shade900,
+                      )),
                 ),
               ],
             ),
@@ -134,7 +136,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.3)),
+        border: Border.all(
+            color: colorScheme.outlineVariant.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,23 +146,25 @@ class _ActivityRendererState extends State<ActivityRenderer> {
             children: [
               Icon(Icons.help_outline, color: colorScheme.primary, size: 20),
               const SizedBox(width: 8),
-              Text('Question', style: theme.textTheme.labelMedium?.copyWith(
-                color: colorScheme.primary,
-                fontWeight: FontWeight.w600,
-              )),
+              Text('Question',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.w600,
+                  )),
               const Spacer(),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: _difficultyColor(widget.activity.difficulty).withValues(alpha: 0.15),
+                  color: _difficultyColor(widget.activity.difficulty)
+                      .withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text('Lv.${widget.activity.difficulty}',
                     style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: _difficultyColor(widget.activity.difficulty),
-                )),
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: _difficultyColor(widget.activity.difficulty),
+                    )),
               ),
             ],
           ),
@@ -170,9 +175,9 @@ class _ActivityRendererState extends State<ActivityRenderer> {
               Expanded(
                 child: Text(widget.activity.question,
                     style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1.5,
-                )),
+                      fontWeight: FontWeight.w600,
+                      height: 1.5,
+                    )),
               ),
               if (widget.showTts)
                 Padding(
@@ -219,12 +224,12 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                   children: [
                     Text(item.word,
                         style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    )),
+                          fontWeight: FontWeight.w600,
+                        )),
                     Text(item.definition,
                         style: theme.textTheme.labelSmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    )),
+                          color: colorScheme.onSurfaceVariant,
+                        )),
                   ],
                 ),
                 const SizedBox(width: 4),
@@ -270,7 +275,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
               child: OutlinedButton(
                 onPressed: _isCorrect == null ? () => _submitAnswer(opt) : null,
                 style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
                   ),
@@ -291,12 +297,14 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                 child: Row(
                   children: [
                     if (isRight)
-                      const Icon(Icons.check_circle, color: Colors.green, size: 22)
+                      const Icon(Icons.check_circle,
+                          color: Colors.green, size: 22)
                     else if (isWrong)
                       const Icon(Icons.cancel, color: Colors.red, size: 22)
                     else
                       Container(
-                        width: 22, height: 22,
+                        width: 22,
+                        height: 22,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(color: colorScheme.outlineVariant),
@@ -304,19 +312,25 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                       ),
                     const SizedBox(width: 14),
                     Expanded(
-                      child: Text(opt, style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                      )),
+                      child: Text(opt,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontWeight: isSelected
+                                ? FontWeight.w600
+                                : FontWeight.normal,
+                          )),
                     ),
-                    if (_isCorrect == false && opt == widget.activity.correctAnswer)
+                    if (_isCorrect == false &&
+                        opt == widget.activity.correctAnswer)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
                           color: Colors.green.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text('Correct answer',
-                            style: TextStyle(fontSize: 11, color: Colors.green.shade700)),
+                            style: TextStyle(
+                                fontSize: 11, color: Colors.green.shade700)),
                       ),
                   ],
                 ),
@@ -350,7 +364,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                   ? Colors.green.withValues(alpha: 0.15)
                   : isWrong
                       ? Colors.red.withValues(alpha: 0.15)
-                      : colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                      : colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: isRight
@@ -364,17 +379,19 @@ class _ActivityRendererState extends State<ActivityRenderer> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(opt, style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                )),
-                      if (_isCorrect == false && opt == widget.activity.correctAnswer)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Text('Correct ✓', style: TextStyle(
+                Text(opt,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    )),
+                if (_isCorrect == false && opt == widget.activity.correctAnswer)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text('Correct ✓',
+                        style: TextStyle(
                           color: Colors.green.shade700,
                           fontWeight: FontWeight.bold,
                         )),
-                      ),
+                  ),
               ],
             ),
           ),
@@ -443,7 +460,7 @@ class _ActivityRendererState extends State<ActivityRenderer> {
     return Column(
       children: [
         if (_isCorrect == null) ...[
-          _DragOrderList(
+          DragOrderList(
             items: List.of(widget.activity.options),
             onSubmitted: (ordered) {
               final joined = ordered.join(',');
@@ -479,8 +496,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                       if (!_isCorrect!)
                         Text('Correct order: ${widget.activity.correctAnswer}',
                             style: theme.textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        )),
+                              color: colorScheme.onSurfaceVariant,
+                            )),
                     ],
                   ),
                 ),
@@ -504,9 +521,9 @@ class _ActivityRendererState extends State<ActivityRenderer> {
             children: [
               Text('Tap each item to count',
                   style: theme.textTheme.labelMedium?.copyWith(
-                color: colorScheme.primary,
-                fontWeight: FontWeight.w600,
-              )),
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.w600,
+                  )),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 12,
@@ -556,21 +573,22 @@ class _ActivityRendererState extends State<ActivityRenderer> {
               ),
               const SizedBox(height: 16),
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+                  color: colorScheme.surfaceContainerHighest
+                      .withValues(alpha: 0.4),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.calculate,
-                        size: 20, color: colorScheme.primary),
+                    Icon(Icons.calculate, size: 20, color: colorScheme.primary),
                     const SizedBox(width: 8),
                     Text('Counted: $_currentCount',
                         style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    )),
+                          fontWeight: FontWeight.bold,
+                        )),
                   ],
                 ),
               ),
@@ -609,16 +627,16 @@ class _ActivityRendererState extends State<ActivityRenderer> {
               return GestureDetector(
                 onTapDown: _isCorrect == null
                     ? (details) {
-                        final value = ((details.localPosition.dx /
-                                    constraints.maxWidth) *
-                                20)
-                            .round();
+                        final value =
+                            ((details.localPosition.dx / constraints.maxWidth) *
+                                    20)
+                                .round();
                         _submitAnswer(value.toString());
                       }
                     : null,
                 child: CustomPaint(
                   size: Size(constraints.maxWidth, 60),
-                  painter: _NumberLinePainter(
+                  painter: NumberLinePainter(
                     selectedValue: _selectedAnswer != null
                         ? int.tryParse(_selectedAnswer!)
                         : null,
@@ -633,15 +651,15 @@ class _ActivityRendererState extends State<ActivityRenderer> {
           const SizedBox(height: 8),
           Text('Tap on the number line',
               style: theme.textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-          )),
+                color: colorScheme.onSurfaceVariant,
+              )),
           if (_selectedAnswer != null && _isCorrect == null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text('You tapped: $_selectedAnswer',
                   style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              )),
+                    fontWeight: FontWeight.w600,
+                  )),
             ),
         ] else
           Container(
@@ -720,8 +738,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                           child: Text(item,
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          )),
+                                fontWeight: FontWeight.w600,
+                              )),
                         ),
                       );
                     }).toList(),
@@ -743,8 +761,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                             padding: const EdgeInsets.symmetric(
                                 vertical: 14, horizontal: 12),
                             decoration: BoxDecoration(
-                            color: colorScheme.secondaryContainer
-                                .withValues(alpha: 0.5),
+                              color: colorScheme.secondaryContainer
+                                  .withValues(alpha: 0.5),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
                                 color: colorScheme.outlineVariant
@@ -764,8 +782,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
             ),
             Text('Tap a left item, then tap its match on the right',
                 style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            )),
+                  color: colorScheme.onSurfaceVariant,
+                )),
           ],
         );
       });
@@ -786,7 +804,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
           const SizedBox(width: 12),
           Text(
             _isCorrect! ? 'Perfect match!' : 'Try again next time!',
-            style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -824,9 +843,8 @@ class _ActivityRendererState extends State<ActivityRenderer> {
                       ? 'Not quite. ${widget.activity.hint}'
                       : 'Not quite. The correct answer was: ${widget.activity.correctAnswer}',
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: _isCorrect!
-                    ? Colors.green.shade800
-                    : Colors.red.shade800,
+                color:
+                    _isCorrect! ? Colors.green.shade800 : Colors.red.shade800,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -841,165 +859,4 @@ class _ActivityRendererState extends State<ActivityRenderer> {
     if (level <= 2) return Colors.orange;
     return Colors.red;
   }
-}
-
-class _DragOrderList extends StatefulWidget {
-  final List<String> items;
-  final ValueChanged<List<String>> onSubmitted;
-
-  const _DragOrderList({required this.items, required this.onSubmitted});
-
-  @override
-  State<_DragOrderList> createState() => _DragOrderListState();
-}
-
-class _DragOrderListState extends State<_DragOrderList> {
-  late List<String> _items;
-
-  @override
-  void initState() {
-    super.initState();
-    _items = List.of(widget.items)..shuffle();
-  }
-
-  void _onReorder(int oldIndex, int newIndex) {
-    setState(() {
-      final item = _items.removeAt(oldIndex);
-      _items.insert(newIndex, item);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      children: [
-        ReorderableListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: _items.length,
-          onReorder: _onReorder,
-          proxyDecorator: (child, index, animation) => Material(
-            elevation: 4,
-            borderRadius: BorderRadius.circular(12),
-            child: child,
-          ),
-          itemBuilder: (context, index) {
-            return Padding(
-              key: ValueKey(_items[index]),
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
-                  ),
-                ),
-                child: Row(
-                  children: [
-                    ReorderableDragStartListener(
-                      index: index,
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: Icon(Icons.drag_handle, color: theme.colorScheme.onSurfaceVariant),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text('${index + 1}.', style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.primary,
-                    )),
-                    const SizedBox(width: 8),
-                    Text(_items[index], style: theme.textTheme.bodyLarge),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 12),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.tonalIcon(
-            onPressed: () => widget.onSubmitted(_items),
-            icon: const Icon(Icons.check),
-            label: const Text('Check Order'),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _NumberLinePainter extends CustomPainter {
-  final int? selectedValue;
-  final int? correctValue;
-  final bool? isCorrect;
-  final Color primaryColor;
-
-  _NumberLinePainter({
-    this.selectedValue,
-    this.correctValue,
-    this.isCorrect,
-    required this.primaryColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = primaryColor.withValues(alpha: 0.3)
-      ..strokeWidth = 2;
-
-    final y = size.height / 2;
-    final left = 20.0;
-    final right = size.width - 20;
-
-    canvas.drawLine(Offset(left, y), Offset(right, y), paint);
-
-    for (int i = 0; i <= 20; i++) {
-      final x = left + (right - left) * (i / 20);
-      final isMain = i % 5 == 0;
-      final tickHeight = isMain ? 12.0 : 6.0;
-      canvas.drawLine(
-        Offset(x, y - tickHeight / 2),
-        Offset(x, y + tickHeight / 2),
-        paint,
-      );
-    }
-
-    final textPainter = TextPainter(textDirection: TextDirection.ltr);
-    for (int i = 0; i <= 20; i += 5) {
-      final x = left + (right - left) * (i / 20);
-      textPainter.text = TextSpan(
-        text: '$i',
-        style: TextStyle(color: Colors.grey, fontSize: 10),
-      );
-      textPainter.layout();
-      textPainter.paint(canvas, Offset(x - textPainter.width / 2, y + 12));
-    }
-
-    if (selectedValue != null) {
-      final x = left + (right - left) * (selectedValue! / 20);
-      final color = isCorrect == true ? Colors.green : isCorrect == false ? Colors.red : primaryColor;
-      canvas.drawCircle(
-        Offset(x, y),
-        10,
-        Paint()..color = color..style = PaintingStyle.fill,
-      );
-      canvas.drawCircle(
-        Offset(x, y),
-        10,
-        Paint()
-          ..color = color.withValues(alpha: 0.3)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 4,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _NumberLinePainter old) =>
-      old.selectedValue != selectedValue || old.isCorrect != isCorrect;
 }

@@ -10,8 +10,8 @@ import '../../widgets/responsive.dart';
 import 'subject_screen.dart';
 import 'achievements_screen.dart';
 import 'progress_screen.dart';
-import '../../features/learning/presentation/widgets/animated_lesson_card.dart' as rive_lesson;
-import '../../features/learning_flame/presentation/widgets/animated_lesson_card.dart' as flame_lesson;
+import '../../features/learning_flame/presentation/widgets/animated_lesson_card.dart'
+    as flame_lesson;
 import '../../features/learning_flame/domain/models/lesson_models.dart';
 import '../../features/learning_flame/domain/models/addition_lesson_config.dart';
 
@@ -62,8 +62,8 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                     const SizedBox(width: 4),
                     Text('Interactive Learning',
                         style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    )),
+                          fontWeight: FontWeight.bold,
+                        )),
                     const Spacer(),
                     Container(
                       decoration: BoxDecoration(
@@ -102,8 +102,7 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                 child: Consumer<StudentProvider>(
                   builder: (context, sp, _) {
                     if (sp.loadingChildren) {
-                      return const Center(
-                          child: CircularProgressIndicator());
+                      return const Center(child: CircularProgressIndicator());
                     }
                     if (sp.children.isEmpty) {
                       return Center(
@@ -111,8 +110,7 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(Icons.child_care_outlined,
-                                size: 64,
-                                color: colorScheme.onSurfaceVariant),
+                                size: 64, color: colorScheme.onSurfaceVariant),
                             const SizedBox(height: 16),
                             Text('No children linked to your account'),
                           ],
@@ -132,7 +130,8 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                                 Container(
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
-                                    color: colorScheme.primary.withValues(alpha: 0.12),
+                                    color: colorScheme.primary
+                                        .withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(14),
                                   ),
                                   child: Icon(Icons.auto_awesome,
@@ -141,17 +140,19 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text('Interactive Learning',
                                           style: theme.textTheme.titleMedium
                                               ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      )),
+                                            fontWeight: FontWeight.bold,
+                                          )),
                                       Text('Learn by doing!',
-                                          style: theme.textTheme.bodySmall?.copyWith(
-                                        color: colorScheme.onSurfaceVariant,
-                                      )),
+                                          style: theme.textTheme.bodySmall
+                                              ?.copyWith(
+                                            color: colorScheme.onSurfaceVariant,
+                                          )),
                                     ],
                                   ),
                                 ),
@@ -159,15 +160,13 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                             ),
                           ),
                           const SizedBox(height: 16),
-                          // --- Interactive Beta Cards ---
-                          _BetaLessonCard(),
-                          const SizedBox(height: 12),
+                          // --- Interactive Beta Card ---
                           _FlameBetaLessonCard(),
                           const SizedBox(height: 24),
                           Text('Choose a Child',
                               style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          )),
+                                fontWeight: FontWeight.w700,
+                              )),
                           const SizedBox(height: 14),
                           ...sp.children.map((student) => StudentCard(
                                 student: student,
@@ -185,117 +184,6 @@ class _LearningHubScreenState extends State<LearningHubScreen> {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Interactive Beta – Rive-powered Addition Lesson Card
-/// Tap "Try Beta" to open the full-screen interactive lesson.
-class _BetaLessonCard extends StatelessWidget {
-  const _BetaLessonCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      color: cs.tertiaryContainer.withValues(alpha: 0.55),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: cs.tertiary.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(Icons.science_rounded, color: cs.tertiary, size: 26),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text('Interactive Beta',
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              )),
-                      const SizedBox(width: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: cs.tertiary,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: const Text('RIVE',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.3,
-                            )),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text('Addition Lesson Card – 60fps',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: cs.onSurfaceVariant,
-                          )),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            FilledButton.tonalIcon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const _RiveLessonPage(),
-                ),
-              ),
-              icon: const Icon(Icons.play_arrow_rounded, size: 20),
-              label: const Text('Try Beta'),
-              style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                textStyle: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _RiveLessonPage extends StatelessWidget {
-  const _RiveLessonPage();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Addition – Rive Beta'),
-      ),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Center(
-            child: rive_lesson.AnimatedLessonCard(
-              onStart: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Rive Addition Lesson started! 🎉'),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              },
-            ),
           ),
         ),
       ),
@@ -324,7 +212,8 @@ class _FlameBetaLessonCard extends StatelessWidget {
                 color: cs.secondary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Icon(Icons.local_fire_department_rounded, color: cs.secondary, size: 26),
+              child: Icon(Icons.local_fire_department_rounded,
+                  color: cs.secondary, size: 26),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -334,22 +223,33 @@ class _FlameBetaLessonCard extends StatelessWidget {
                   Row(
                     children: [
                       Text('Interactive Beta',
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w800)),
                       const SizedBox(width: 6),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
                           color: const Color(0xFFFF6D00),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: const Text('FLAME',
-                            style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800, letterSpacing: 0.3)),
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.3)),
                       ),
                     ],
                   ),
                   const SizedBox(height: 2),
                   Text('Addition – Lottie + Flame • drag & drop',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodySmall
+                          ?.copyWith(color: cs.onSurfaceVariant)),
                 ],
               ),
             ),
@@ -363,7 +263,8 @@ class _FlameBetaLessonCard extends StatelessWidget {
               style: FilledButton.styleFrom(
                 backgroundColor: cs.secondaryContainer,
                 foregroundColor: cs.onSecondaryContainer,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 textStyle: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -391,7 +292,8 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
         id: 'addition_adventure',
         title: 'Addition Adventure',
         subtitle: 'Drag & Drop – Flame & Lottie Powered',
-        description: 'Solve fun addition equations by dragging floating bubbles into the dotted answer target.',
+        description:
+            'Solve fun addition equations by dragging floating bubbles into the dotted answer target.',
         subject: LessonSubject.math,
         difficultyRating: 1,
         estimatedMinutes: 8,
@@ -406,7 +308,8 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
         id: 'subtraction_showdown',
         title: 'Subtraction Showdown',
         subtitle: 'Take Away Challenge',
-        description: 'Solve subtraction problems adaptively. Drag correct numbers to count down and win!',
+        description:
+            'Solve subtraction problems adaptively. Drag correct numbers to count down and win!',
         subject: LessonSubject.math,
         difficultyRating: 2,
         estimatedMinutes: 10,
@@ -444,7 +347,8 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
                 onStart: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Started ${_selectedDefinition!.title}! 🔥'),
+                      content:
+                          Text('Started ${_selectedDefinition!.title}! 🔥'),
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
@@ -468,20 +372,24 @@ class _FlameLessonPageState extends State<_FlameLessonPage> {
 
           return Card(
             margin: const EdgeInsets.only(bottom: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             child: ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
               leading: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: def.themePrimaryColor.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(Icons.star_rounded, color: def.themePrimaryColor, size: 28),
+                child: Icon(Icons.star_rounded,
+                    color: def.themePrimaryColor, size: 28),
               ),
               title: Text(
                 def.title,
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4.0),

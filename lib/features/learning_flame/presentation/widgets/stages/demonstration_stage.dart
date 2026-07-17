@@ -14,7 +14,8 @@ class DemonstrationStageWidget extends StatefulWidget {
   });
 
   @override
-  State<DemonstrationStageWidget> createState() => _DemonstrationStageWidgetState();
+  State<DemonstrationStageWidget> createState() =>
+      _DemonstrationStageWidgetState();
 }
 
 class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
@@ -31,7 +32,8 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
     final cs = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
     final emoji = widget.definition.explanationItemEmoji;
-    final totalCount = widget.definition.explanationGroupASize + widget.definition.explanationGroupBSize;
+    final totalCount = widget.definition.explanationGroupASize +
+        widget.definition.explanationGroupBSize;
 
     return Column(
       key: const ValueKey('stage_demonstration'),
@@ -40,12 +42,14 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
       children: [
         Text(
           "Hands-On Counting!",
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          style:
+              theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
         Text(
           "Tap each floating object one-by-one to count them into the basket. Progress: $_demoTapCount / $totalCount",
-          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+          style:
+              theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
 
@@ -58,7 +62,8 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
             decoration: BoxDecoration(
               color: isDark ? const Color(0xFF1B1B2A) : const Color(0xFFF3F5FC),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.5)),
+              border:
+                  Border.all(color: cs.outlineVariant.withValues(alpha: 0.5)),
             ),
             alignment: Alignment.center,
             child: FittedBox(
@@ -76,7 +81,8 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
                         onTap: isTapped
                             ? null
                             : () {
-                                InteractiveLessonAudioManager.instance.playSystemSound('correct');
+                                InteractiveLessonAudioManager.instance
+                                    .playSystemSound('correct');
                                 setState(() {
                                   _demoTappedItems[index] = true;
                                   _demoTapCount++;
@@ -91,7 +97,8 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
                                 };
                                 _triggerVoicePrompt(tapText);
                                 if (_demoTapCount == totalCount) {
-                                  _triggerVoicePrompt("Brilliant job! All objects counted. You are ready for practice!");
+                                  _triggerVoicePrompt(
+                                      "Brilliant job! All objects counted. You are ready for practice!");
                                 }
                               },
                         child: Opacity(
@@ -99,22 +106,29 @@ class _DemonstrationStageWidgetState extends State<DemonstrationStageWidget> {
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 300),
                             curve: Curves.elasticOut,
-                            transform: Matrix4.diagonal3Values(isTapped ? 0.85 : 1.15, isTapped ? 0.85 : 1.15, 1.0),
+                            transform: Matrix4.diagonal3Values(
+                                isTapped ? 0.85 : 1.15,
+                                isTapped ? 0.85 : 1.15,
+                                1.0),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: isTapped ? Colors.transparent : cs.surfaceContainerHigh,
+                              color: isTapped
+                                  ? Colors.transparent
+                                  : cs.surfaceContainerHigh,
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: isTapped
                                   ? []
                                   : [
                                       BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.08),
+                                        color: Colors.black
+                                            .withValues(alpha: 0.08),
                                         blurRadius: 6,
                                         offset: const Offset(0, 3),
                                       )
                                     ],
                             ),
-                            child: Text(emoji, style: const TextStyle(fontSize: 34)),
+                            child: Text(emoji,
+                                style: const TextStyle(fontSize: 34)),
                           ),
                         ),
                       ),

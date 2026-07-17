@@ -17,21 +17,31 @@ enum EducationalAssetCategory {
 /// Centralized Animation and Asset Manager for the Lottie + Flame educational framework.
 /// Caches assets, prevents duplication, and provides high-fidelity, compilable fallbacks.
 class InteractiveLessonAnimationManager {
-  static final InteractiveLessonAnimationManager instance = InteractiveLessonAnimationManager._();
+  static final InteractiveLessonAnimationManager instance =
+      InteractiveLessonAnimationManager._();
   InteractiveLessonAnimationManager._();
 
   /// Centralized mapping of Lottie asset paths for each educational category.
   final Map<EducationalAssetCategory, String> _lottiePaths = {
-    EducationalAssetCategory.teacherCharacter: 'assets/lottie/math_buddy_idle.json',
-    EducationalAssetCategory.studentCharacter: 'assets/lottie/math_buddy_idle.json',
-    EducationalAssetCategory.openBookReading: 'assets/lottie/math_buddy_idle.json',
+    EducationalAssetCategory.teacherCharacter:
+        'assets/lottie/math_buddy_idle.json',
+    EducationalAssetCategory.studentCharacter:
+        'assets/lottie/math_buddy_idle.json',
+    EducationalAssetCategory.openBookReading:
+        'assets/lottie/math_buddy_idle.json',
     EducationalAssetCategory.mathLearning: 'assets/lottie/math_buddy_idle.json',
-    EducationalAssetCategory.writingPencil: 'assets/lottie/math_buddy_idle.json',
-    EducationalAssetCategory.celebration: 'assets/lottie/math_buddy_celebrate.json',
-    EducationalAssetCategory.confetti: 'assets/lottie/math_buddy_celebrate.json',
-    EducationalAssetCategory.starReward: 'assets/lottie/math_buddy_celebrate.json',
-    EducationalAssetCategory.classroomScene: 'assets/lottie/math_buddy_idle.json',
-    EducationalAssetCategory.hintThinkingCharacter: 'assets/lottie/math_buddy_idle.json',
+    EducationalAssetCategory.writingPencil:
+        'assets/lottie/math_buddy_idle.json',
+    EducationalAssetCategory.celebration:
+        'assets/lottie/math_buddy_celebrate.json',
+    EducationalAssetCategory.confetti:
+        'assets/lottie/math_buddy_celebrate.json',
+    EducationalAssetCategory.starReward:
+        'assets/lottie/math_buddy_celebrate.json',
+    EducationalAssetCategory.classroomScene:
+        'assets/lottie/math_buddy_idle.json',
+    EducationalAssetCategory.hintThinkingCharacter:
+        'assets/lottie/math_buddy_idle.json',
   };
 
   /// Returns the registered Lottie file path for a specific category.
@@ -46,7 +56,8 @@ class InteractiveLessonAnimationManager {
 
   /// Renders a beautiful high-fidelity custom painted vector fallback widget
   /// for any category if we want to skin them distinctly.
-  Widget buildThematicWidget(EducationalAssetCategory category, {double size = 120, Color? color}) {
+  Widget buildThematicWidget(EducationalAssetCategory category,
+      {double size = 120, Color? color}) {
     final defaultColor = color ?? const Color(0xFFFF6D00);
     return SizedBox(
       width: size,
@@ -63,7 +74,8 @@ class InteractiveLessonAnimationManager {
 
   IconData _getThematicIcon(EducationalAssetCategory category) {
     return switch (category) {
-      EducationalAssetCategory.teacherCharacter => Icons.face_retouching_natural_rounded,
+      EducationalAssetCategory.teacherCharacter =>
+        Icons.face_retouching_natural_rounded,
       EducationalAssetCategory.studentCharacter => Icons.child_care_rounded,
       EducationalAssetCategory.openBookReading => Icons.menu_book_rounded,
       EducationalAssetCategory.mathLearning => Icons.calculate_rounded,
@@ -72,7 +84,8 @@ class InteractiveLessonAnimationManager {
       EducationalAssetCategory.confetti => Icons.grain_rounded,
       EducationalAssetCategory.starReward => Icons.star_rounded,
       EducationalAssetCategory.classroomScene => Icons.holiday_village_rounded,
-      EducationalAssetCategory.hintThinkingCharacter => Icons.lightbulb_outline_rounded,
+      EducationalAssetCategory.hintThinkingCharacter =>
+        Icons.lightbulb_outline_rounded,
     };
   }
 }

@@ -55,7 +55,8 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
     final isDark = theme.brightness == Brightness.dark;
 
     // Reset audio played flag when a new question is loaded
-    if (widget.currentQuestion != null && widget.currentQuestion!.id != _lastQuestionId) {
+    if (widget.currentQuestion != null &&
+        widget.currentQuestion!.id != _lastQuestionId) {
       _audioPlayed = false;
       _lastQuestionId = widget.currentQuestion!.id;
     }
@@ -64,7 +65,11 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
       subject: widget.definition.subject,
       type: widget.definition.activities.isNotEmpty
           ? widget.definition.activities.first.questions.isNotEmpty
-              ? widget.definition.activities.first.questions.first.gameplayMode == GameplayMode.dragDrop ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+              ? widget.definition.activities.first.questions.first
+                          .gameplayMode ==
+                      GameplayMode.dragDrop
+                  ? db.ActivityType.fillBlank
+                  : db.ActivityType.multipleChoice
               : db.ActivityType.multipleChoice
           : db.ActivityType.multipleChoice,
       lessonId: widget.definition.id,
@@ -77,7 +82,8 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
             : GameplayMode.balloonPop
         : GameplayMode.balloonPop;
 
-    final isListeningComprehension = widget.definition.topicId == 'listening' || widget.definition.isTtsRequired;
+    final isListeningComprehension = widget.definition.topicId == 'listening' ||
+        widget.definition.isTtsRequired;
 
     Widget questionDisplay;
     Widget gameDisplay;
@@ -96,7 +102,8 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
         child: InkWell(
           onTap: () {
             InteractiveLessonAudioManager.instance.playSystemSound('correct');
-            InteractiveLessonAudioManager.instance.speakNarration(widget.currentQuestion!.prompt);
+            InteractiveLessonAudioManager.instance
+                .speakNarration(widget.currentQuestion!.prompt);
             setState(() {
               _audioPlayed = true;
             });
@@ -131,11 +138,13 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.headphones_rounded, color: cs.onSurfaceVariant.withValues(alpha: 0.4), size: 48),
+              Icon(Icons.headphones_rounded,
+                  color: cs.onSurfaceVariant.withValues(alpha: 0.4), size: 48),
               const SizedBox(height: 12),
               Text(
                 "Hear the audio prompt first!",
-                style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ],
           ),
@@ -207,11 +216,13 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
                 children: [
                   Text(
                     widget.definition.title,
-                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   Text(
                     'Score: ${widget.score}  •  Streak: ${widget.streak}  •  (${widget.correctAnswers}/5 correct)',
-                    style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: cs.onSurfaceVariant),
                   ),
                 ],
               ),
@@ -224,16 +235,15 @@ class _MinigameStageWidgetState extends State<MinigameStageWidget> {
           ],
         ),
         const SizedBox(height: 12),
-
         questionDisplay,
         gameDisplay,
-
         const SizedBox(height: 12),
         Text(
           mode == GameplayMode.dragDrop
               ? 'Drag the correct value bubble and drop it securely inside the central question target area.'
               : 'Tap or pop the floating balloons matching the correct value as fast as you can!',
-          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.35),
+          style: theme.textTheme.bodySmall
+              ?.copyWith(color: cs.onSurfaceVariant, height: 1.35),
         ),
       ],
     );

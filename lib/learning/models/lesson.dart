@@ -22,24 +22,26 @@ class LearningActivity {
   });
 
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.name,
-    'question': question,
-    'hint': hint,
-    'options': options,
-    'correctAnswer': correctAnswer,
-    'difficulty': difficulty,
-    'order': order,
-  };
+        'id': id,
+        'type': type.name,
+        'question': question,
+        'hint': hint,
+        'options': options,
+        'correctAnswer': correctAnswer,
+        'difficulty': difficulty,
+        'order': order,
+      };
 
-  factory LearningActivity.fromJson(Map<String, dynamic> json) => LearningActivity(
-    id: json['id'] as String,
-    type: ActivityType.values.firstWhere((e) => e.name == json['type'], orElse: () => ActivityType.multipleChoice),
-    question: json['question'] as String,
-    hint: json['hint'] as String? ?? '',
-    options: (json['options'] as List?)?.cast<String>() ?? [],
-    correctAnswer: json['correctAnswer'] as String,
-    difficulty: json['difficulty'] as int? ?? 1,
-    order: json['order'] as int? ?? 0,
-  );
+  factory LearningActivity.fromJson(Map<String, dynamic> json) =>
+      LearningActivity(
+        id: json['id'] as String,
+        type: ActivityType.values.firstWhere((e) => e.name == json['type'],
+            orElse: () => ActivityType.multipleChoice),
+        question: json['question'] as String,
+        hint: json['hint'] as String? ?? '',
+        options: (json['options'] as List?)?.cast<String>() ?? [],
+        correctAnswer: json['correctAnswer'] as String,
+        difficulty: json['difficulty'] as int? ?? 1,
+        order: json['order'] as int? ?? 0,
+      );
 }

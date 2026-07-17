@@ -77,8 +77,10 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
 
       content = Column(
         children: [
-          Text("Let's practice counting forward. Touch each balloon to count together!",
-              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          Text(
+              "Let's practice counting forward. Touch each balloon to count together!",
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 18),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -91,7 +93,9 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: index < _counterIndex ? cs.primaryContainer : cs.surfaceContainerHigh,
+                      color: index < _counterIndex
+                          ? cs.primaryContainer
+                          : cs.surfaceContainerHigh,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text('🎈', style: TextStyle(fontSize: 30)),
@@ -102,8 +106,11 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
           ),
           const SizedBox(height: 12),
           Text(
-            _counterIndex > 0 ? "Total Count: $_counterIndex" : "Tap below to start counting!",
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
+            _counterIndex > 0
+                ? "Total Count: $_counterIndex"
+                : "Tap below to start counting!",
+            style: theme.textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
           ),
         ],
       );
@@ -118,7 +125,8 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
           _actionTriggered = true;
           _counterIndex = 0;
         });
-        _triggerVoicePrompt("Let's add group A and group B! Count them altogether.");
+        _triggerVoicePrompt(
+            "Let's add group A and group B! Count them altogether.");
         for (int i = 0; i < 5; i++) {
           await Future.delayed(const Duration(milliseconds: 500));
           if (!mounted) return;
@@ -147,8 +155,10 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
 
       content = Column(
         children: [
-          Text("Addition means combining two separate groups into a single total.",
-              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          Text(
+              "Addition means combining two separate groups into a single total.",
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 18),
           Container(
             padding: const EdgeInsets.all(12),
@@ -170,7 +180,9 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Text("+", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+                Text("+",
+                    style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold, color: cs.primary)),
                 const SizedBox(width: 10),
                 // Group B
                 Row(
@@ -184,9 +196,13 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
                 ),
                 if (_actionTriggered) ...[
                   const SizedBox(width: 10),
-                  Text("=", style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+                  Text("=",
+                      style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold, color: cs.primary)),
                   const SizedBox(width: 10),
-                  Text("$_counterIndex", style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, color: cs.primary)),
+                  Text("$_counterIndex",
+                      style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w900, color: cs.primary)),
                 ]
               ],
             ),
@@ -204,7 +220,8 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
           _actionTriggered = true;
           _counterIndex = 5;
         });
-        _triggerVoicePrompt("Let's take away two items from five! Watch carefully.");
+        _triggerVoicePrompt(
+            "Let's take away two items from five! Watch carefully.");
         await Future.delayed(const Duration(milliseconds: 600));
         if (!mounted) return;
         setState(() {
@@ -225,8 +242,10 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
 
       content = Column(
         children: [
-          Text("Subtraction means taking away items from a group and counting what is left.",
-              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+          Text(
+              "Subtraction means taking away items from a group and counting what is left.",
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 18),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -250,8 +269,11 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
           ),
           const SizedBox(height: 12),
           Text(
-            _actionTriggered ? "Remaining: $_counterIndex" : "We start with 5 stars.",
-            style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
+            _actionTriggered
+                ? "Remaining: $_counterIndex"
+                : "We start with 5 stars.",
+            style: theme.textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w800, color: cs.primary),
           ),
         ],
       );
@@ -262,13 +284,15 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
       actionIcon = Icons.pie_chart_outline_rounded;
       onActionTap = () {
         setState(() => _actionTriggered = true);
-        _triggerVoicePrompt("A fraction represents equal parts of a whole shape! This shape is divided into four equal sectors. One shaded sector represents one fourth of the shape.");
+        _triggerVoicePrompt(
+            "A fraction represents equal parts of a whole shape! This shape is divided into four equal sectors. One shaded sector represents one fourth of the shape.");
       };
 
       content = Column(
         children: [
           Text("Fractions help us divide a whole item into equal portions.",
-              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -285,14 +309,18 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
                     Expanded(
                       child: Container(
                         color: cs.primary.withValues(alpha: 0.35),
-                        child: const Center(child: Text("1/2", style: TextStyle(fontWeight: FontWeight.bold))),
+                        child: const Center(
+                            child: Text("1/2",
+                                style: TextStyle(fontWeight: FontWeight.bold))),
                       ),
                     ),
                     Container(width: 3, color: cs.primary),
                     Expanded(
                       child: Container(
                         color: Colors.transparent,
-                        child: const Center(child: Text("1/2", style: TextStyle(fontWeight: FontWeight.bold))),
+                        child: const Center(
+                            child: Text("1/2",
+                                style: TextStyle(fontWeight: FontWeight.bold))),
                       ),
                     ),
                   ],
@@ -302,7 +330,8 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
           ),
           const SizedBox(height: 12),
           Text("This circle is divided into 2 equal parts!",
-              style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold)),
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.bold)),
         ],
       );
     }
@@ -312,13 +341,15 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
       actionIcon = Icons.visibility_rounded;
       onActionTap = () {
         setState(() => _actionTriggered = true);
-        _triggerVoicePrompt("Let's review this together. ${widget.definition.description}");
+        _triggerVoicePrompt(
+            "Let's review this together. ${widget.definition.description}");
       };
 
       content = Column(
         children: [
           Text("Mathematical Core Concept Explanation:",
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(14),
@@ -342,13 +373,15 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
       actionIcon = Icons.volume_up_rounded;
       onActionTap = () {
         setState(() => _actionTriggered = true);
-        _triggerVoicePrompt("Let's learn this language rule. ${widget.definition.description}");
+        _triggerVoicePrompt(
+            "Let's learn this language rule. ${widget.definition.description}");
       };
 
       content = Column(
         children: [
           Text("Language Modeling & Explanation:",
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold, color: cs.primary)),
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.all(14),
@@ -361,12 +394,14 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
               children: [
                 Text(
                   widget.definition.title,
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   widget.definition.description,
-                  style: theme.textTheme.bodyMedium?.copyWith(height: 1.4, fontStyle: FontStyle.italic),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(height: 1.4, fontStyle: FontStyle.italic),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -395,7 +430,8 @@ class _ExplanationStageWidgetState extends State<ExplanationStageWidget> {
             Expanded(
               child: Text(
                 widget.definition.explanationTitle,
-                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                style: theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
             ),
           ],

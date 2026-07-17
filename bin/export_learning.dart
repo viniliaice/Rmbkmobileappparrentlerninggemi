@@ -15,9 +15,12 @@ void main() async {
       .writeAsString(const JsonEncoder.withIndent('  ').convert(englishJson));
 
   // ignore: avoid_print
-  print('Exported ${math.length} math topics, ${english.length} english topics');
+  print(
+      'Exported ${math.length} math topics, ${english.length} english topics');
   // ignore: avoid_print
-  print('Math size: ${File('assets/data/learning_math.json').lengthSync()} bytes');
+  print(
+      'Math size: ${File('assets/data/learning_math.json').lengthSync()} bytes');
   // ignore: avoid_print
-  print('English size: ${File('assets/data/learning_english.json').lengthSync()} bytes');
+  print(
+      'English size: ${File('assets/data/learning_english.json').lengthSync()} bytes');
 }

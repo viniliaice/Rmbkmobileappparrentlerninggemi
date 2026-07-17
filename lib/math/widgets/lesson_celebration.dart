@@ -57,13 +57,19 @@ class _LessonCelebrationState extends State<LessonCelebration>
     );
 
     _star1 = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _starController, curve: const Interval(0.0, 0.3, curve: Curves.elasticOut)),
+      CurvedAnimation(
+          parent: _starController,
+          curve: const Interval(0.0, 0.3, curve: Curves.elasticOut)),
     );
     _star2 = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _starController, curve: const Interval(0.2, 0.5, curve: Curves.elasticOut)),
+      CurvedAnimation(
+          parent: _starController,
+          curve: const Interval(0.2, 0.5, curve: Curves.elasticOut)),
     );
     _star3 = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _starController, curve: const Interval(0.4, 0.7, curve: Curves.elasticOut)),
+      CurvedAnimation(
+          parent: _starController,
+          curve: const Interval(0.4, 0.7, curve: Curves.elasticOut)),
     );
     _scoreScale = Tween<double>(begin: 0, end: 1).animate(
       CurvedAnimation(parent: _entryController, curve: Curves.elasticOut),
@@ -87,9 +93,12 @@ class _LessonCelebrationState extends State<LessonCelebration>
 
   String _modeLabel() {
     switch (widget.mode) {
-      case LessonMode.practice: return 'Practice';
-      case LessonMode.challenge: return 'Challenge';
-      case LessonMode.mastery: return 'Mastery';
+      case LessonMode.practice:
+        return 'Practice';
+      case LessonMode.challenge:
+        return 'Challenge';
+      case LessonMode.mastery:
+        return 'Mastery';
     }
   }
 
@@ -142,11 +151,15 @@ class _LessonCelebrationState extends State<LessonCelebration>
                   ScaleTransition(
                     scale: _scoreScale,
                     child: Container(
-                      width: 160, height: 160,
+                      width: 160,
+                      height: 160,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         gradient: LinearGradient(
-                          colors: [performanceColor, performanceColor.withValues(alpha: 0.7)],
+                          colors: [
+                            performanceColor,
+                            performanceColor.withValues(alpha: 0.7)
+                          ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
@@ -165,10 +178,10 @@ class _LessonCelebrationState extends State<LessonCelebration>
                           children: [
                             Text('${widget.accuracy}%',
                                 style: theme.textTheme.displayMedium?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 48,
-                            )),
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 48,
+                                )),
                             Text('Accuracy',
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.9),
@@ -199,10 +212,15 @@ class _LessonCelebrationState extends State<LessonCelebration>
                     decoration: BoxDecoration(
                       color: isDark ? const Color(0xFF1C1C1E) : Colors.white,
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: isDark ? Colors.white.withValues(alpha: 0.06) : Colors.black.withValues(alpha: 0.04)),
+                      border: Border.all(
+                          color: isDark
+                              ? Colors.white.withValues(alpha: 0.06)
+                              : Colors.black.withValues(alpha: 0.04)),
                       boxShadow: [
                         BoxShadow(
-                          color: isDark ? Colors.black.withValues(alpha: 0.2) : Colors.black.withValues(alpha: 0.04),
+                          color: isDark
+                              ? Colors.black.withValues(alpha: 0.2)
+                              : Colors.black.withValues(alpha: 0.04),
                           blurRadius: 16,
                           offset: const Offset(0, 4),
                         ),
@@ -210,11 +228,20 @@ class _LessonCelebrationState extends State<LessonCelebration>
                     ),
                     child: Column(
                       children: [
-                        _statRow(Icons.check_circle_rounded, '${widget.correctAnswers}/${widget.totalQuestions}', 'Correct Answers', Colors.green),
+                        _statRow(
+                            Icons.check_circle_rounded,
+                            '${widget.correctAnswers}/${widget.totalQuestions}',
+                            'Correct Answers',
+                            Colors.green),
                         const Divider(height: 24),
-                        _statRow(Icons.star_rounded, '+${widget.xpEarned}', 'XP Earned', Colors.amber),
+                        _statRow(Icons.star_rounded, '+${widget.xpEarned}',
+                            'XP Earned', Colors.amber),
                         const Divider(height: 24),
-                        _statRow(Icons.access_time_rounded, _formatDuration(widget.durationSeconds), 'Time Taken', Colors.blue),
+                        _statRow(
+                            Icons.access_time_rounded,
+                            _formatDuration(widget.durationSeconds),
+                            'Time Taken',
+                            Colors.blue),
                       ],
                     ),
                   ),
@@ -228,8 +255,10 @@ class _LessonCelebrationState extends State<LessonCelebration>
                           label: const Text('Try Again'),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 18),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                            side: BorderSide(color: colorScheme.outlineVariant, width: 1.5),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16)),
+                            side: BorderSide(
+                                color: colorScheme.outlineVariant, width: 1.5),
                             foregroundColor: colorScheme.onSurface,
                           ),
                         ),
@@ -242,7 +271,8 @@ class _LessonCelebrationState extends State<LessonCelebration>
                           label: const Text('Continue'),
                           style: FilledButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 18),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16)),
                             backgroundColor: colorScheme.primary,
                             foregroundColor: colorScheme.onPrimary,
                             elevation: 2,
@@ -267,7 +297,14 @@ class _LessonCelebrationState extends State<LessonCelebration>
             numberOfParticles: 40,
             maxBlastForce: 30,
             minBlastForce: 15,
-            colors: const [Colors.amber, Colors.pink, Colors.cyan, Colors.green, Colors.purple, Colors.orange],
+            colors: const [
+              Colors.amber,
+              Colors.pink,
+              Colors.cyan,
+              Colors.green,
+              Colors.purple,
+              Colors.orange
+            ],
           ),
         ),
       ],
@@ -299,9 +336,12 @@ class _LessonCelebrationState extends State<LessonCelebration>
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: filled
-                              ? LinearGradient(colors: [Colors.amber, Colors.orange])
+                              ? LinearGradient(
+                                  colors: [Colors.amber, Colors.orange])
                               : null,
-                          color: filled ? null : Colors.grey.withValues(alpha: 0.2),
+                          color: filled
+                              ? null
+                              : Colors.grey.withValues(alpha: 0.2),
                           boxShadow: filled
                               ? [
                                   BoxShadow(
@@ -314,7 +354,9 @@ class _LessonCelebrationState extends State<LessonCelebration>
                         ),
                         child: Icon(
                           Icons.star_rounded,
-                          color: filled ? Colors.white : Colors.grey.withValues(alpha: 0.6),
+                          color: filled
+                              ? Colors.white
+                              : Colors.grey.withValues(alpha: 0.6),
                           size: 36,
                         ),
                       ),
@@ -345,7 +387,8 @@ class _LessonCelebrationState extends State<LessonCelebration>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
+              Text(label,
+                  style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
               const SizedBox(height: 2),
               Text(value,
                   style: TextStyle(

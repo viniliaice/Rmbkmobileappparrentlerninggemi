@@ -46,13 +46,16 @@ class LearningProvider extends ChangeNotifier {
   bool isLessonCompleted(String studentId, String lessonId) =>
       _progressByStudent[studentId]?[lessonId]?.completed ?? false;
 
-  bool isLessonUnlocked(String studentId, String lessonId,
-      List<dynamic> topicLessons) {
-    if (_progressByStudent[studentId] == null) return lessonId == topicLessons.first.id;
+  bool isLessonUnlocked(
+      String studentId, String lessonId, List<dynamic> topicLessons) {
+    if (_progressByStudent[studentId] == null)
+      return lessonId == topicLessons.first.id;
     for (int i = 0; i < topicLessons.length; i++) {
       if (topicLessons[i].id == lessonId) {
         if (i == 0) return true;
-        return _progressByStudent[studentId]?[topicLessons[i - 1].id]?.completed ?? false;
+        return _progressByStudent[studentId]?[topicLessons[i - 1].id]
+                ?.completed ??
+            false;
       }
     }
     return false;
@@ -74,12 +77,17 @@ class LearningProvider extends ChangeNotifier {
 
   int getCompletedLessonsCount(String studentId) {
     if (_progressByStudent[studentId] == null) return 0;
-    return _progressByStudent[studentId]!.values.where((p) => p.completed).length;
+    return _progressByStudent[studentId]!
+        .values
+        .where((p) => p.completed)
+        .length;
   }
 
   double getOverallAccuracy(String studentId) {
     if (_progressByStudent[studentId] == null) return 0;
-    final lessons = _progressByStudent[studentId]!.values.where((p) => p.totalActivities > 0);
+    final lessons = _progressByStudent[studentId]!
+        .values
+        .where((p) => p.totalActivities > 0);
     if (lessons.isEmpty) return 0;
     final totalCorrect = lessons.fold<int>(0, (sum, p) => sum + p.correctCount);
     final total = lessons.fold<int>(0, (sum, p) => sum + p.totalActivities);
@@ -135,7 +143,8 @@ class LearningProvider extends ChangeNotifier {
     final achRaw = prefs.getString('learning_achievements');
     if (achRaw != null) {
       try {
-        _unlockedAchievements = (jsonDecode(achRaw) as List<dynamic>).cast<String>().toSet();
+        _unlockedAchievements =
+            (jsonDecode(achRaw) as List<dynamic>).cast<String>().toSet();
       } catch (e, stackTrace) {
         debugPrint('LOAD_ACHIEVEMENTS_ERROR: $e');
         debugPrint(stackTrace.toString());
@@ -158,19 +167,23 @@ class LearningProvider extends ChangeNotifier {
     }
     await prefs.setString(_prefsKey, jsonEncode(encoded));
     await prefs.setString(_xpKey, jsonEncode(_xpByStudent));
-    await prefs.setString('learning_achievements', jsonEncode(_unlockedAchievements.toList()));
-    await prefs.setInt('learning_streak_day', _lastActiveDate?.millisecondsSinceEpoch ?? 0);
+    await prefs.setString(
+        'learning_achievements', jsonEncode(_unlockedAchievements.toList()));
+    await prefs.setInt(
+        'learning_streak_day', _lastActiveDate?.millisecondsSinceEpoch ?? 0);
     await prefs.setInt('learning_streak_count', _currentStreak);
   }
 
   int getTotalTimeSpent(String studentId) {
     if (_progressByStudent[studentId] == null) return 0;
-    return _progressByStudent[studentId]!.values
+    return _progressByStudent[studentId]!
+        .values
         .fold<int>(0, (sum, p) => sum + p.timeSpentInSeconds);
   }
 
   Future<Achievement?> completeLesson(
-      String studentId, String lessonId, int correctCount, int totalActivities, {int timeSpentInSeconds = 0}) async {
+      String studentId, String lessonId, int correctCount, int totalActivities,
+      {int timeSpentInSeconds = 0}) async {
     _progressByStudent.putIfAbsent(studentId, () => {});
     final existing = _progressByStudent[studentId]![lessonId];
     _xpByStudent.putIfAbsent(studentId, () => 0);
@@ -188,7 +201,8 @@ class LearningProvider extends ChangeNotifier {
       totalAttempts: (existing?.totalAttempts ?? 0) + 1,
       correctCount: (existing?.correctCount ?? 0) + correctCount,
       totalActivities: (existing?.totalActivities ?? 0) + totalActivities,
-      timeSpentInSeconds: (existing?.timeSpentInSeconds ?? 0) + timeSpentInSeconds,
+      timeSpentInSeconds:
+          (existing?.timeSpentInSeconds ?? 0) + timeSpentInSeconds,
       lastAttemptedAt: DateTime.now(),
       completedAt: DateTime.now(),
     );
@@ -230,7 +244,8 @@ class LearningProvider extends ChangeNotifier {
     if (_lastActiveDate == null) {
       _currentStreak = 1;
     } else {
-      final last = DateTime(_lastActiveDate!.year, _lastActiveDate!.month, _lastActiveDate!.day);
+      final last = DateTime(
+          _lastActiveDate!.year, _lastActiveDate!.month, _lastActiveDate!.day);
       final diff = today.difference(last).inDays;
       if (diff == 1) {
         _currentStreak++;
@@ -254,11 +269,14 @@ class LearningProvider extends ChangeNotifier {
       if (ach.id == 'ten_lessons' && completed >= 10) unlock = true;
       if (ach.id == 'xp_100' && xp >= 100) unlock = true;
       if (ach.id == 'xp_500' && xp >= 500) unlock = true;
-      if (ach.id == 'perfect_accuracy' && accuracy >= 0.9 && completed >= 3) unlock = true;
+      if (ach.id == 'perfect_accuracy' && accuracy >= 0.9 && completed >= 3)
+        unlock = true;
       if (ach.id == 'streak_3' && _currentStreak >= 3) unlock = true;
       if (ach.id == 'streak_7' && _currentStreak >= 7) unlock = true;
-      if (ach.id == 'math_starter' && _isSubjectCompleted(studentId, true) >= 3) unlock = true;
-      if (ach.id == 'eng_starter' && _isSubjectCompleted(studentId, false) >= 3) unlock = true;
+      if (ach.id == 'math_starter' && _isSubjectCompleted(studentId, true) >= 3)
+        unlock = true;
+      if (ach.id == 'eng_starter' && _isSubjectCompleted(studentId, false) >= 3)
+        unlock = true;
       if (ach.id == 'scholar' && completed >= 15) unlock = true;
       if (unlock) {
         _unlockedAchievements.add(ach.id);
@@ -291,7 +309,8 @@ class LearningProvider extends ChangeNotifier {
     return _learningRepository.findLesson(lessonId);
   }
 
-  Future<Map<String, List<String>>> getWeakStrongTopics(String studentId) async {
+  Future<Map<String, List<String>>> getWeakStrongTopics(
+      String studentId) async {
     final weak = <String>[];
     final strong = <String>[];
     final math = await _learningRepository.getMathTopics();

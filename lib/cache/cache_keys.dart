@@ -35,14 +35,12 @@ class CacheKeys {
 
   static String children(String parentId) => 'children_$parentId';
   static String exams(String studentId, int page) => 'exams_${studentId}_$page';
-  static String teacherComments(String studentId) =>
-      'comments_$studentId';
+  static String teacherComments(String studentId) => 'comments_$studentId';
   static String announcements(String classesHash) => 'ann_$classesHash';
   static String inbox(String userId, int page) => 'inbox_${userId}_$page';
   static String sent(String userId, int page) => 'sent_${userId}_$page';
   static String attendance(String idsHash) => 'att_$idsHash';
-  static String attendanceSummary(String studentId) =>
-      'att_sum_$studentId';
+  static String attendanceSummary(String studentId) => 'att_sum_$studentId';
   static String homework(String idsHash) => 'hw_$idsHash';
 
   // ── Invalidation helpers ────────────────────────────────────────

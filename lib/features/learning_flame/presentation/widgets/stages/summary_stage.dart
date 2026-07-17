@@ -34,27 +34,40 @@ class SummaryStageWidget extends StatelessWidget {
       children: [
         Text(
           "Performance Summary",
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          style:
+              theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 4),
         Text(
           "Here are your overall interactive statistics from this training session:",
-          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+          style:
+              theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 18),
         Row(
           children: [
-            Expanded(child: _buildSummaryGridCard("Accuracy", "${accPercent.toStringAsFixed(0)}%", Icons.insights_rounded, cs)),
+            Expanded(
+                child: _buildSummaryGridCard(
+                    "Accuracy",
+                    "${accPercent.toStringAsFixed(0)}%",
+                    Icons.insights_rounded,
+                    cs)),
             const SizedBox(width: 10),
-            Expanded(child: _buildSummaryGridCard("Best Streak", "$bestStreak", Icons.bolt_rounded, cs)),
+            Expanded(
+                child: _buildSummaryGridCard(
+                    "Best Streak", "$bestStreak", Icons.bolt_rounded, cs)),
           ],
         ),
         const SizedBox(height: 10),
         Row(
           children: [
-            Expanded(child: _buildSummaryGridCard("Mistakes", "$mistakes", Icons.warning_amber_rounded, cs)),
+            Expanded(
+                child: _buildSummaryGridCard(
+                    "Mistakes", "$mistakes", Icons.warning_amber_rounded, cs)),
             const SizedBox(width: 10),
-            Expanded(child: _buildSummaryGridCard("Final Score", "$score", Icons.star_rounded, cs)),
+            Expanded(
+                child: _buildSummaryGridCard(
+                    "Final Score", "$score", Icons.star_rounded, cs)),
           ],
         ),
         const SizedBox(height: 24),
@@ -71,7 +84,8 @@ class SummaryStageWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildSummaryGridCard(String label, String value, IconData icon, ColorScheme cs) {
+  Widget _buildSummaryGridCard(
+      String label, String value, IconData icon, ColorScheme cs) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -91,7 +105,10 @@ class SummaryStageWidget extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             label,
-            style: TextStyle(color: cs.onSurfaceVariant, fontSize: 11, fontWeight: FontWeight.w500),
+            style: TextStyle(
+                color: cs.onSurfaceVariant,
+                fontSize: 11,
+                fontWeight: FontWeight.w500),
           ),
         ],
       ),

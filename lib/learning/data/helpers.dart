@@ -149,13 +149,20 @@ class L {
 
     String strategy = 'explicit_teaching';
     if (subject == Subject.mathematics) {
-      if (isCounting) strategy = 'counting_objects';
-      else if (isAddition) strategy = 'joining_groups';
-      else if (isSubtraction) strategy = 'taking_away';
-      else if (isFractions) strategy = 'partitioned_shapes';
-      else if (isTime) strategy = 'clock_visuals';
-      else if (isMoney) strategy = 'coins_and_bills';
-      else if (isGeometry) strategy = 'geometric_shapes';
+      if (isCounting)
+        strategy = 'counting_objects';
+      else if (isAddition)
+        strategy = 'joining_groups';
+      else if (isSubtraction)
+        strategy = 'taking_away';
+      else if (isFractions)
+        strategy = 'partitioned_shapes';
+      else if (isTime)
+        strategy = 'clock_visuals';
+      else if (isMoney)
+        strategy = 'coins_and_bills';
+      else if (isGeometry)
+        strategy = 'geometric_shapes';
       else if (isMeasurement) strategy = 'comparison_visuals';
     }
 
@@ -167,7 +174,8 @@ class L {
     final ttsRequired = subject == Subject.english;
 
     // Learner production is required for active spelling and story-building
-    final productionRequired = topicId == 'spelling' || topicId == 'creative_writing';
+    final productionRequired =
+        topicId == 'spelling' || topicId == 'creative_writing';
 
     return LearningLesson(
       id: id,

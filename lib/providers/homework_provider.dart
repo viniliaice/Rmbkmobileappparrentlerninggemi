@@ -39,8 +39,7 @@ class HomeworkProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      _items =
-          await _homeworkRepository.getHomeworkByStudentIds(studentIds);
+      _items = await _homeworkRepository.getHomeworkByStudentIds(studentIds);
     } catch (e, stackTrace) {
       _error = 'Failed to load homework.';
       debugPrint('LOAD_HOMEWORK_ERROR: $e');

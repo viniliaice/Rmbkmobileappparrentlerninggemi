@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mbk_parent_portal/learning/data/content.dart';
-import 'package:mbk_parent_portal/learning/models/topic.dart';
 import 'package:mbk_parent_portal/learning/models/activity.dart';
 
 void main() {
@@ -30,8 +29,10 @@ void main() {
         );
 
         // Rule: nonempty topic title and description
-        expect(topic.title, isNotEmpty, reason: 'Topic ${topic.id} has empty title');
-        expect(topic.description, isNotEmpty, reason: 'Topic ${topic.id} has empty description');
+        expect(topic.title, isNotEmpty,
+            reason: 'Topic ${topic.id} has empty title');
+        expect(topic.description, isNotEmpty,
+            reason: 'Topic ${topic.id} has empty description');
 
         for (final lesson in topic.lessons) {
           totalLessonsChecked++;
@@ -40,14 +41,16 @@ void main() {
           expect(
             uniqueLessonIds.add(lesson.id),
             isTrue,
-            reason: 'Duplicate Lesson ID found: ${lesson.id} in Topic ${topic.id}',
+            reason:
+                'Duplicate Lesson ID found: ${lesson.id} in Topic ${topic.id}',
           );
 
           // Rule: no empty lesson (must have at least one activity)
           expect(
             lesson.activities,
             isNotEmpty,
-            reason: 'Lesson ${lesson.id} in Topic ${topic.id} has no activities',
+            reason:
+                'Lesson ${lesson.id} in Topic ${topic.id} has no activities',
           );
 
           // Rule: nonempty objective and explanation
@@ -73,13 +76,16 @@ void main() {
           expect(
             lesson.masteryRequirement,
             allOf(greaterThanOrEqualTo(0.0), lessThanOrEqualTo(1.0)),
-            reason: 'Lesson ${lesson.id} has invalid mastery requirement: ${lesson.masteryRequirement}',
+            reason:
+                'Lesson ${lesson.id} has invalid mastery requirement: ${lesson.masteryRequirement}',
           );
 
           // Rule: valid prerequisite references if present (placeholder/no-op since we don't have cyclic references)
           if (lesson.prerequisites != null) {
             for (final pr in lesson.prerequisites!) {
-              expect(pr, isNotEmpty, reason: 'Prerequisite for lesson ${lesson.id} cannot be empty');
+              expect(pr, isNotEmpty,
+                  reason:
+                      'Prerequisite for lesson ${lesson.id} cannot be empty');
             }
           }
 
@@ -97,28 +103,32 @@ void main() {
             expect(
               uniqueActivityIds.add(activity.id),
               isTrue,
-              reason: 'Duplicate Activity ID found: ${activity.id} in Lesson ${lesson.id}',
+              reason:
+                  'Duplicate Activity ID found: ${activity.id} in Lesson ${lesson.id}',
             );
 
             // Rule: valid activity type
             expect(
               ActivityType.values.contains(activity.type),
               isTrue,
-              reason: 'Activity ${activity.id} has invalid activity type: ${activity.type}',
+              reason:
+                  'Activity ${activity.id} has invalid activity type: ${activity.type}',
             );
 
             // Rule: nonempty question / instruction
             expect(
               activity.question,
               isNotEmpty,
-              reason: 'Activity ${activity.id} has empty instruction or question text',
+              reason:
+                  'Activity ${activity.id} has empty instruction or question text',
             );
 
             // Rule: supported difficulty range (must be between 1 and 3)
             expect(
               activity.difficulty,
               allOf(greaterThanOrEqualTo(1), lessThanOrEqualTo(3)),
-              reason: 'Activity ${activity.id} has invalid difficulty: ${activity.difficulty}',
+              reason:
+                  'Activity ${activity.id} has invalid difficulty: ${activity.difficulty}',
             );
 
             // Rule: nonempty options where required
@@ -129,14 +139,16 @@ void main() {
               expect(
                 activity.options,
                 isNotEmpty,
-                reason: 'Activity ${activity.id} of type $type has empty choices list',
+                reason:
+                    'Activity ${activity.id} of type $type has empty choices list',
               );
 
               // Rule: correct answer present among options where applicable
               expect(
                 activity.options.contains(activity.correctAnswer),
                 isTrue,
-                reason: 'Activity ${activity.id} has correct answer "${activity.correctAnswer}" which is missing from options ${activity.options}',
+                reason:
+                    'Activity ${activity.id} has correct answer "${activity.correctAnswer}" which is missing from options ${activity.options}',
               );
 
               // Rule: no duplicate choices among options
@@ -145,7 +157,8 @@ void main() {
                 expect(
                   optionSet.add(opt),
                   isTrue,
-                  reason: 'Activity ${activity.id} has duplicate choice: "$opt" in options ${activity.options}',
+                  reason:
+                      'Activity ${activity.id} has duplicate choice: "$opt" in options ${activity.options}',
                 );
               }
             }
@@ -155,13 +168,15 @@ void main() {
               expect(
                 activity.options,
                 isNotEmpty,
-                reason: 'Activity ${activity.id} of type matchPairs has empty pairs list',
+                reason:
+                    'Activity ${activity.id} of type matchPairs has empty pairs list',
               );
               for (final option in activity.options) {
                 expect(
                   option.contains('='),
                   isTrue,
-                  reason: 'Activity ${activity.id} matchPairs option "$option" must be encoded as key=value',
+                  reason:
+                      'Activity ${activity.id} matchPairs option "$option" must be encoded as key=value',
                 );
                 final parts = option.split('=');
                 expect(parts[0], isNotEmpty);
@@ -174,20 +189,23 @@ void main() {
               expect(
                 activity.options,
                 isNotEmpty,
-                reason: 'Activity ${activity.id} of type dragOrder has empty choices list',
+                reason:
+                    'Activity ${activity.id} of type dragOrder has empty choices list',
               );
               // Correct answer should be a comma-separated list of items
               final correctParts = activity.correctAnswer.split(',');
               expect(
                 correctParts,
                 isNotEmpty,
-                reason: 'Activity ${activity.id} of type dragOrder correct answer cannot be empty',
+                reason:
+                    'Activity ${activity.id} of type dragOrder correct answer cannot be empty',
               );
               for (final part in correctParts) {
                 expect(
                   activity.options.contains(part),
                   isTrue,
-                  reason: 'Activity ${activity.id} dragOrder correct answer part "$part" is missing from options ${activity.options}',
+                  reason:
+                      'Activity ${activity.id} dragOrder correct answer part "$part" is missing from options ${activity.options}',
                 );
               }
             }
@@ -198,7 +216,8 @@ void main() {
               expect(
                 val,
                 isNotNull,
-                reason: 'Activity ${activity.id} of type numberLine correct answer "${activity.correctAnswer}" must be numeric',
+                reason:
+                    'Activity ${activity.id} of type numberLine correct answer "${activity.correctAnswer}" must be numeric',
               );
             }
           }

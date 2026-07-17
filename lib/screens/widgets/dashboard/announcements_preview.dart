@@ -50,22 +50,20 @@ class AnnouncementsPreview extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(Icons.campaign_outlined,
-                          color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
+                          color: colorScheme.onSurfaceVariant
+                              .withValues(alpha: 0.5)),
                       const SizedBox(width: 12),
                       Text('No announcements yet',
-                          style: TextStyle(
-                              color: colorScheme.onSurfaceVariant)),
+                          style:
+                              TextStyle(color: colorScheme.onSurfaceVariant)),
                     ],
                   ),
                 );
               }
               return Column(
                 children: [
-                  for (int i = 0;
-                      i < ap.announcements.length && i < 3;
-                      i++)
-                    _AnnouncementTile(
-                        announcement: ap.announcements[i]),
+                  for (int i = 0; i < ap.announcements.length && i < 3; i++)
+                    _AnnouncementTile(announcement: ap.announcements[i]),
                 ],
               );
             },

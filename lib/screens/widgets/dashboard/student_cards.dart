@@ -22,10 +22,12 @@ class StudentCards extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(Icons.child_care_outlined,
-                      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5)),
+                      color: theme.colorScheme.onSurfaceVariant
+                          .withValues(alpha: 0.5)),
                   const SizedBox(width: 12),
                   Text('No children linked yet',
-                      style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+                      style:
+                          TextStyle(color: theme.colorScheme.onSurfaceVariant)),
                 ],
               ),
             )

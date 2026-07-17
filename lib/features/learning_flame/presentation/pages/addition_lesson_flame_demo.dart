@@ -7,7 +7,8 @@ class AdditionLessonFlameDemo extends StatefulWidget {
   const AdditionLessonFlameDemo({super.key});
 
   @override
-  State<AdditionLessonFlameDemo> createState() => _AdditionLessonFlameDemoState();
+  State<AdditionLessonFlameDemo> createState() =>
+      _AdditionLessonFlameDemoState();
 }
 
 class _AdditionLessonFlameDemoState extends State<AdditionLessonFlameDemo> {
@@ -20,7 +21,8 @@ class _AdditionLessonFlameDemoState extends State<AdditionLessonFlameDemo> {
     id: 'addition_adventure',
     title: 'Addition Adventure',
     subtitle: 'Drag & Drop – Flame & Lottie Powered',
-    description: 'Solve fun addition equations by dragging floating bubbles into the dotted answer target. Supports full Material 3, Dark Mode, accessibility systems, and silky 60 FPS gameplay!',
+    description:
+        'Solve fun addition equations by dragging floating bubbles into the dotted answer target. Supports full Material 3, Dark Mode, accessibility systems, and silky 60 FPS gameplay!',
     subject: LessonSubject.math,
     difficultyRating: 1,
     estimatedMinutes: 8,
@@ -54,17 +56,22 @@ class _AdditionLessonFlameDemoState extends State<AdditionLessonFlameDemo> {
       darkTheme: dark,
       themeMode: _mode,
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(_textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(_textScale)),
         child: child!,
       ),
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('Addition – Flame Beta', style: TextStyle(fontWeight: FontWeight.w700)),
+          title: const Text('Addition – Flame Beta',
+              style: TextStyle(fontWeight: FontWeight.w700)),
           actions: [
             IconButton(
               tooltip: 'Toggle theme',
-              icon: Icon(_mode == ThemeMode.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
-              onPressed: () => setState(() => _mode = _mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark),
+              icon: Icon(_mode == ThemeMode.dark
+                  ? Icons.light_mode_rounded
+                  : Icons.dark_mode_rounded),
+              onPressed: () => setState(() => _mode =
+                  _mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark),
             ),
             PopupMenuButton<double>(
               initialValue: _textScale,
@@ -92,7 +99,8 @@ class _AdditionLessonFlameDemoState extends State<AdditionLessonFlameDemo> {
                     setState(() => _starts++);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('Flame lesson started! (start #$_starts) 🔥'),
+                        content:
+                            Text('Flame lesson started! (start #$_starts) 🔥'),
                         behavior: SnackBarBehavior.floating,
                       ),
                     );

@@ -58,11 +58,14 @@ class LearningRepositoryImpl implements LearningRepository {
   }
 
   @override
-  Future<List<LearningTopic>> getTopicsForSubject(bool isMath, {int? grade}) async {
-    final List<LearningTopic> allTopics = isMath ? await getMathTopics() : await getEnglishTopics();
+  Future<List<LearningTopic>> getTopicsForSubject(bool isMath,
+      {int? grade}) async {
+    final List<LearningTopic> allTopics =
+        isMath ? await getMathTopics() : await getEnglishTopics();
     if (grade == null) return allTopics;
 
-    final allowedIds = isMath ? _mathGradeMapping[grade] : _englishGradeMapping[grade];
+    final allowedIds =
+        isMath ? _mathGradeMapping[grade] : _englishGradeMapping[grade];
     if (allowedIds == null) return [];
 
     return allTopics.where((topic) => allowedIds.contains(topic.id)).toList();

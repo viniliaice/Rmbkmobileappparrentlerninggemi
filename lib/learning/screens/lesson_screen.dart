@@ -7,6 +7,7 @@ import '../models/topic.dart';
 import '../provider.dart';
 import '../../features/learning_flame/presentation/widgets/animated_lesson_card.dart';
 import '../../features/learning_flame/domain/models/activity_adapter.dart';
+import '../../features/learning_flame/domain/managers/audio_manager.dart';
 
 class LessonScreen extends StatefulWidget {
   final Student student;
@@ -58,6 +59,30 @@ class _LessonScreenState extends State<LessonScreen> {
           icon: const Icon(Icons.close),
           onPressed: () => _showExitDialog(context),
         ),
+        actions: [
+          Semantics(
+            label: 'Repeat speech narration',
+            child: IconButton(
+              icon: const Icon(Icons.volume_up_rounded),
+              tooltip: 'Repeat Narration',
+              onPressed: () {
+                InteractiveLessonAudioManager.instance
+                    .speakNarration(widget.lesson.objective);
+              },
+            ),
+          ),
+          Semantics(
+            label: 'Stop speech narration',
+            child: IconButton(
+              icon: const Icon(Icons.volume_off_rounded),
+              tooltip: 'Stop Narration',
+              onPressed: () {
+                InteractiveLessonAudioManager.instance.stopAll();
+              },
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Stack(
         children: [
@@ -69,7 +94,8 @@ class _LessonScreenState extends State<LessonScreen> {
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: ResponsiveContent(
                   child: AnimatedLessonCard(
                     definition: definition,

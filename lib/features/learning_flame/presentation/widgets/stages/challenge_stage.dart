@@ -48,7 +48,8 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
     final isDark = theme.brightness == Brightness.dark;
 
     // Reset audio played flag when a new question is loaded
-    if (widget.currentQuestion != null && widget.currentQuestion!.id != _lastQuestionId) {
+    if (widget.currentQuestion != null &&
+        widget.currentQuestion!.id != _lastQuestionId) {
       _audioPlayed = false;
       _lastQuestionId = widget.currentQuestion!.id;
     }
@@ -57,7 +58,11 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
       subject: widget.definition.subject,
       type: widget.definition.activities.isNotEmpty
           ? widget.definition.activities.first.questions.isNotEmpty
-              ? widget.definition.activities.first.questions.first.gameplayMode == GameplayMode.dragDrop ? db.ActivityType.fillBlank : db.ActivityType.multipleChoice
+              ? widget.definition.activities.first.questions.first
+                          .gameplayMode ==
+                      GameplayMode.dragDrop
+                  ? db.ActivityType.fillBlank
+                  : db.ActivityType.multipleChoice
               : db.ActivityType.multipleChoice
           : db.ActivityType.multipleChoice,
       lessonId: widget.definition.id,
@@ -70,7 +75,8 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
             : GameplayMode.balloonPop
         : GameplayMode.balloonPop;
 
-    final isListeningComprehension = widget.definition.topicId == 'listening' || widget.definition.isTtsRequired;
+    final isListeningComprehension = widget.definition.topicId == 'listening' ||
+        widget.definition.isTtsRequired;
 
     Widget questionDisplay;
     Widget gameDisplay;
@@ -89,7 +95,8 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
         child: InkWell(
           onTap: () {
             InteractiveLessonAudioManager.instance.playSystemSound('correct');
-            InteractiveLessonAudioManager.instance.speakNarration(widget.currentQuestion!.prompt);
+            InteractiveLessonAudioManager.instance
+                .speakNarration(widget.currentQuestion!.prompt);
             setState(() {
               _audioPlayed = true;
             });
@@ -123,11 +130,13 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.headphones_rounded, color: cs.onSurfaceVariant.withValues(alpha: 0.4), size: 48),
+              Icon(Icons.headphones_rounded,
+                  color: cs.onSurfaceVariant.withValues(alpha: 0.4), size: 48),
               const SizedBox(height: 12),
               Text(
                 "Hear the audio prompt first!",
-                style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ],
           ),
@@ -139,7 +148,8 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
               label: 'Question',
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
                 margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(
                   color: cs.secondaryContainer.withValues(alpha: 0.35),
@@ -192,17 +202,18 @@ class _ChallengeStageWidgetState extends State<ChallengeStageWidget> {
             const SizedBox(width: 8),
             Text(
               "Challenge Mode!",
-              style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800),
             ),
           ],
         ),
         const SizedBox(height: 4),
         Text(
           "Great! Let's solve more equations to fully conquer the lesson!",
-          style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+          style:
+              theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
         const SizedBox(height: 16),
-
         questionDisplay,
         gameDisplay,
       ],

@@ -35,7 +35,9 @@ class SupabaseService {
         .select('id, name, className, parentId')
         .eq('parentId', parentId);
 
-    return data.map((e) => Student.fromMap(e, e['id'] as String? ?? '')).toList();
+    return data
+        .map((e) => Student.fromMap(e, e['id'] as String? ?? ''))
+        .toList();
   }
 
   // ── Exam Results ────────────────────────────────────────────────
@@ -118,10 +120,8 @@ class SupabaseService {
   }
 
   Future<void> markMessageRead(String messageId) async {
-    await client
-        .from('messages')
-        .update({'readAt': DateTime.now().toIso8601String()})
-        .eq('id', messageId);
+    await client.from('messages').update(
+        {'readAt': DateTime.now().toIso8601String()}).eq('id', messageId);
   }
 
   Future<void> sendMessage(Map<String, dynamic> data) async {
