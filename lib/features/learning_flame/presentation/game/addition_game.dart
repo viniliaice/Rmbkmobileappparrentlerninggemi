@@ -35,6 +35,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   late LessonQuestion _currentQuestion;
   int score = 0;
   int streak = 0;
+  bool _isTransitioning = false;
 
   // Drag & Drop specific elements
   AnswerSlotComponent? _slot;
@@ -57,6 +58,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   }
 
   void _newQuestion() {
+    _isTransitioning = false;
     // Clean up previous components
     for (final child in [...children]) {
       if (child is NumberBubbleComponent ||
@@ -160,7 +162,10 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
   }
 
   void _handleAnswerSubmission(bool correct) {
+    if (_isTransitioning) return;
+
     if (correct) {
+      _isTransitioning = true;
       score += 10 + (streak * 2);
       streak++;
       onScoreChanged(score);
@@ -192,6 +197,7 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
         }
       });
     } else {
+      _isTransitioning = true;
       streak = 0;
       onStreakChanged(streak);
       onWrong();
@@ -206,6 +212,10 @@ class FlameLessonGame extends FlameGame with DragCallbacks {
           balloon.shake();
         }
       }
+
+      Future.delayed(const Duration(milliseconds: 700), () {
+        _isTransitioning = false;
+      });
     }
   }
 }
