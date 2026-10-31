@@ -24,7 +24,8 @@ class ObjectiveStageWidget extends StatelessWidget {
       children: [
         Text(
           "Today's Mission",
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          style:
+              theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 10),
         Container(
@@ -62,7 +63,8 @@ class ObjectiveStageWidget extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 definition.description,
-                style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(color: cs.onSurfaceVariant),
               ),
             ],
           ),

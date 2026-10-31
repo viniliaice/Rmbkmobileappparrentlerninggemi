@@ -1,5 +1,5 @@
 /// Centralized App Configuration
-/// 
+///
 /// All secrets injected via --dart-define
 /// Example:
 /// flutter run --dart-define=SUPABASE_URL=https://xxx.supabase.co --dart-define=SUPABASE_ANON_KEY=eyJ...

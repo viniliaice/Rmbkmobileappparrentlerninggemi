@@ -66,13 +66,12 @@ class _MessagesScreenState extends State<MessagesScreen>
                   children: [
                     Text('Messages',
                         style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    )),
+                          fontWeight: FontWeight.bold,
+                        )),
                     const Spacer(),
                     Container(
                       decoration: BoxDecoration(
-                        color:
-                            colorScheme.primary.withValues(alpha: 0.12),
+                        color: colorScheme.primary.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(14),
                       ),
                       child: IconButton(
@@ -91,8 +90,7 @@ class _MessagesScreenState extends State<MessagesScreen>
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
                     color: theme.brightness == Brightness.dark
-                        ? const Color(0xFF141D3A)
-                            .withValues(alpha: 0.6)
+                        ? const Color(0xFF141D3A).withValues(alpha: 0.6)
                         : Colors.white.withValues(alpha: 0.6),
                   ),
                   child: TabBar(
@@ -101,8 +99,7 @@ class _MessagesScreenState extends State<MessagesScreen>
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      color:
-                          colorScheme.primary.withValues(alpha: 0.15),
+                      color: colorScheme.primary.withValues(alpha: 0.15),
                     ),
                     indicatorWeight: 0,
                     dividerColor: Colors.transparent,
@@ -122,15 +119,13 @@ class _MessagesScreenState extends State<MessagesScreen>
                                       horizontal: 8, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: colorScheme.error,
-                                    borderRadius:
-                                        BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Text('${mp.unreadCount}',
                                       style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 11,
-                                          fontWeight:
-                                              FontWeight.bold)),
+                                          fontWeight: FontWeight.bold)),
                                 ),
                               ],
                             ],
@@ -219,8 +214,7 @@ class _MessageList extends StatelessWidget {
                         ? const CircularProgressIndicator()
                         : TextButton(
                             onPressed: () {
-                              final auth =
-                                  context.read<AuthProvider>();
+                              final auth = context.read<AuthProvider>();
                               if (auth.user != null) {
                                 mp.loadMoreInbox(auth.user!.id);
                               }
@@ -242,8 +236,7 @@ class _MessageList extends StatelessWidget {
                     }
                     showDialog(
                       context: context,
-                      builder: (_) =>
-                          _MessageDetailDialog(message: m),
+                      builder: (_) => _MessageDetailDialog(message: m),
                     );
                   },
                   child: Row(
@@ -255,21 +248,15 @@ class _MessageList extends StatelessWidget {
                           color: inbox
                               ? (m.isRead
                                   ? colorScheme.surfaceContainerHighest
-                                  : colorScheme.primary
-                                      .withValues(alpha: 0.15))
+                                  : colorScheme.primary.withValues(alpha: 0.15))
                               : colorScheme.secondaryContainer,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
                           child: Text(
-                            (inbox
-                                        ? m.senderName
-                                        : m.recipientName)
-                                    .isNotEmpty
-                                ? (inbox
-                                            ? m.senderName
-                                            : m.recipientName)[0]
-                                        .toUpperCase()
+                            (inbox ? m.senderName : m.recipientName).isNotEmpty
+                                ? (inbox ? m.senderName : m.recipientName)[0]
+                                    .toUpperCase()
                                 : '?',
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
@@ -289,8 +276,7 @@ class _MessageList extends StatelessWidget {
                           children: [
                             Text(
                               inbox ? m.senderName : m.recipientName,
-                              style:
-                                  theme.textTheme.bodyMedium?.copyWith(
+                              style: theme.textTheme.bodyMedium?.copyWith(
                                 fontWeight: m.isRead
                                     ? FontWeight.normal
                                     : FontWeight.bold,
@@ -299,8 +285,7 @@ class _MessageList extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               m.subject,
-                              style:
-                                  theme.textTheme.bodySmall?.copyWith(
+                              style: theme.textTheme.bodySmall?.copyWith(
                                 color: colorScheme.onSurfaceVariant,
                                 fontWeight: m.isRead
                                     ? FontWeight.normal
@@ -314,8 +299,8 @@ class _MessageList extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(df.format(m.createdAt),
-                          style: theme.textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant)),
+                          style: theme.textTheme.labelSmall
+                              ?.copyWith(color: colorScheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -351,8 +336,8 @@ class _MessageDetailDialog extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(message.subject,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold)),
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold)),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
@@ -366,13 +351,12 @@ class _MessageDetailDialog extends StatelessWidget {
             Text('To: ${message.recipientName}',
                 style: theme.textTheme.bodySmall),
             Text(df.format(message.createdAt),
-                style: theme.textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSurfaceVariant)),
+                style: theme.textTheme.bodySmall
+                    ?.copyWith(color: colorScheme.onSurfaceVariant)),
             const SizedBox(height: 16),
             Container(
                 height: 1,
-                color: colorScheme.outlineVariant
-                    .withValues(alpha: 0.3)),
+                color: colorScheme.outlineVariant.withValues(alpha: 0.3)),
             const SizedBox(height: 8),
             Text(message.body, style: theme.textTheme.bodyMedium),
             const SizedBox(height: 16),
@@ -464,21 +448,18 @@ class _ComposeSheetState extends State<_ComposeSheet> {
                         ))
                     .toList(),
                 onChanged: (v) => _selectedRecipientId = v,
-                validator: (v) =>
-                    v == null ? 'Select a recipient' : null,
+                validator: (v) => v == null ? 'Select a recipient' : null,
               ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _subjectCtrl,
               decoration: InputDecoration(
                 labelText: 'Subject',
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty)
-                      ? 'Enter subject'
-                      : null,
+                  (v == null || v.trim().isEmpty) ? 'Enter subject' : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -486,14 +467,12 @@ class _ComposeSheetState extends State<_ComposeSheet> {
               maxLines: 4,
               decoration: InputDecoration(
                 labelText: 'Message',
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                 alignLabelWithHint: true,
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty)
-                      ? 'Enter message'
-                      : null,
+                  (v == null || v.trim().isEmpty) ? 'Enter message' : null,
             ),
             const SizedBox(height: 16),
             Consumer<MessageProvider>(

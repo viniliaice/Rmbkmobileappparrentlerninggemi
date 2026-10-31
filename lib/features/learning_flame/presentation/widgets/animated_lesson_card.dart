@@ -69,7 +69,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
   }
 
   void _saveLessonResults(LessonFlowState state) {
-    final double completionPercent = (state.correctAnswers / 5.0).clamp(0.0, 1.0);
+    final double completionPercent =
+        (state.correctAnswers / 5.0).clamp(0.0, 1.0);
     final double acc = (state.correctAnswers + state.mistakes > 0)
         ? state.correctAnswers / (state.correctAnswers + state.mistakes)
         : 0.0;
@@ -156,7 +157,9 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
                 child: Padding(
                   padding: EdgeInsets.all(isWide ? 28 : 20),
                   child: BlocConsumer<LessonFlowCubit, LessonFlowState>(
-                    listenWhen: (prev, curr) => prev.currentStageIndex != curr.currentStageIndex && curr.currentStage == LessonStage.summary,
+                    listenWhen: (prev, curr) =>
+                        prev.currentStageIndex != curr.currentStageIndex &&
+                        curr.currentStage == LessonStage.summary,
                     listener: (context, state) {
                       _saveLessonResults(state);
                     },
@@ -165,7 +168,8 @@ class _AnimatedLessonCardState extends State<AnimatedLessonCard>
                         duration: const Duration(milliseconds: 400),
                         switchInCurve: Curves.easeOutCubic,
                         switchOutCurve: Curves.easeInCubic,
-                        child: _buildStageLayout(context, state, theme, cs, isDark, isWide),
+                        child: _buildStageLayout(
+                            context, state, theme, cs, isDark, isWide),
                       );
                     },
                   ),

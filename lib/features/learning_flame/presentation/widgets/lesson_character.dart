@@ -46,17 +46,20 @@ class LessonCharacterState extends State<LessonCharacter>
   String get _lottieAsset {
     if (_showCelebrate) {
       return widget.celebrateLottieAsset ??
-          InteractiveLessonAnimationManager.instance.getLottieAssetPath(EducationalAssetCategory.celebration);
+          InteractiveLessonAnimationManager.instance
+              .getLottieAssetPath(EducationalAssetCategory.celebration);
     }
     return widget.idleLottieAsset ??
-          InteractiveLessonAnimationManager.instance.getLottieAssetPath(EducationalAssetCategory.teacherCharacter);
+        InteractiveLessonAnimationManager.instance
+            .getLottieAssetPath(EducationalAssetCategory.teacherCharacter);
   }
 
   @override
   void initState() {
     super.initState();
     _breatheController = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2600),
+      vsync: this,
+      duration: const Duration(milliseconds: 2600),
     )..repeat(reverse: true);
     _breathe = Tween<double>(begin: 1.0, end: 1.04).animate(
       CurvedAnimation(parent: _breatheController, curve: Curves.easeInOut),
@@ -68,16 +71,23 @@ class LessonCharacterState extends State<LessonCharacter>
       reverseDuration: const Duration(milliseconds: 240),
     );
     _tapScale = TweenSequence<double>([
-      TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.94)
-        .chain(CurveTween(curve: Curves.easeOut)), weight: 40),
-      TweenSequenceItem(tween: Tween(begin: 0.94, end: 1.045)
-        .chain(CurveTween(curve: Curves.easeOut)), weight: 30),
-      TweenSequenceItem(tween: Tween(begin: 1.045, end: 1.0)
-        .chain(CurveTween(curve: Curves.elasticOut)), weight: 30),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.0, end: 0.94)
+              .chain(CurveTween(curve: Curves.easeOut)),
+          weight: 40),
+      TweenSequenceItem(
+          tween: Tween(begin: 0.94, end: 1.045)
+              .chain(CurveTween(curve: Curves.easeOut)),
+          weight: 30),
+      TweenSequenceItem(
+          tween: Tween(begin: 1.045, end: 1.0)
+              .chain(CurveTween(curve: Curves.elasticOut)),
+          weight: 30),
     ]).animate(_tapController);
 
     _celebrateController = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1100),
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
     );
 
     _scheduleBlink();
@@ -106,6 +116,7 @@ class LessonCharacterState extends State<LessonCharacter>
     await Future.delayed(const Duration(milliseconds: 1400));
     if (mounted) setState(() => _showCelebrate = false);
   }
+
   Future<void> startLesson() async => celebrate();
 
   Future<void> _triggerTap({bool strong = false}) async {
@@ -149,13 +160,15 @@ class LessonCharacterState extends State<LessonCharacter>
       child: MouseRegion(
         onEnter: (_) => setState(() => _isHovering = true),
         onExit: (_) => setState(() => _isHovering = false),
-        cursor: widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
+        cursor:
+            widget.onTap != null ? SystemMouseCursors.click : MouseCursor.defer,
         child: GestureDetector(
           onTap: widget.onTap != null ? _handleTap : null,
           behavior: HitTestBehavior.opaque,
           child: RepaintBoundary(
             child: AnimatedBuilder(
-              animation: Listenable.merge([_breatheController, _tapController, _celebrateController]),
+              animation: Listenable.merge(
+                  [_breatheController, _tapController, _celebrateController]),
               builder: (context, child) {
                 if (useReducedMotion) {
                   return child!;
@@ -193,7 +206,8 @@ class LessonCharacterState extends State<LessonCharacter>
                             borderRadius: BorderRadius.circular(100),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.18),
+                                color: Colors.black
+                                    .withValues(alpha: isDark ? 0.35 : 0.18),
                                 blurRadius: 14,
                                 spreadRadius: 1,
                               ),
@@ -340,7 +354,8 @@ class _MathBuddyPainter extends CustomPainter {
     final highlightPaint = Paint()
       ..color = Colors.white.withValues(alpha: 0.25)
       ..style = PaintingStyle.fill;
-    canvas.drawCircle(Offset(cx - r * 0.25, cy - r * 0.25), r * 0.35, highlightPaint);
+    canvas.drawCircle(
+        Offset(cx - r * 0.25, cy - r * 0.25), r * 0.35, highlightPaint);
 
     // Eyes
     final eyePaint = Paint()
@@ -356,14 +371,18 @@ class _MathBuddyPainter extends CustomPainter {
       canvas.drawLine(Offset(cx + r * 0.35 - 5, cy - r * 0.1),
           Offset(cx + r * 0.35 + 5, cy - r * 0.1), linePaint);
     } else {
-      canvas.drawCircle(Offset(cx - r * 0.35, cy - r * 0.1), r * 0.14, eyePaint);
-      canvas.drawCircle(Offset(cx + r * 0.35, cy - r * 0.1), r * 0.14, eyePaint);
+      canvas.drawCircle(
+          Offset(cx - r * 0.35, cy - r * 0.1), r * 0.14, eyePaint);
+      canvas.drawCircle(
+          Offset(cx + r * 0.35, cy - r * 0.1), r * 0.14, eyePaint);
       // Pupils
       final pupilPaint = Paint()
         ..color = const Color(0xFF1A1A2E)
         ..style = PaintingStyle.fill;
-      canvas.drawCircle(Offset(cx - r * 0.35, cy - r * 0.1), r * 0.07, pupilPaint);
-      canvas.drawCircle(Offset(cx + r * 0.35, cy - r * 0.1), r * 0.07, pupilPaint);
+      canvas.drawCircle(
+          Offset(cx - r * 0.35, cy - r * 0.1), r * 0.07, pupilPaint);
+      canvas.drawCircle(
+          Offset(cx + r * 0.35, cy - r * 0.1), r * 0.07, pupilPaint);
     }
 
     // Mouth
@@ -372,11 +391,13 @@ class _MathBuddyPainter extends CustomPainter {
       ..style = PaintingStyle.fill;
     if (isHappy) {
       // Big smile
-      final rect = Rect.fromCenter(center: Offset(cx, cy + r * 0.3), width: r * 0.6, height: r * 0.35);
+      final rect = Rect.fromCenter(
+          center: Offset(cx, cy + r * 0.3), width: r * 0.6, height: r * 0.35);
       canvas.drawOval(rect, mouthPaint);
     } else {
       // Small smile
-      final rect = Rect.fromCenter(center: Offset(cx, cy + r * 0.3), width: r * 0.4, height: r * 0.15);
+      final rect = Rect.fromCenter(
+          center: Offset(cx, cy + r * 0.3), width: r * 0.4, height: r * 0.15);
       canvas.drawOval(rect, mouthPaint);
     }
 
@@ -385,14 +406,18 @@ class _MathBuddyPainter extends CustomPainter {
       final cheekPaint = Paint()
         ..color = Colors.pinkAccent.withValues(alpha: 0.3)
         ..style = PaintingStyle.fill;
-      canvas.drawCircle(Offset(cx - r * 0.6, cy + r * 0.15), r * 0.12, cheekPaint);
-      canvas.drawCircle(Offset(cx + r * 0.6, cy + r * 0.15), r * 0.12, cheekPaint);
+      canvas.drawCircle(
+          Offset(cx - r * 0.6, cy + r * 0.15), r * 0.12, cheekPaint);
+      canvas.drawCircle(
+          Offset(cx + r * 0.6, cy + r * 0.15), r * 0.12, cheekPaint);
     }
   }
 
   @override
   bool shouldRepaint(covariant _MathBuddyPainter old) =>
-      old.isHappy != isHappy || old.isDark != isDark || old.eyesClosed != eyesClosed;
+      old.isHappy != isHappy ||
+      old.isDark != isDark ||
+      old.eyesClosed != eyesClosed;
 }
 
 class _SparklePainter extends CustomPainter {
@@ -408,19 +433,26 @@ class _SparklePainter extends CustomPainter {
       ..style = PaintingStyle.fill;
     final cx = size.width / 2, cy = size.height / 2;
     final pts = [
-      Offset(cx - 44, cy - 38), Offset(cx + 44, cy - 32),
-      Offset(cx - 46, cy + 22), Offset(cx + 46, cy + 24),
-      Offset(cx, cy - 52), Offset(cx, cy + 50),
+      Offset(cx - 44, cy - 38),
+      Offset(cx + 44, cy - 32),
+      Offset(cx - 46, cy + 22),
+      Offset(cx + 46, cy + 24),
+      Offset(cx, cy - 52),
+      Offset(cx, cy + 50),
     ];
     for (int i = 0; i < pts.length; i++) {
       final p = pts[i];
       final s = 0.7 + 0.3 * math.sin(progress * math.pi * 2 + i);
       final r = 2.6 * s * (1 - progress * 0.25);
       canvas.drawCircle(p, r, paint);
-      canvas.drawRect(Rect.fromCenter(center: p, width: r * 4.2, height: r * 0.85), paint);
-      canvas.drawRect(Rect.fromCenter(center: p, width: r * 0.85, height: r * 4.2), paint);
+      canvas.drawRect(
+          Rect.fromCenter(center: p, width: r * 4.2, height: r * 0.85), paint);
+      canvas.drawRect(
+          Rect.fromCenter(center: p, width: r * 0.85, height: r * 4.2), paint);
     }
   }
+
   @override
-  bool shouldRepaint(covariant _SparklePainter old) => old.progress != progress || old.isDark != isDark;
+  bool shouldRepaint(covariant _SparklePainter old) =>
+      old.progress != progress || old.isDark != isDark;
 }

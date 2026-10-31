@@ -31,7 +31,8 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
   @override
   void initState() {
     super.initState();
-    _confettiController = ConfettiController(duration: const Duration(seconds: 4));
+    _confettiController =
+        ConfettiController(duration: const Duration(seconds: 4));
     _scaleController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),
@@ -79,14 +80,14 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                   const SizedBox(height: 16),
                   Text(widget.title,
                       style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  )).animate().shake(duration: 600.ms),
+                        fontWeight: FontWeight.bold,
+                      )).animate().shake(duration: 600.ms),
                   const SizedBox(height: 8),
                   Text(widget.subtitle,
                       textAlign: TextAlign.center,
                       style: theme.textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  )),
+                        color: colorScheme.onSurfaceVariant,
+                      )),
                   const SizedBox(height: 20),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -107,10 +108,10 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                         const SizedBox(width: 8),
                         Text('+${widget.xpGained} XP',
                             style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        )),
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 18,
+                            )),
                       ],
                     ),
                   ),
@@ -120,8 +121,8 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 8),
                       decoration: BoxDecoration(
-                        color: colorScheme.primaryContainer
-                            .withValues(alpha: 0.5),
+                        color:
+                            colorScheme.primaryContainer.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
@@ -132,8 +133,8 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
                           const SizedBox(width: 6),
                           Text('Badge: ${widget.badgeName}',
                               style: theme.textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          )),
+                                fontWeight: FontWeight.w600,
+                              )),
                         ],
                       ),
                     ),
@@ -164,8 +165,12 @@ class _CelebrationOverlayState extends State<CelebrationOverlay>
             blastDirectionality: BlastDirectionality.explosive,
             shouldLoop: false,
             colors: [
-              Colors.blue, Colors.green, Colors.orange,
-              Colors.purple, Colors.red, Colors.amber,
+              Colors.blue,
+              Colors.green,
+              Colors.orange,
+              Colors.purple,
+              Colors.red,
+              Colors.amber,
             ],
             numberOfParticles: 30,
             maxBlastForce: 20,

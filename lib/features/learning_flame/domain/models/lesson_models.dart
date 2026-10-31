@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../learning/models/activity.dart' as db;
 
 /// Enum representing the academic subject categories supported by the generic framework.
 enum LessonSubject {
@@ -51,9 +52,9 @@ enum AdaptiveDifficulty {
 
 /// Gameplay modes for different interactive components inside FlameGame
 enum GameplayMode {
-  dragDrop,      // Drag numbers/objects into answer slot
-  balloonPop,    // Pop floating balloons containing answers
-  tapChallenge,  // Tap the correct objects/emojis
+  dragDrop, // Drag numbers/objects into answer slot
+  balloonPop, // Pop floating balloons containing answers
+  tapChallenge, // Tap the correct objects/emojis
   matchingCards, // Memory matching pairs
   sequenceTrain, // Arrange numbers/items in sequence
 }
@@ -250,6 +251,18 @@ class LessonDefinition {
   final int explanationGroupBSize;
   final String explanationItemEmoji;
 
+  // Explicit curriculum metadata properties
+  final String? topicId;
+  final String? grade;
+  final String? learningObjective;
+  final List<String>? prerequisites;
+  final String? instructionStrategy;
+  final List<db.ActivityType>? supportedActivityTypes;
+  final double masteryRequirement;
+  final bool isTtsRequired;
+  final bool isLearnerProductionRequired;
+  final bool isInteractiveDemoAppropriate;
+
   const LessonDefinition({
     required this.id,
     required this.title,
@@ -269,10 +282,21 @@ class LessonDefinition {
     this.activities = const [],
     // Defaults for explanations
     this.explanationTitle = 'Let\'s Learn Together!',
-    this.explanationNarrative = 'When we add things together, we join groups of objects and count them all!',
+    this.explanationNarrative =
+        'When we add things together, we join groups of objects and count them all!',
     this.explanationGroupASize = 2,
     this.explanationGroupBSize = 3,
     this.explanationItemEmoji = '🍎',
+    this.topicId,
+    this.grade,
+    this.learningObjective,
+    this.prerequisites,
+    this.instructionStrategy,
+    this.supportedActivityTypes,
+    this.masteryRequirement = 0.80,
+    this.isTtsRequired = false,
+    this.isLearnerProductionRequired = false,
+    this.isInteractiveDemoAppropriate = false,
   });
 }
 

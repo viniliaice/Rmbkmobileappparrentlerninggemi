@@ -28,7 +28,8 @@ class RewardsStageWidget extends StatelessWidget {
         Center(
           child: Text(
             "Rewards Unlocked",
-            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w800),
           ),
         ),
         const SizedBox(height: 14),
@@ -52,9 +53,11 @@ class RewardsStageWidget extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _buildRewardRow(Icons.bolt_rounded, "+${definition.defaultXpReward} XP Base", cs),
+              _buildRewardRow(Icons.bolt_rounded,
+                  "+${definition.defaultXpReward} XP Base", cs),
               const Divider(height: 16),
-              _buildRewardRow(Icons.monetization_on_rounded, "+$coinsEarned Golden Coins", cs),
+              _buildRewardRow(Icons.monetization_on_rounded,
+                  "+$coinsEarned Golden Coins", cs),
             ],
           ),
         ),

@@ -81,10 +81,12 @@ class _AuroraButtonState extends State<AuroraButton>
               color: Colors.transparent,
               child: InkWell(
                 onTapDown: disabled ? null : (_) => _pulseController.forward(),
-                onTapUp: disabled ? null : (_) {
-                  _pulseController.reverse();
-                  widget.onPressed?.call();
-                },
+                onTapUp: disabled
+                    ? null
+                    : (_) {
+                        _pulseController.reverse();
+                        widget.onPressed?.call();
+                      },
                 onTapCancel: () => _pulseController.reverse(),
                 borderRadius: BorderRadius.circular(16),
                 splashColor: Colors.white.withValues(alpha: 0.15),
@@ -93,7 +95,8 @@ class _AuroraButtonState extends State<AuroraButton>
                   child: Opacity(
                     opacity: effectiveOpacity,
                     child: Row(
-                      mainAxisSize: widget.expanded ? MainAxisSize.max : MainAxisSize.min,
+                      mainAxisSize:
+                          widget.expanded ? MainAxisSize.max : MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (widget.loading)

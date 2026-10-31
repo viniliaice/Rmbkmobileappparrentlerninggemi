@@ -138,8 +138,7 @@ class MessageProvider extends ChangeNotifier {
     } catch (e) {
       // Roll back optimistic update on failure.
       if (idx != -1) {
-        _inboxMessages[idx] =
-            _inboxMessages[idx].copyWith(isRead: false);
+        _inboxMessages[idx] = _inboxMessages[idx].copyWith(isRead: false);
         notifyListeners();
       }
     }
@@ -185,21 +184,23 @@ class MessageProvider extends ChangeNotifier {
     if (_channel != null) return;
 
     _channel = _supabase.client.channel('messages-$userId');
-    _channel!.onPostgresChanges(
-      event: PostgresChangeEvent.insert,
-      schema: 'public',
-      table: 'messages',
-      filter: PostgresChangeFilter(
-        type: PostgresChangeFilterType.eq,
-        column: 'recipientId',
-        value: userId,
-      ),
-      callback: (payload) {
-        final newRecord = payload.newRecord;
-        if (newRecord.isEmpty) return;
-        _onRealtimeMessage(newRecord);
-      },
-    ).subscribe();
+    _channel!
+        .onPostgresChanges(
+          event: PostgresChangeEvent.insert,
+          schema: 'public',
+          table: 'messages',
+          filter: PostgresChangeFilter(
+            type: PostgresChangeFilterType.eq,
+            column: 'recipientId',
+            value: userId,
+          ),
+          callback: (payload) {
+            final newRecord = payload.newRecord;
+            if (newRecord.isEmpty) return;
+            _onRealtimeMessage(newRecord);
+          },
+        )
+        .subscribe();
   }
 
   void unsubscribeFromRealtime() {
@@ -223,8 +224,7 @@ class MessageProvider extends ChangeNotifier {
 
   Future<void> _seedSenderNames(List<String> ids) async {
     try {
-      final names =
-          await _messageRepository.getSenderNamesByIds(ids);
+      final names = await _messageRepository.getSenderNamesByIds(ids);
       for (final entry in names.entries) {
         _senderNameCache[entry.key] = entry.value;
       }
@@ -236,8 +236,7 @@ class MessageProvider extends ChangeNotifier {
     final cached = _senderNameCache[senderId];
     if (cached != null) return cached;
     try {
-      final name =
-          await _messageRepository.getSenderName(senderId);
+      final name = await _messageRepository.getSenderName(senderId);
       _senderNameCache[senderId] = name ?? 'Unknown';
       return _senderNameCache[senderId]!;
     } catch (_) {

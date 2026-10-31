@@ -28,12 +28,14 @@ class WelcomeStageWidget extends StatelessWidget {
       children: [
         Text(
           "Meet Your Friend!",
-          style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+          style:
+              theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 8),
         Text(
           "I am your buddy, and we are going to explore wonderful things together today! Tap me to hear my welcome greeting!",
-          style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+          style:
+              theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 20),

@@ -89,7 +89,8 @@ class _AcademicResultsScreenState extends State<AcademicResultsScreen>
                       _MonthlyTab(
                         student: widget.student,
                         selectedMonth: _selectedMonth,
-                        onMonthChanged: (m) => setState(() => _selectedMonth = m),
+                        onMonthChanged: (m) =>
+                            setState(() => _selectedMonth = m),
                       ),
                       _MidtermTab(student: widget.student),
                       _FinalTab(student: widget.student),
@@ -186,7 +187,8 @@ class _MonthlyTab extends StatelessWidget {
         if (sp.error != null) return _errorState(theme, colorScheme, sp.error!);
 
         final months = sp.availableMonths;
-        if (months.isEmpty) return _emptyState(theme, colorScheme, 'No monthly data');
+        if (months.isEmpty)
+          return _emptyState(theme, colorScheme, 'No monthly data');
 
         final effectiveMonth = selectedMonth ?? months.first;
         final summaries = sp.getMonthlySummary(effectiveMonth);
@@ -270,8 +272,9 @@ class _MidtermTab extends StatelessWidget {
           return _emptyState(theme, colorScheme, 'No midterm data');
         }
 
-        final avg = summaries.fold<double>(0, (sum, s) => sum + s.combinedPercent) /
-            summaries.length;
+        final avg =
+            summaries.fold<double>(0, (sum, s) => sum + s.combinedPercent) /
+                summaries.length;
 
         return RefreshIndicator(
           onRefresh: () => sp.loadStudentData(student.id),
@@ -318,10 +321,12 @@ class _FinalTab extends StatelessWidget {
           return _emptyState(theme, colorScheme, 'No final data');
         }
 
-        final avg = summaries.fold<double>(0, (sum, s) => sum + s.combinedPercent) /
-            summaries.length;
-        final overallAvg = summaries.fold<double>(0, (sum, s) => sum + s.overallAverage) /
-            summaries.length;
+        final avg =
+            summaries.fold<double>(0, (sum, s) => sum + s.combinedPercent) /
+                summaries.length;
+        final overallAvg =
+            summaries.fold<double>(0, (sum, s) => sum + s.overallAverage) /
+                summaries.length;
 
         return RefreshIndicator(
           onRefresh: () => sp.loadStudentData(student.id),

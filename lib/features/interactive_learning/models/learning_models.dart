@@ -74,7 +74,8 @@ class MatchingPair {
   final String right;
   final String? rightEmoji;
 
-  const MatchingPair({required this.left, required this.right, this.rightEmoji});
+  const MatchingPair(
+      {required this.left, required this.right, this.rightEmoji});
 
   Map<String, dynamic> toJson() => {
         'left': left,
@@ -218,7 +219,8 @@ class LessonStep {
         mcqOptions: (j['mcqOptions'] as List?)?.cast<String>(),
         mcqCorrectIndex: j['mcqCorrectIndex'] as int?,
         fillAnswer: j['fillAnswer'] as String?,
-        fillAcceptedAnswers: (j['fillAcceptedAnswers'] as List?)?.cast<String>(),
+        fillAcceptedAnswers:
+            (j['fillAcceptedAnswers'] as List?)?.cast<String>(),
         fillPreview: j['fillPreview'] as String?,
         orderingItems: (j['orderingItems'] as List?)?.cast<String>(),
         orderingCorrect: (j['orderingCorrect'] as List?)?.cast<String>(),

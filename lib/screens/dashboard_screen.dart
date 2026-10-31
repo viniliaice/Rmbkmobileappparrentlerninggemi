@@ -67,8 +67,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             label: 'View',
             onPressed: () {
               Navigator.of(context).push(
-                MaterialPageRoute(
-                    builder: (_) => const MessagesScreen()),
+                MaterialPageRoute(builder: (_) => const MessagesScreen()),
               );
             },
           ),

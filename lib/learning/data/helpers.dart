@@ -136,18 +136,70 @@ class L {
     this.shapeIntros,
   });
 
-  LearningLesson toLesson() => LearningLesson(
-        id: id,
-        title: title,
-        objective: objective,
-        explanation: explanation,
-        activities: activities,
-        xpReward: xp,
-        badgeName: badgeName,
-        badgeIcon: badgeIcon,
-        vocabWords: vocabWords,
-        shapeIntros: shapeIntros,
-      );
+  LearningLesson toLesson(Subject subject, {String? topicId}) {
+    // Dynamically derive smart metadata fields based on educational principles
+    final isCounting = topicId == 'counting';
+    final isAddition = topicId == 'addition';
+    final isSubtraction = topicId == 'subtraction';
+    final isFractions = topicId == 'fractions';
+    final isTime = topicId == 'time';
+    final isMoney = topicId == 'money';
+    final isGeometry = topicId == 'geometry';
+    final isMeasurement = topicId == 'measurement';
+
+    String strategy = 'explicit_teaching';
+    if (subject == Subject.mathematics) {
+      if (isCounting)
+        strategy = 'counting_objects';
+      else if (isAddition)
+        strategy = 'joining_groups';
+      else if (isSubtraction)
+        strategy = 'taking_away';
+      else if (isFractions)
+        strategy = 'partitioned_shapes';
+      else if (isTime)
+        strategy = 'clock_visuals';
+      else if (isMoney)
+        strategy = 'coins_and_bills';
+      else if (isGeometry)
+        strategy = 'geometric_shapes';
+      else if (isMeasurement) strategy = 'comparison_visuals';
+    }
+
+    // Interactive manipulatives demonstration is highly appropriate for early concrete concepts:
+    // object counting and joining groups (addition) or taking away (subtraction)
+    final demoAppropriate = isCounting || isAddition || isSubtraction;
+
+    // TTS is strictly required for auditory/comprehension-driven English learning (listening, speaking, spelling)
+    final ttsRequired = subject == Subject.english;
+
+    // Learner production is required for active spelling and story-building
+    final productionRequired =
+        topicId == 'spelling' || topicId == 'creative_writing';
+
+    return LearningLesson(
+      id: id,
+      title: title,
+      objective: objective,
+      explanation: explanation,
+      activities: activities,
+      xpReward: xp,
+      badgeName: badgeName,
+      badgeIcon: badgeIcon,
+      vocabWords: vocabWords,
+      shapeIntros: shapeIntros,
+      subject: subject,
+      topic: topicId,
+      grade: null, // nullable gap reported as requested
+      prerequisites: null,
+      instructionStrategy: strategy,
+      supportedActivityTypes: activities.map((e) => e.type).toSet().toList(),
+      masteryRequirement: 0.80,
+      isTtsRequired: ttsRequired,
+      isLearnerProductionRequired: productionRequired,
+      isInteractiveDemoAppropriate: demoAppropriate,
+    );
+  }
 }
 
 /// A topic descriptor with the metadata needed to build a [LearningTopic].
@@ -170,13 +222,13 @@ class T {
     required this.lessons,
   });
 
-  LearningTopic toTopic() => LearningTopic(
+  LearningTopic toTopic(Subject subject) => LearningTopic(
         id: id,
         title: title,
         description: description,
         icon: icon,
         color: color,
         order: order,
-        lessons: lessons.map((l) => l.toLesson()).toList(),
+        lessons: lessons.map((l) => l.toLesson(subject, topicId: id)).toList(),
       );
 }

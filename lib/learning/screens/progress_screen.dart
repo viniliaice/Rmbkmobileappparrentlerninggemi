@@ -58,7 +58,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Parent Dashboard', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text('Parent Dashboard',
+            style: TextStyle(fontWeight: FontWeight.w800)),
         centerTitle: false,
       ),
       body: AuroraBackground(
@@ -77,11 +78,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.child_care_rounded, size: 64, color: Colors.grey),
+                        const Icon(Icons.child_care_rounded,
+                            size: 64, color: Colors.grey),
                         const SizedBox(height: 16),
                         Text(
                           'No Linked Children Found',
-                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 6),
                         const Text(
@@ -109,7 +112,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
               // Derive the next unlocked lesson to show as 'Current Lesson'
               String nextLessonTitle = 'All Completed! 🎉';
-              final allMerged = [...(_mathTopics ?? []), ...(_englishTopics ?? [])];
+              final allMerged = [
+                ...(_mathTopics ?? []),
+                ...(_englishTopics ?? [])
+              ];
               bool foundCurrent = false;
               for (final t in allMerged) {
                 for (final l in t.lessons) {
@@ -126,10 +132,12 @@ class _ProgressScreenState extends State<ProgressScreen> {
               return FutureBuilder<Map<String, List<String>>>(
                 future: lp.getWeakStrongTopics(studentId),
                 builder: (context, snapshot) {
-                  final weekTopics = snapshot.data ?? {'weak': [], 'strong': []};
+                  final weekTopics =
+                      snapshot.data ?? {'weak': [], 'strong': []};
 
                   return ListView(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 20),
                     children: [
                       if (children.length > 1)
                         Padding(
@@ -138,29 +146,36 @@ class _ProgressScreenState extends State<ProgressScreen> {
                             value: studentId,
                             decoration: const InputDecoration(
                               labelText: 'Active Child',
-                              border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+                              border: OutlineInputBorder(
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(16))),
                             ),
                             items: children
                                 .map((c) => DropdownMenuItem(
                                       value: c.id,
-                                      child: Text(c.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                                      child: Text(c.name,
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.bold)),
                                     ))
                                 .toList(),
-                            onChanged: (v) => setState(() => _selectedStudentId = v),
+                            onChanged: (v) =>
+                                setState(() => _selectedStudentId = v),
                           ),
                         ),
 
                       // Section Title
                       Text(
                         'Learning Snapshot',
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.2),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w900, letterSpacing: -0.2),
                       ),
                       const SizedBox(height: 12),
 
                       // Lessons Completed full-width card
                       Card(
                         elevation: 2,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20)),
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Row(
@@ -171,7 +186,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                   color: Colors.green.withValues(alpha: 0.12),
                                   borderRadius: BorderRadius.circular(14),
                                 ),
-                                child: const Icon(Icons.check_circle_outline_rounded, color: Colors.green, size: 24),
+                                child: const Icon(
+                                    Icons.check_circle_outline_rounded,
+                                    color: Colors.green,
+                                    size: 24),
                               ),
                               const SizedBox(width: 14),
                               Expanded(
@@ -180,12 +198,18 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                   children: [
                                     Text(
                                       'Curriculum Mastery',
-                                      style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant, fontWeight: FontWeight.bold),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                              color:
+                                                  colorScheme.onSurfaceVariant,
+                                              fontWeight: FontWeight.bold),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       '$completed / $totalLessons lessons completed',
-                                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w900),
                                     ),
                                   ],
                                 ),
@@ -205,10 +229,29 @@ class _ProgressScreenState extends State<ProgressScreen> {
                         crossAxisSpacing: 10,
                         childAspectRatio: 1.45,
                         children: [
-                          _buildStatCard(theme, colorScheme, 'Total XP', '$xp', Icons.stars, Colors.amber),
-                          _buildStatCard(theme, colorScheme, 'Daily Streak', '$currentStreakCount days', Icons.local_fire_department_rounded, Colors.orange),
-                          _buildStatCard(theme, colorScheme, 'Time Spent', '$minutesSpent min', Icons.timer_outlined, Colors.purple),
-                          _buildStatCard(theme, colorScheme, 'Accuracy', '${(avgAccuracy * 100).toInt()}%', Icons.insights_rounded, Colors.blue),
+                          _buildStatCard(theme, colorScheme, 'Total XP', '$xp',
+                              Icons.stars, Colors.amber),
+                          _buildStatCard(
+                              theme,
+                              colorScheme,
+                              'Daily Streak',
+                              '$currentStreakCount days',
+                              Icons.local_fire_department_rounded,
+                              Colors.orange),
+                          _buildStatCard(
+                              theme,
+                              colorScheme,
+                              'Time Spent',
+                              '$minutesSpent min',
+                              Icons.timer_outlined,
+                              Colors.purple),
+                          _buildStatCard(
+                              theme,
+                              colorScheme,
+                              'Accuracy',
+                              '${(avgAccuracy * 100).toInt()}%',
+                              Icons.insights_rounded,
+                              Colors.blue),
                         ],
                       ),
                       const SizedBox(height: 14),
@@ -216,7 +259,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       // Current Lesson Tracker Card
                       Card(
                         elevation: 2,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20)),
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: Row(
@@ -227,7 +271,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                   color: colorScheme.secondaryContainer,
                                   borderRadius: BorderRadius.circular(14),
                                 ),
-                                child: Icon(Icons.school_rounded, color: colorScheme.onSecondaryContainer, size: 24),
+                                child: Icon(Icons.school_rounded,
+                                    color: colorScheme.onSecondaryContainer,
+                                    size: 24),
                               ),
                               const SizedBox(width: 14),
                               Expanded(
@@ -236,12 +282,18 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                   children: [
                                     Text(
                                       'Current Lesson Target',
-                                      style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant, fontWeight: FontWeight.bold),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                              color:
+                                                  colorScheme.onSurfaceVariant,
+                                              fontWeight: FontWeight.bold),
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
                                       nextLessonTitle,
-                                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w900),
                                     ),
                                   ],
                                 ),
@@ -254,18 +306,22 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
                       Text(
                         'Subject Completion Progress',
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.2),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w900, letterSpacing: -0.2),
                       ),
                       const SizedBox(height: 12),
-                      _buildSubjectProgress(theme, colorScheme, lp, studentId, true),
+                      _buildSubjectProgress(
+                          theme, colorScheme, lp, studentId, true),
                       const SizedBox(height: 10),
-                      _buildSubjectProgress(theme, colorScheme, lp, studentId, false),
+                      _buildSubjectProgress(
+                          theme, colorScheme, lp, studentId, false),
 
                       // Weekly Progress Indicator
                       const SizedBox(height: 24),
                       Text(
                         'Weekly Learning Progress',
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.2),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w900, letterSpacing: -0.2),
                       ),
                       const SizedBox(height: 12),
                       Container(
@@ -273,7 +329,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                         decoration: BoxDecoration(
                           color: colorScheme.surfaceContainerHigh,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: 0.3)),
+                          border: Border.all(
+                              color: colorScheme.outlineVariant
+                                  .withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -291,22 +349,35 @@ class _ProgressScreenState extends State<ProgressScreen> {
                                 _ => ''
                               };
                               // Highlight active days as completed if they have XP or lessons done
-                              final isCompleted = index <= DateTime.now().weekday - 1 && xp > 0;
+                              final isCompleted =
+                                  index <= DateTime.now().weekday - 1 && xp > 0;
                               return Column(
                                 children: [
                                   CircleAvatar(
                                     radius: 18,
-                                    backgroundColor: isCompleted ? Colors.green.withValues(alpha: 0.15) : Colors.grey.withValues(alpha: 0.1),
+                                    backgroundColor: isCompleted
+                                        ? Colors.green.withValues(alpha: 0.15)
+                                        : Colors.grey.withValues(alpha: 0.1),
                                     child: Icon(
-                                      isCompleted ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
-                                      color: isCompleted ? Colors.green : Colors.grey.shade400,
+                                      isCompleted
+                                          ? Icons.check_circle_rounded
+                                          : Icons
+                                              .radio_button_unchecked_rounded,
+                                      color: isCompleted
+                                          ? Colors.green
+                                          : Colors.grey.shade400,
                                       size: 20,
                                     ),
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
                                     weekdayLabel,
-                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: isCompleted ? Colors.green : Colors.grey),
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 12,
+                                        color: isCompleted
+                                            ? Colors.green
+                                            : Colors.grey),
                                   ),
                                 ],
                               );
@@ -319,7 +390,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                         const SizedBox(height: 24),
                         Text(
                           'Strong Topics',
-                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.2),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w900, letterSpacing: -0.2),
                         ),
                         const SizedBox(height: 8),
                         Wrap(
@@ -327,9 +399,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
                           runSpacing: 6,
                           children: weekTopics['strong']!
                               .map((t) => Chip(
-                                    avatar: const Icon(Icons.star, size: 16, color: Colors.green),
-                                    label: Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
-                                    backgroundColor: Colors.green.withValues(alpha: 0.1),
+                                    avatar: const Icon(Icons.star,
+                                        size: 16, color: Colors.green),
+                                    label: Text(t,
+                                        style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold)),
+                                    backgroundColor:
+                                        Colors.green.withValues(alpha: 0.1),
                                   ))
                               .toList(),
                         ),
@@ -338,7 +415,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                         const SizedBox(height: 16),
                         Text(
                           'Needs Practice',
-                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.2),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w900, letterSpacing: -0.2),
                         ),
                         const SizedBox(height: 8),
                         Wrap(
@@ -346,9 +424,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
                           runSpacing: 6,
                           children: weekTopics['weak']!
                               .map((t) => Chip(
-                                    avatar: const Icon(Icons.trending_up, size: 16, color: Colors.orange),
-                                    label: Text(t, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
-                                    backgroundColor: Colors.orange.withValues(alpha: 0.1),
+                                    avatar: const Icon(Icons.trending_up,
+                                        size: 16, color: Colors.orange),
+                                    label: Text(t,
+                                        style: const TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold)),
+                                    backgroundColor:
+                                        Colors.orange.withValues(alpha: 0.1),
                                   ))
                               .toList(),
                         ),
@@ -364,8 +447,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
     );
   }
 
-  Widget _buildStatCard(ThemeData theme, ColorScheme colorScheme,
-      String label, String value, IconData icon, Color color) {
+  Widget _buildStatCard(ThemeData theme, ColorScheme colorScheme, String label,
+      String value, IconData icon, Color color) {
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -400,7 +483,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
             const SizedBox(height: 8),
             Text(
               value,
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w900),
             ),
           ],
         ),
@@ -450,7 +534,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 children: [
                   Text(
                     subjectName,
-                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),
                   ClipRRect(

@@ -4,10 +4,10 @@ import '../../models/student.dart';
 import '../../theme/aurora_background.dart';
 import '../../widgets/responsive_content.dart';
 import '../models/topic.dart';
-import '../models/activity.dart' as db;
 import '../provider.dart';
 import '../../features/learning_flame/presentation/widgets/animated_lesson_card.dart';
 import '../../features/learning_flame/domain/models/activity_adapter.dart';
+import '../../features/learning_flame/domain/managers/audio_manager.dart';
 
 class LessonScreen extends StatefulWidget {
   final Student student;
@@ -35,24 +35,9 @@ class _LessonScreenState extends State<LessonScreen> {
     _timer.start();
   }
 
-  bool get _isEnglish =>
-      widget.lesson.id.startsWith('abc_') ||
-      widget.lesson.id.startsWith('ph_') ||
-      widget.lesson.id.startsWith('voc_') ||
-      widget.lesson.id.startsWith('read_') ||
-      widget.lesson.id.startsWith('gr_') ||
-      widget.lesson.id.startsWith('sp_') ||
-      widget.lesson.id.startsWith('sb_') ||
-      widget.lesson.id.startsWith('spk_') ||
-      widget.lesson.id.startsWith('lis_') ||
-      widget.lesson.id.startsWith('rc_') ||
-      widget.lesson.id.startsWith('st_') ||
-      widget.lesson.id.startsWith('cw_') ||
-      widget.lesson.id.startsWith('punc_');
-
   @override
   Widget build(BuildContext context) {
-    final subject = _isEnglish ? db.Subject.english : db.Subject.mathematics;
+    final subject = widget.lesson.subject;
 
     // Adapt the db-based LearningLesson into a premium interactive LessonDefinition
     final definition = LearningEngineAdapter.adaptLessonToDefinition(
@@ -74,6 +59,30 @@ class _LessonScreenState extends State<LessonScreen> {
           icon: const Icon(Icons.close),
           onPressed: () => _showExitDialog(context),
         ),
+        actions: [
+          Semantics(
+            label: 'Repeat speech narration',
+            child: IconButton(
+              icon: const Icon(Icons.volume_up_rounded),
+              tooltip: 'Repeat Narration',
+              onPressed: () {
+                InteractiveLessonAudioManager.instance
+                    .speakNarration(widget.lesson.objective);
+              },
+            ),
+          ),
+          Semantics(
+            label: 'Stop speech narration',
+            child: IconButton(
+              icon: const Icon(Icons.volume_off_rounded),
+              tooltip: 'Stop Narration',
+              onPressed: () {
+                InteractiveLessonAudioManager.instance.stopAll();
+              },
+            ),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Stack(
         children: [
@@ -85,7 +94,8 @@ class _LessonScreenState extends State<LessonScreen> {
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: ResponsiveContent(
                   child: AnimatedLessonCard(
                     definition: definition,

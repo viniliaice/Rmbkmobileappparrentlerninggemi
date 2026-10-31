@@ -46,8 +46,8 @@ class AttendanceProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final dataFuture = _attendanceRepository
-          .getAttendanceByStudentIds(studentIds);
+      final dataFuture =
+          _attendanceRepository.getAttendanceByStudentIds(studentIds);
       if (studentIds.length == 1) {
         final summaryFuture =
             _attendanceRepository.getAttendanceSummary(studentIds.first);

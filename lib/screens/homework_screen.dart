@@ -48,7 +48,8 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.error_outline, size: 48, color: colorScheme.error),
+                      Icon(Icons.error_outline,
+                          size: 48, color: colorScheme.error),
                       const SizedBox(height: 16),
                       Text(hp.error!),
                     ],
@@ -64,9 +65,11 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.assignment_outlined, size: 64, color: colorScheme.onSurfaceVariant),
+                      Icon(Icons.assignment_outlined,
+                          size: 64, color: colorScheme.onSurfaceVariant),
                       const SizedBox(height: 16),
-                      Text('No homework assigned', style: theme.textTheme.bodyLarge),
+                      Text('No homework assigned',
+                          style: theme.textTheme.bodyLarge),
                     ],
                   ),
                 ),
@@ -102,14 +105,19 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                           decoration: BoxDecoration(
                             color: Colors.red.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+                            border: Border.all(
+                                color: Colors.red.withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.warning_amber_rounded, color: Colors.red),
+                              const Icon(Icons.warning_amber_rounded,
+                                  color: Colors.red),
                               const SizedBox(width: 8),
-                              Text('${hp.overdueCount} overdue assignment${hp.overdueCount == 1 ? '' : 's'}',
-                                  style: theme.textTheme.bodyMedium?.copyWith(color: Colors.red, fontWeight: FontWeight.w600)),
+                              Text(
+                                  '${hp.overdueCount} overdue assignment${hp.overdueCount == 1 ? '' : 's'}',
+                                  style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: Colors.red,
+                                      fontWeight: FontWeight.w600)),
                             ],
                           ),
                         );
@@ -123,18 +131,23 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                         child: Row(
                           children: [
                             Container(
-                              width: 36, height: 36,
+                              width: 36,
+                              height: 36,
                               decoration: BoxDecoration(
                                 color: colorScheme.primaryContainer,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Center(
                                 child: Text(item[0].toUpperCase(),
-                                    style: TextStyle(color: colorScheme.onPrimaryContainer, fontWeight: FontWeight.bold)),
+                                    style: TextStyle(
+                                        color: colorScheme.onPrimaryContainer,
+                                        fontWeight: FontWeight.bold)),
                               ),
                             ),
                             const SizedBox(width: 10),
-                            Text(item, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                            Text(item,
+                                style: theme.textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.bold)),
                           ],
                         ),
                       );
@@ -149,14 +162,25 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                           child: Row(
                             children: [
                               Container(
-                                width: 44, height: 44,
+                                width: 44,
+                                height: 44,
                                 decoration: BoxDecoration(
-                                  color: overdue ? Colors.red.withValues(alpha: 0.1) : colorScheme.surfaceContainerHighest,
+                                  color: overdue
+                                      ? Colors.red.withValues(alpha: 0.1)
+                                      : colorScheme.surfaceContainerHighest,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Icon(
-                                  hw.isCompleted ? Icons.check_circle : (overdue ? Icons.schedule : Icons.assignment),
-                                  color: hw.isCompleted ? Colors.green : (overdue ? Colors.red : colorScheme.primary),
+                                  hw.isCompleted
+                                      ? Icons.check_circle
+                                      : (overdue
+                                          ? Icons.schedule
+                                          : Icons.assignment),
+                                  color: hw.isCompleted
+                                      ? Colors.green
+                                      : (overdue
+                                          ? Colors.red
+                                          : colorScheme.primary),
                                   size: 24,
                                 ),
                               ),
@@ -165,16 +189,29 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(hw.title, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                                    Text(hw.title,
+                                        style: theme.textTheme.bodyMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.w600)),
                                     const SizedBox(height: 2),
-                                    Text('${hw.subject} · Due ${df.format(hw.dueDate)}', style: theme.textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+                                    Text(
+                                        '${hw.subject} · Due ${df.format(hw.dueDate)}',
+                                        style: theme.textTheme.bodySmall
+                                            ?.copyWith(
+                                                color: colorScheme
+                                                    .onSurfaceVariant)),
                                     if (overdue)
-                                      Text('OVERDUE', style: theme.textTheme.labelSmall?.copyWith(color: Colors.red, fontWeight: FontWeight.bold)),
+                                      Text('OVERDUE',
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                                  color: Colors.red,
+                                                  fontWeight: FontWeight.bold)),
                                   ],
                                 ),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 4),
                                 decoration: BoxDecoration(
                                   color: hw.isCompleted
                                       ? Colors.green.withValues(alpha: 0.15)
@@ -186,7 +223,9 @@ class _HomeworkScreenState extends State<HomeworkScreen> {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
-                                    color: hw.isCompleted ? Colors.green : colorScheme.onSurfaceVariant,
+                                    color: hw.isCompleted
+                                        ? Colors.green
+                                        : colorScheme.onSurfaceVariant,
                                   ),
                                 ),
                               ),
